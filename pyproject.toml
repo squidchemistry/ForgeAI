@@ -15,8 +15,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8"]
-ui = ["streamlit>=1.35"]
+dev = ["pytest>=8", "fastapi>=0.110", "uvicorn>=0.29", "python-multipart>=0.0.9"]
+ui = ["fastapi>=0.110", "uvicorn>=0.29", "python-multipart>=0.0.9"]
 demo = ["fpdf2>=2.7"]  # only for demos/render_pdfs.py
 
 [project.scripts]
@@ -30,7 +30,7 @@ build-backend = "setuptools.build_meta"
 include = ["forgeai*"]
 
 [tool.setuptools.package-data]
-forgeai = ["prompts/*.md"]
+forgeai = ["prompts/*.md", "web/static/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

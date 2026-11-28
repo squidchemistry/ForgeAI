@@ -17,6 +17,7 @@ import yaml
 from pydantic import ValidationError
 
 from .artifacts import RunDir
+from .budget import BudgetTracker
 from .config import Settings
 from .docs import Document, chunk_documents, load_documents
 from .llm import Embedder, LLMError, OllamaEmbedder, Usage, make_llm
@@ -27,8 +28,14 @@ from .stages import evalgen, generator, groundability, intake, optimizer, report
 from .stages.judge import Judge, run_evals, scorecard
 
 
+LOG_SINKS: list = []  # extra receivers of progress lines (the web UI streams these)
+
+
 def log(msg: str) -> None:
-    print(f"[forge] {msg}", flush=True)
+    line = f"[forge] {msg}"
+    print(line, flush=True)
+    for sink in list(LOG_SINKS):
+        sink(line)
 
 
 def answer_fn_for(answers_file: Path | None, auto: bool) -> intake.AnswerFn | None:
@@ -106,6 +113,7 @@ def build(
 ) -> Path:
     run = RunDir(out_dir)
     usage = Usage()
+    budget = BudgetTracker(settings.budget, usage)
     notes = resolve_models(settings)
     for n in notes:
         log(f"WARNING: {n}")
@@ -181,6 +189,7 @@ def build(
     log(f"judge: calibration accuracy {calibration['overall_accuracy']} {calibration['accuracy_by_variant']}")
 
     log(f"eval: running {len(evalset.cases)} cases against agent v0")
+    before_eval = budget.mark()
     results = run_evals(agent, evalset.cases, judge, lambda i, n, r: log(f"  [{i}/{n}] {r.case_id} {'PASS' if r.passed else 'FAIL'}"))
     optimizer.classify_all(evalset.cases, results)
     card = scorecard(0, evalset.cases, results)
@@ -191,6 +200,17 @@ def build(
 
     # 6. critic-optimizer loop ---------------------------------------------
     docs_abs = (run.root / definition.docs_dir).resolve()
+    after_eval = budget.used()
+    # one optimizer iteration = one full eval run (+ a small patch-writing call)
+    iter_cost = (after_eval[0] - before_eval[0], after_eval[1] - before_eval[1])
+
+    def budget_stop() -> str | None:
+        if not budget.limited:
+            return None
+        reason = budget.would_exceed(iter_cost)
+        if reason:
+            budget.stop_reason = reason
+        return reason
 
     def evaluate(candidate: AgentDefinition) -> list[CaseResult]:
         a = Agent(candidate, docs_abs, agent_llm, embedder, documents=documents, today=eval_today)
@@ -204,6 +224,7 @@ def build(
     final, changelog, iter_cards, final_results = optimizer.run(
         definition, evalset.cases, results, evaluate, factory,
         has_embeddings=embedder is not None, max_iters=max_iters, log=log, on_version=on_version,
+        budget_stop=budget_stop,
     )
     cards = [card] + iter_cards
     run.save("agent.json", final)
@@ -212,6 +233,9 @@ def build(
     run.save("results/final.json", final_results)
 
     # 7. honest report --------------------------------------------------------
+    if budget.limited:
+        notes.append(budget.summary())
+        log(budget.summary())
     run.save("run_notes.json", notes)
     run.save("usage.json", usage.as_dict())
     path = report.write(run.root, req=req, v0=definition, final=final, evalset=evalset, cards=cards,

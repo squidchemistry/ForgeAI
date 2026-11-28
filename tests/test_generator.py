@@ -156,3 +156,13 @@ def test_guidance_pointing_at_unsupported_topic_is_dropped():
     assert points_at_gap("For travel claims, refer to the sections on per-diem allowances.", gaps)
     assert not points_at_gap("Do not answer questions on per-diem allowances.", gaps)
     assert not points_at_gap("State the policy name the answer comes from.", gaps)
+
+
+def test_tool_quote_is_judged_with_the_sentence_before_it():
+    row = {"software_id": "SW-1", "licence_cost_inr_per_year": "100", "install_lead_time_days": "2"}
+    docs = [Document(doc_id="software.csv", path=Path("software.csv"), kind="csv", text="x", rows=[row])]
+    extra = generator._csv_terms(docs)
+    assert "licence" in extra and "install" in extra and "days" not in extra
+    text = generator._norm("People ask what a software licence costs per year. So it should look those up.")
+    ctx = generator._quote_context(generator._norm("it should look those up"), text)
+    assert trigger_hits(REGISTRY["csv_lookup"], ctx, extra)

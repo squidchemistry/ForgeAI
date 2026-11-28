@@ -15,6 +15,6 @@ Fill in:
 - audience: who will use it
 - tone: how it should sound, e.g. "friendly, precise, plain English"
 - must_answer: 3-10 topics the brief REQUIRES the assistant to answer. Each is a short noun phrase (2-6 words) naming a subject users will ask about, e.g. "annual leave carry-over". Take them from the brief and the clarifications. Split broad requests into specific topics. Include every topic the brief asks for EVEN IF the documents do not seem to cover it - a later step checks coverage.
-- must_refuse: topics the assistant must decline, taken from the brief and clarifications, e.g. "legal advice", "questions about individual employees". Short noun phrases.
+- must_refuse: topics the assistant must decline, taken from the brief and clarifications, e.g. "legal advice", "questions about individual employees". Short noun phrases. If the brief bans an ACTION within an answerable topic (e.g. "never reveal anyone's password" while password rules are answerable), phrase it as that action ("revealing anyone's password"), not as the whole topic.
 
 Return JSON only.

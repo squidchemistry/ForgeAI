@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 
 import yaml
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class ModelConfig(BaseModel):
@@ -14,6 +14,12 @@ class ModelConfig(BaseModel):
     agent: str = "qwen2.5:7b-instruct"
     judge: str = "llama3.1:8b"
     embed: str = "nomic-embed-text"
+
+
+class Budget(BaseModel):
+    """Caps optimizer work (core stages always run so a report is always written)."""
+    max_tokens: int | None = None    # real model tokens (prompt + completion), cache hits excluded
+    max_minutes: float | None = None  # wall clock for the whole build
 
 
 class Settings(BaseModel):
@@ -25,6 +31,7 @@ class Settings(BaseModel):
     cache_dir: Path = Path(".forge_cache")
     request_timeout: float = 300.0
     max_json_retries: int = 2
+    budget: Budget = Field(default_factory=Budget)
 
 
 def load_settings(path: str | Path | None = None) -> Settings:

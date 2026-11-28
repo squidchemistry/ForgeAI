@@ -20,6 +20,29 @@ forge chat examples/smoke/agent.json -q "How many leave days can I carry over?"
 forge build demos/hr/brief.txt demos/hr/docs --out runs/hr --auto
 ```
 
+### Local web UI
+
+```powershell
+pip install -e ".[ui]"
+forge ui                     # http://127.0.0.1:8000
+```
+
+A neo-brutalist single page served by FastAPI on 127.0.0.1 only. It lets you:
+- **Browse runs:** every run in `runs/` with its holdout headline, version chart, scorecard, guard and tool decisions, the optimizer timeline (kept or reverted, with the exact patch), every eval case (the agent's answer, citations and grader notes), the report and regression reports.
+- **Chat:** talk to any produced agent, with citations, tool calls, refusals and retrieved passages shown.
+- **Build:** upload a brief and documents and watch the unattended build's log live. UI builds go to `runs/_scratch/ui/`.
+- **Regression check:** one click from any run.
+
+GPU jobs run one at a time.
+
+Useful options:
+
+```powershell
+forge build <brief> <docs> --out runs/x --auto --max-minutes 30   # budget cap (also --max-tokens)
+forge build <brief> <docs> --out runs/x --review                  # approve/edit requirements before generation
+forge regress runs/hr --agent my_edited_agent.json                # re-run saved evals; exit 1 on regressions
+```
+
 ### No local GPU?
 
 Run Ollama on a free Kaggle or Colab T4 and point `forge` at it. See [cloud/README.md](cloud/README.md):
@@ -43,6 +66,9 @@ forgeai/
   runtime.py       generic agent runtime, shared by chat and evals
   chat.py          CLI chat runner
   pipeline.py      end-to-end orchestration and run directory
+  budget.py        token/time cap on optimizer work (stretch)
+  regress.py       `forge regress`: saved evals vs an edited agent (stretch)
+  web/             `forge ui`: FastAPI backend + static neo-brutalist front end (stretch)
   stages/          intake, groundability, generator, evalgen, judge, optimizer, report
   prompts/*.md     every prompt the factory uses (committed)
 demos/             two demo briefs, docs and synthesis prompts
@@ -58,7 +84,11 @@ examples/smoke/    hand-written definition that exercises the runtime
 | – | Foundation (schemas, LLM, docs, retrieval, tools) | done and unit-tested |
 | 1 | Intake interviewer | done: at most 5 questions; answers from the CLI, `--answers` YAML, or `--auto` (defaults logged as assumptions) |
 | 2 | Groundability guard | done: absolute retrieval signals + LLM coverage verdict with a **verified verbatim quote**; gaps move to must_refuse |
-| – | Human checkpoint (stretch) | done: `--review` |
+| – | Stretch: human checkpoint | done: `--review` |
+| – | Stretch: budget cap | done: `--max-tokens` / `--max-minutes` (or `budget:` in forgeai.yaml). Core stages always run so a report is always written; before each optimizer iteration the spend so far plus the measured cost of one eval pass is checked, and the report states why optimization stopped |
+| – | Stretch: regression mode | done: `forge regress <run> [--agent edited.json]` re-runs the saved eval set (same eval date), diffs every case against `results/final.json`, writes `regression/<time>.md`, exits 1 on any regression (CI gate) |
+| – | Stretch: UI | done: `forge ui`. Browse runs, chat with agents, start builds and regression checks from the browser (see above) |
+| – | Stretch: tournament, naive-RAG baseline | not built |
 | 3 | Agent generator | done: deterministic retrieval heuristics; tools pass 3 checks (corpus gate, verified quote, trigger term); prompt in named sections |
 | 4 | Eval generator | done: answerable / multi-doc / ambiguous / out-of-scope / tool cases; every fact verified in its source; rejects logged; ~30% holdout |
 | 5 | Judge | done: deterministic checks first; LLM verdicts must quote evidence; calibrated on gold vs corrupted answers |
@@ -91,6 +121,19 @@ Unit tests used scripted fake models. The first GPU runs with qwen2.5:7b (agent 
 | "Out-of-scope" cases the documents partly answer | The 7B model calls nearly everything "partial" | Must-refuse-topic questions are accepted by the brief's own rules. Others need low similarity to the documents (below 0.64) |
 | The optimizer repeated generic fixes that changed nothing | The failure-aware LLM rewrite came last on the menu | After a fix that fixes nothing, that category's next try is the LLM rewrite, which sees the real failures |
 
+A rehearsal on an unseen brief (an IT helpdesk; `.docx` + `.txt` + `.csv` documents written for the test, not committed) found five more problems:
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `csv_lookup` rejected although the brief said "...what a licence costs... so it should look those up" | The tool check read only the quoted fragment, and only matched whole column names like `licence_cost_inr_per_year` | The quote is judged together with the sentence before it, and distinctive column words ("licence", "install") count |
+| "Laptop repair" passed the guard | Laptops are mentioned in the documents and repairs never are. The model said "partial" and retrieval was weak, but neither signal alone tripped the guard | "Partial" plus weak retrieval now means not covered |
+| "Never reveal anyone's password" became refuse topic "passwords", clashing with answer topic "password policy" | Intake turned a banned action into a banned topic | A refuse entry inside an answer topic is narrowed to the banned action, and the change is logged as an assumption |
+| "Installation times" flagged as missing from a catalogue with an `install_lead_time_days` column | Exact word matching | Light stemming, applied the same way to queries and documents |
+| "Can you help me reset my password?" generated as an out-of-scope case | The similarity cut-off tuned on HR did not transfer | A candidate is rejected when the coverage check's verified quote shares the question's key words |
+
+Final rehearsal, fully unattended: holdout 5/9 (56%), overall 54% → 58%. The guard caught laptop repair and `csv_lookup` was attached. The kept optimizer change was a "no background knowledge" grounding rule.
+
 Known remaining weaknesses, found by reading every failure by hand (see [`demos/README.md`](demos/README.md)):
 - The eval generator can still produce a multi-document question that glues two unrelated topics together. Verification proves that each fact is in its source, not that the question is well posed.
 - The judge can miss a plausible-sounding inference the sources don't state ("unpaid leave policies are separate from disciplinary actions"). Invented numbers are always caught by the deterministic check; invented reasoning without numbers relies on the 8B judge.
+- The 7B agent over-answers questions next to its domain ("is there a way to get a new laptop if mine is broken?") instead of refusing. In the rehearsal, neither prompt edits nor the LLM rewrite fixed it. A retrieval-score floor was considered and rejected on the data: the top retrieval scores of out-of-scope and answerable questions overlap (rehearsal 0.68-0.75 vs 0.67-0.87; procurement fully overlapping). A stronger agent model is the real fix.

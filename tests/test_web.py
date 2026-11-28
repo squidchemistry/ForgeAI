@@ -1,0 +1,92 @@
+"""Web UI backend: read endpoints against the committed demo runs, safety checks, job handling."""
+
+import shutil
+import time
+from pathlib import Path
+
+import pytest
+
+fastapi = pytest.importorskip("fastapi")
+from fastapi.testclient import TestClient  # noqa: E402
+
+from forgeai.config import Settings  # noqa: E402
+from forgeai.web.app import create_app  # noqa: E402
+
+RUNS = Path(__file__).resolve().parents[1] / "runs"
+
+
+@pytest.fixture
+def client(tmp_path):
+    root = tmp_path / "runs"
+    shutil.copytree(RUNS / "hr", root / "hr")
+    shutil.copytree(RUNS.parent / "demos" / "hr" / "docs", tmp_path / "demos" / "hr" / "docs")  # agent.json points here
+    (root / "_scratch").mkdir()
+    settings = Settings(ollama_url="http://127.0.0.1:9")  # nothing listens: model calls must fail cleanly
+    return TestClient(create_app(root, settings)), root
+
+
+def test_lists_and_details_a_run(client):
+    c, _ = client
+    runs = c.get("/api/runs").json()
+    assert [r["id"] for r in runs] == ["hr"]
+    r = runs[0]
+    assert r["finished"] and r["holdout_total"] > 0 and "health insurance cover" in r["gaps"]
+    d = c.get("/api/run", params={"id": "hr"}).json()
+    assert d["cases"] and all("question" in x for x in d["cases"])
+    assert d["report"].startswith("# ForgeAI report")
+    assert d["scorecards"][0]["iteration"] == 0
+
+
+def test_refuses_paths_outside_runs(client):
+    c, _ = client
+    for bad in ["../tests", "..\\tests", "/etc", "nope"]:
+        assert c.get("/api/run", params={"id": bad}).status_code == 404
+    assert c.get("/api/regression", params={"id": "hr", "name": "../report.md"}).status_code == 404
+
+
+def test_health_and_chat_fail_cleanly_without_models(client):
+    c, _ = client
+    assert c.get("/api/health").json() == {"ok": False, "ollama": False, "models": {}}
+    assert c.post("/api/chat", json={"run": "hr", "question": "How many leave days?"}).status_code == 503
+
+
+def test_chat_says_so_when_the_runs_documents_are_missing(tmp_path):
+    root = tmp_path / "runs"
+    shutil.copytree(RUNS / "hr", root / "hr")  # docs folder deliberately not copied
+    c = TestClient(create_app(root, Settings(ollama_url="http://127.0.0.1:9")))
+    r = c.post("/api/chat", json={"run": "hr", "question": "How many leave days?"})
+    assert r.status_code == 409 and "Docs folder not found" in r.json()["detail"]
+
+
+def test_build_validates_input_and_runs_one_job_at_a_time(client, monkeypatch):
+    c, root = client
+    files = [("files", ("notes.exe", b"x", "application/octet-stream"))]
+    assert c.post("/api/build", data={"name": "../evil", "brief": "x" * 30}, files=files).status_code == 400
+    assert c.post("/api/build", data={"name": "ok", "brief": "x" * 30}, files=files).status_code == 400  # unsupported type
+
+    from forgeai import pipeline
+
+    def slow_build(brief, docs, out, settings, **kw):
+        pipeline.log("fake build started")
+        time.sleep(0.5)
+
+    monkeypatch.setattr(pipeline, "build", slow_build)
+    ok = [("files", ("policy.md", b"# Policy\n\nStaff get 24 days.", "text/markdown"))]
+    job = c.post("/api/build", data={"name": "demo1", "brief": "An assistant for leave questions."}, files=ok).json()
+    assert job["status"] == "running"
+    busy = c.post("/api/build", data={"name": "demo2", "brief": "An assistant for leave questions."}, files=ok)
+    assert busy.status_code == 409
+    for _ in range(50):
+        view = c.get("/api/job", params={"id": job["id"]}).json()
+        if view["status"] != "running":
+            break
+        time.sleep(0.05)
+    assert view["status"] == "done" and any("fake build started" in line for line in view["lines"])
+    assert (root / "_scratch" / "ui" / "demo1" / "inputs" / "docs" / "policy.md").exists()
+
+
+def test_serves_the_page(client):
+    c, _ = client
+    page = c.get("/")
+    assert page.status_code == 200 and "<title>ForgeAI</title>" in page.text
+    assert c.get("/static/app.js").status_code == 200

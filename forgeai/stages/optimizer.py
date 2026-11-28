@@ -243,6 +243,7 @@ def run(
     max_iters: int = MAX_ITERATIONS,
     log: Callable[[str], None] = print,
     on_version: Callable[[str, AgentDefinition, list[CaseResult], Scorecard], None] | None = None,
+    budget_stop: Callable[[], str | None] | None = None,
 ) -> tuple[AgentDefinition, list[ChangeLogEntry], list[Scorecard], list[CaseResult]]:
     by_id = {c.id: c for c in cases}
     dev_ids = [c.id for c in cases if c.split == "dev"]
@@ -259,6 +260,9 @@ def run(
         dev_fail = [(by_id[r.case_id], r) for r in current_results if not r.passed and by_id[r.case_id].split == "dev"]
         if not dev_fail:
             log("optimizer: all dev cases pass - stopping early")
+            break
+        if budget_stop and (reason := budget_stop()):
+            log(f"optimizer: stopping before iteration {it} - {reason}")
             break
         counts = Counter(r.failure_category for _, r in dev_fail)
         proposal, category, skipped = None, None, []

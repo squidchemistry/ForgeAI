@@ -121,3 +121,14 @@ def test_groundability_unrelated_topic_is_unsupported():
     record, missing = groundability.check_topic("quantum chromodynamics", r, llm)
     assert record.supported is False and record.llm_verdict is False and missing == ""
     assert record.best_coverage == 0.0
+
+
+def test_refuse_entry_inside_an_answer_topic_becomes_the_banned_action():
+    draft = intake.RequirementsDraft(agent_name="it", scope="s", audience="a", tone="t",
+                                     must_answer=["password policy", "VPN setup"], must_refuse=["passwords", "legal advice"])
+    req = intake.finalize("brief", draft, [])
+    assert "password policy" in req.must_answer
+    assert "passwords" not in req.must_refuse
+    assert "requests to share, reveal or collect anyone's passwords" in req.must_refuse
+    assert "legal advice" in req.must_refuse
+    assert any("overlaps answer topic 'password policy'" in a for a in req.assumptions)

@@ -8,6 +8,7 @@ from typing import Optional
 import httpx
 import typer
 from rich.console import Console
+from rich.markup import escape
 from rich.table import Table
 
 from .config import load_settings
@@ -89,14 +90,55 @@ def build(
     auto: bool = typer.Option(False, help="unattended: model answers questions, logged as assumptions"),
     review: bool = typer.Option(False, help="pause to approve/edit requirements.json"),
     max_iters: int = typer.Option(3, max=3),
+    max_tokens: Optional[int] = typer.Option(None, help="budget: stop optimizing before this many model tokens"),
+    max_minutes: Optional[float] = typer.Option(None, help="budget: stop optimizing before this many minutes"),
     config: Optional[Path] = None,
 ):
     """Run the factory end to end."""
     from .pipeline import build as run_build
 
     s = load_settings(config)
+    if max_tokens is not None:
+        s.budget.max_tokens = max_tokens
+    if max_minutes is not None:
+        s.budget.max_minutes = max_minutes
     root = run_build(brief, docs, out, s, answers_file=answers, auto=auto, review=review, max_iters=max_iters)
     console.print(f"[green]artifacts written to {root}[/green]")
+
+
+@app.command()
+def regress(
+    run_dir: Path = typer.Argument(..., help="a finished build's run directory"),
+    agent: Optional[Path] = typer.Option(None, help="agent definition to test (default: the run's agent.json)"),
+    baseline: Optional[Path] = typer.Option(None, help="results to compare against (default: results/final.json)"),
+    embeddings: bool = typer.Option(True, help="use dense embeddings (off = BM25 only)"),
+    config: Optional[Path] = None,
+):
+    """Re-run a build's saved evals against an (edited) agent; exit 1 on any regression."""
+    from . import regress as regression
+
+    s = load_settings(config)
+    md, summary = regression.run(run_dir, s, agent_path=agent, baseline_path=baseline,
+                                 embedder=_embedder(s, embeddings), log=lambda m: console.print(escape(m)))
+    raise typer.Exit(1 if summary["regressed"] else 0)
+
+
+@app.command()
+def ui(
+    port: int = typer.Option(8000, help="port on 127.0.0.1"),
+    runs: Path = typer.Option(Path("runs"), help="folder of run directories to browse"),
+    config: Optional[Path] = None,
+):
+    """Serve the local web UI (browse runs, chat with agents, start builds) on 127.0.0.1."""
+    try:
+        import uvicorn
+
+        from .web.app import create_app
+    except ImportError:
+        console.print('[red]The UI needs extra packages: pip install -e ".[ui]"[/red]')
+        raise typer.Exit(1)
+    console.print(f"[bold]ForgeAI UI[/bold] on http://127.0.0.1:{port}  (Ctrl+C to stop)")
+    uvicorn.run(create_app(runs, load_settings(config)), host="127.0.0.1", port=port, log_level="warning")
 
 
 if __name__ == "__main__":

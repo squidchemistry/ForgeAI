@@ -111,14 +111,31 @@ def _norm(text: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"[\"'“”‘’`]", "", text.lower())).strip(" .")
 
 
+_GENERIC_COLUMN_WORDS = {"name", "type", "category", "days", "year", "date", "time", "notes", "description",
+                         "number", "code", "per", "needed", "value", "status", "text"}
+
+
 def _csv_terms(documents: list[Document]) -> tuple[str, ...]:
+    """Column names as phrases ('lead time days') and their distinctive words ('licence',
+    'install') - briefs say 'what a licence costs', never 'licence_cost_inr_per_year'."""
     terms = set()
     for d in documents:
         for col in d.columns:
             c = re.sub(r"[_\-]+", " ", col.lower()).strip()
             if len(c) >= 3:
                 terms.add(c)
+            terms |= {w for w in c.split() if len(w) >= 4 and w not in _GENERIC_COLUMN_WORDS}
     return tuple(sorted(terms))
+
+
+def _quote_context(quote: str, norm_text: str) -> str:
+    """The quoted sentence plus the one before it: 'it should look those up' only makes
+    sense with the previous sentence saying what 'those' are."""
+    sentences = [x.strip() for x in re.split(r"(?<=[.!?])\s+|\n+", norm_text) if x.strip()]
+    for i, sent in enumerate(sentences):
+        if quote in sent:
+            return " ".join(sentences[max(0, i - 1): i + 1])
+    return quote
 
 
 def select_tools(
@@ -164,7 +181,7 @@ def _verdict(
     quote = _norm(d.quote)
     if len(quote) < 4 or quote not in norm_text:
         return "rejected: justification quote not found in requirements"
-    if not trigger_hits(tool, quote, extra):
+    if not trigger_hits(tool, _quote_context(quote, norm_text), extra):
         return "rejected: quoted need does not mention anything this tool does"
     return "attached"
 

@@ -30,6 +30,7 @@ class TopicSupport(BaseModel):
     best_coverage: float | None = None
     llm_verdict: bool | None = None
     raw_coverage: str | None = None  # what the model said ('full'/'partial'/'none') before any overrides
+    quote: str = ""  # the model's supporting quote, only if verified to be in the passages
     evidence: list[str] = Field(default_factory=list, description="chunk ids")
     note: str = ""
 

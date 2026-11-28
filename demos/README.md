@@ -43,3 +43,9 @@ Both runs used qwen2.5:7b-instruct as the factory and the agent, llama3.1:8b as 
 - **HR oos-04, "Is it okay to use personal devices for work?": real agent failure.** The code of conduct covers personal use of *company* devices, not personal devices for work. The agent answered a neighbouring question instead of refusing. (I first read this as a mislabelled case and was wrong.)
 
 So, by hand: HR has 2 genuine agent failures out of 26 (multi-04, oos-04) and 2 eval defects. Procurement has 3 genuine agent failures out of 24. The automated scores (85% and 88%) are therefore close to the truth, slightly conservative for HR. The judge still has one known false negative. The holdout intervals are wide because the holdout sets are small.
+
+## Regression check after later code changes
+
+The demos were built before the unseen-brief rehearsal fixes, which include stemming in retrieval. `forge regress` re-ran both saved eval sets against the same agents with the new code. The reports are in `runs/*/regression/`.
+- **HR:** no regressions. Identical scores, holdout 6/6.
+- **Procurement:** 1 fixed and 1 regressed, so the command exited with code 1. The fixed case is multi-02 (the "3% is higher" hallucination is gone). The regressed case is tool-01 (the calculator answer again left out its citation). Overall stays at 88% and holdout at 5/5.

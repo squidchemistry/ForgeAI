@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ForgeAI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="logo" href="#/runs" aria-label="ForgeAI home"><span>FORGE</span><span class="logo-ai">AI</span></a>
+  <nav class="tabs" aria-label="Main">
+    <a href="#/runs" data-tab="runs">Runs</a>
+    <a href="#/chat" data-tab="chat">Chat</a>
+    <a href="#/build" data-tab="build">Build</a>
+  </nav>
+  <div class="topbar-right">
+    <span id="health" class="pill pill-muted" title="Model server status">checking…</span>
+    <button id="theme" class="btn btn-small" type="button" aria-label="Toggle dark mode">◐</button>
+  </div>
+</header>
+<main id="view" tabindex="-1"></main>
+<div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

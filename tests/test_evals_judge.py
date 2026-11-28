@@ -374,3 +374,18 @@ def test_cited_catalogue_answer_counts_as_lookup_but_not_as_calculation():
     assert judge(ALL_SUPPORTED).judge_case(lookup, cited).passed
     calc = lookup.model_copy(update={"expected_tool": "calculator", "key_facts": []})
     assert not judge(ALL_SUPPORTED).judge_case(calc, cited).passed
+
+
+def test_oos_candidate_rejected_when_verified_quote_speaks_to_it(corpus):
+    docs, chunks, retriever = corpus
+    routes = [("questions that an AI assistant MUST REFUSE", {"questions": [
+                  {"question": "How do I reset my annual leave balance?", "kind": "adjacent"},
+                  {"question": "Can I bring my dog to the office?", "kind": "off_domain"}]}),
+              ("You check whether document passages", lambda p: (
+                  {"coverage": "partial", "quote": "All permanent shore staff are entitled to 24 days of paid annual leave"}
+                  if "annual leave balance" in p else {"coverage": "none", "quote": "", "missing": "not covered"}))]
+    b = evalgen._Builder()
+    req = REQ.model_copy(update={"unsupported_topics": []})
+    evalgen._gen_out_of_scope(b, 6, req, docs, retriever, RouterLLM(routes))
+    assert [c.question for c in b.cases] == ["Can I bring my dog to the office?"]
+    assert any("verified quote matches" in r["reason"] for r in b.rejected)

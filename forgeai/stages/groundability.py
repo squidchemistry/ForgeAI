@@ -97,6 +97,7 @@ def check_topic(topic: str, retriever: Retriever, llm: BaseLLM) -> tuple[TopicSu
     record.raw_coverage = verdict.coverage
     verified = verdict.coverage != "none" and quote_in_passages(verdict.quote, hits)
     record.llm_verdict = verified
+    record.quote = verdict.quote if verified else ""
     notes = []
     if verdict.coverage != "none" and not verified:
         notes.append(f"model claimed '{verdict.coverage}' coverage but its quote was not found in the passages")
@@ -109,6 +110,11 @@ def check_topic(topic: str, retriever: Retriever, llm: BaseLLM) -> tuple[TopicSu
         record.llm_verdict = False
         notes.append(f"model said 'partial' but the topic's own terms barely appear in the documents "
                      f"(term coverage {best_cov:.2f}); treated as not covered")
+    if verified and verdict.coverage == "partial" and not retrieval_ok:
+        # Two weak signals agree (rehearsal: 'laptop repair' - laptops are mentioned, repairs never).
+        verified = False
+        record.llm_verdict = False
+        notes.append("model said 'partial' and retrieval found no strong match; treated as not covered")
     if verified:
         record.supported = True
         if verdict.coverage == "partial":

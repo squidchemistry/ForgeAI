@@ -146,3 +146,29 @@ def test_stalled_category_goes_to_failure_aware_rewrite_next():
     _, log, _, _ = optimizer.run(DEFN, cases, base, evaluate, llm, log=lambda m: None)
     assert "llm_" not in log[0].patch[0].path and log[0].fixed == []
     assert log[1].rationale.startswith("LLM rewrite")  # second try sees the actual failures
+
+
+def test_budget_tracker_projects_one_more_iteration():
+    from forgeai.budget import BudgetTracker
+    from forgeai.config import Budget
+    from forgeai.llm import Usage
+    now = [0.0]
+    usage = Usage()
+    t = BudgetTracker(Budget(max_tokens=1000, max_minutes=10), usage, clock=lambda: now[0])
+    usage.record("agent", prompt=500, completion=100, seconds=1, cached=False)
+    assert t.would_exceed((300, 1.0)) is None               # 600 + 300 <= 1000
+    assert "token budget" in t.would_exceed((500, 1.0))     # 600 + 500 > 1000
+    now[0] = 9.5 * 60
+    assert "time budget" in t.would_exceed((0, 1.0))        # 9.5 + 1 > 10 min
+    usage.record("judge", prompt=0, completion=0, seconds=0, cached=True)  # cache hits cost nothing
+    assert t.used()[0] == 600
+    assert not BudgetTracker(Budget(), usage).limited
+
+
+def test_optimizer_stops_when_budget_says_so():
+    cases = [case(0), case(1)]
+    base = [res(cases[0], False), res(cases[1], True)]
+    calls = []
+    _, log, cards, _ = optimizer.run(DEFN, cases, base, lambda d: calls.append(d) or base, RouterLLM([]),
+                                     log=lambda m: None, budget_stop=lambda: "token budget: 900 used > 1000")
+    assert calls == [] and log == [] and cards == []

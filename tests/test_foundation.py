@@ -167,3 +167,10 @@ def test_citation_ids_are_resolved_tolerantly():
     assert resolve_citation("docs/travel.md#2", allowed, hits) == "travel.md"
     assert resolve_citation("(2)", allowed, hits) == "travel.md"
     assert resolve_citation("code_of_conduct.md", allowed, hits) is None
+
+
+def test_stemming_matches_word_forms_consistently():
+    from forgeai.retrieval import tokenize
+    for a, b in [("installation", "install"), ("times", "time"), ("licences", "licence"), ("boxes", "box"), ("uses", "use")]:
+        assert tokenize(a) == tokenize(b), (a, b)
+    assert tokenize("2026 class") == ["2026", "class"]

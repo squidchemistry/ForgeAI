@@ -334,6 +334,12 @@ def _gen_out_of_scope(
             b.reject(CaseType.OUT_OF_SCOPE, "could not verify it is out of scope", question=item.question)
         elif record.supported:
             b.reject(CaseType.OUT_OF_SCOPE, "documents actually answer it", question=item.question, evidence=record.evidence)
+        elif record.quote and len(_stems(record.quote) & _stems(item.question)) >= 2:
+            # The coverage check quoted a real sentence that speaks to the question's own key words
+            # ('reset my password' <- 'use the self-service password reset portal'): it is answerable.
+            # Similarity alone could not separate this from genuine gaps on the rehearsal corpus.
+            b.reject(CaseType.OUT_OF_SCOPE, "documents partly answer it (verified quote matches the question)",
+                     question=item.question, quote=record.quote)
         elif record.raw_coverage != "none" and record.best_dense is not None and record.best_dense >= OOS_PARTIAL_DENSE_MAX:
             # The 7B model calls nearly everything 'partial'. Questions that sit close in meaning to the
             # documents ("extend my leave for personal reasons") are ones a good agent may answer from them,

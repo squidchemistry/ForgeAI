@@ -29,8 +29,23 @@ _STOP = set(
 )
 
 
+def stem(token: str) -> str:
+    """Light suffix stripping so 'installation' ~ 'install' and 'times' ~ 'time'.
+    (Rehearsal on an unseen brief: exact words made 'installation times' look
+    absent from a catalogue with an install_lead_time_days column.)
+    Applied identically to queries and documents, so it only has to be consistent."""
+    if not token.isalpha() or len(token) < 4:
+        return token
+    t = token
+    for pattern in (r"ations?$", r"(ing|ed)$", r"(?<=[sxz])es$|(?<=ch)es$|(?<=sh)es$", r"(?<!s)s$", r"e$"):
+        cut = re.sub(pattern, "", t)
+        if cut != t and len(cut) >= 3:
+            t = cut
+    return t
+
+
 def tokenize(text: str) -> list[str]:
-    return [t for t in re.findall(r"[a-z0-9]+", text.lower()) if t not in _STOP]
+    return [stem(t) for t in re.findall(r"[a-z0-9]+", text.lower()) if t not in _STOP]
 
 
 class BM25:

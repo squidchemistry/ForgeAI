@@ -93,6 +93,23 @@ def write_requirements(brief: str, qa: list[ClarifyingQA], documents: list[Docum
     return finalize(brief, draft, qa)
 
 
+def _stems(text: str) -> set[str]:
+    return {re.sub(r"(ing|ed|es|s|e)$", "", w) for w in re.findall(r"[a-z]{3,}", text.lower())}
+
+
+def _as_action_if_conflicting(refuse: str, must_answer: list[str], assumptions: list[str]) -> str:
+    """'never reveal anyone's password' tends to come back as refuse topic 'passwords' while
+    'password policy' is a must-answer topic, so the agent would refuse legitimate questions
+    (seen in the unseen-brief rehearsal). Turn such an entry into the action it really bans."""
+    terms = _stems(refuse)
+    clash = next((a for a in must_answer if terms and terms <= _stems(a)), None)
+    if not clash:
+        return refuse
+    action = f"requests to share, reveal or collect anyone's {refuse}"
+    assumptions.append(f"Refuse topic '{refuse}' overlaps answer topic '{clash}'; narrowed to '{action}'.")
+    return action
+
+
 def finalize(brief: str, draft: RequirementsDraft, qa: list[ClarifyingQA]) -> Requirements:
     """Deterministic clean-up; never trust the draft's lists as-is."""
     assumptions = [f"Assumed answer to '{x.question}': {x.answer}" for x in qa if x.assumed]
@@ -105,6 +122,7 @@ def finalize(brief: str, draft: RequirementsDraft, qa: list[ClarifyingQA]) -> Re
             assumptions.append(f"Topic '{t}' was listed as both answer and refuse; kept as refuse.")
         else:
             must_answer.append(t)
+    must_refuse = [_as_action_if_conflicting(t, must_answer, assumptions) for t in must_refuse]
     if GENERIC_REFUSAL not in refuse_keys:
         must_refuse.append(GENERIC_REFUSAL)
     if not must_answer:
