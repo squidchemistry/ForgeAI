@@ -248,7 +248,8 @@ async function viewRun(id, tab = "overview") {
       <a href="#/runs" class="hint">← all runs</a>
       <div class="hero"><div><div class="kicker">${esc(s.id)}</div><h1>${esc(s.name)}</h1><p>${esc(s.description)}</p></div>
         <div class="row"><a class="btn btn-blue" href="#/chat/${enc(id)}">💬 Chat with agent</a>
-        <button class="btn btn-green" id="regress" ${s.finished ? "" : "disabled"}>↻ Regression check</button></div></div>
+        <button class="btn btn-green" id="regress" ${s.finished ? "" : "disabled"} title="Re-run the saved eval set against this agent and diff every case">↻ Regression check</button>
+        <label class="btn btn-orange ${s.finished ? "" : "disabled"}" id="regress-docs-label" tabindex="0" role="button" title="Upload the changed documents: the agent is regenerated from them, the old evals re-run, and cases whose expected facts changed are flagged">📄 Documents changed…<input id="regress-docs" type="file" multiple accept=".pdf,.docx,.md,.txt,.csv" hidden ${s.finished ? "" : "disabled"}></label></div></div>
       <div class="stats">
         <div class="stat bg-yellow"><div class="label">holdout (headline)</div><div class="value">${s.holdout_total ? `${s.holdout_passed}/${s.holdout_total}` : "–"}</div><div class="sub">never seen by the optimizer</div></div>
         <div class="stat"><div class="label">overall</div><div class="value">${pct(s.baseline)} → ${pct(s.final)}</div><div class="sub">baseline → final ${esc(s.version)}</div></div>
@@ -268,9 +269,16 @@ async function viewRun(id, tab = "overview") {
     if (t === "agent") panel.innerHTML = agentPanel(d);
     if (t === "report") panel.innerHTML = `<div class="md">${d.report ? md(d.report) : '<div class="empty">No report yet - the build has not finished.</div>'}</div>`;
     if (t === "regression") {
-      const latest = d.regressions[d.regressions.length - 1];
-      const r = await api(`/api/regression?id=${enc(id)}&name=${enc(latest)}`);
-      panel.innerHTML = `<p class="hint">Latest of ${d.regressions.length}: ${esc(latest)}</p><div class="md">${md(r.markdown)}</div>`;
+      const names = [...d.regressions].reverse();
+      const load = async (name) => {
+        const r = await api(`/api/regression?id=${enc(id)}&name=${enc(name)}`);
+        document.getElementById("regmd").innerHTML = md(r.markdown);
+      };
+      panel.innerHTML = `<div class="row" style="margin-bottom:1rem"><label for="regpick"><strong>Report</strong></label>
+          <select id="regpick" style="max-width:22rem">${names.map((n, i) => `<option value="${esc(n)}">${esc(n)}${i === 0 ? " (latest)" : ""}</option>`).join("")}</select></div>
+        <div class="md" id="regmd"></div>`;
+      document.getElementById("regpick").addEventListener("change", (e) => load(e.target.value));
+      await load(names[0]);
     }
     if (t === "cases") {
       panel.innerHTML = casesPanel(d);
@@ -280,9 +288,17 @@ async function viewRun(id, tab = "overview") {
     panel.querySelectorAll("[data-tip]").forEach((el) => tipOn(el, el.dataset.tip));
   };
   document.querySelectorAll(".subtabs button").forEach((b) => b.addEventListener("click", () => show(b.dataset.t)));
-  document.getElementById("regress").addEventListener("click", async () => {
-    try { const j = await api("/api/regress", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ run: id }) }); location.hash = `#/job/${j.id}`; }
+  const startRegress = async (files) => {
+    const fd = new FormData();
+    fd.append("run", id);
+    for (const f of files || []) fd.append("files", f);
+    try { const j = await api("/api/regress", { method: "POST", body: fd }); location.hash = `#/job/${j.id}`; }
     catch (e) { toast(e.message); }
+  };
+  document.getElementById("regress").addEventListener("click", () => startRegress());
+  document.getElementById("regress-docs").addEventListener("change", (e) => { if (e.target.files.length) startRegress(e.target.files); });
+  document.getElementById("regress-docs-label").addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); document.getElementById("regress-docs").click(); }
   });
   show(tab);
 }

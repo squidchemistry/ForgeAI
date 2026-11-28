@@ -196,13 +196,22 @@ class JobRunner:
 # --------------------------------------------------------------------------- #
 
 
+async def _save_uploads(files: list[UploadFile], folder: Path) -> list[str]:
+    """Keep supported document types only; file names are reduced to their base name."""
+    folder.mkdir(parents=True, exist_ok=True)
+    saved = []
+    for f in files:
+        fname = Path(f.filename or "").name
+        if not fname or Path(fname).suffix.lower() not in SUPPORTED:
+            continue
+        (folder / fname).write_bytes(await f.read())
+        saved.append(fname)
+    return saved
+
+
 class ChatIn(BaseModel):
     run: str
     question: str
-
-
-class RegressIn(BaseModel):
-    run: str
 
 
 def create_app(runs_root: Path = Path("runs"), settings: Settings | None = None) -> FastAPI:
@@ -273,14 +282,7 @@ def create_app(runs_root: Path = Path("runs"), settings: Settings | None = None)
         if base.exists():
             raise HTTPException(409, f"a build called '{name}' already exists")
         docs = base / "inputs" / "docs"
-        docs.mkdir(parents=True)
-        saved = []
-        for f in files:
-            fname = Path(f.filename or "").name
-            if Path(fname).suffix.lower() not in SUPPORTED:
-                continue
-            (docs / fname).write_bytes(await f.read())
-            saved.append(fname)
+        saved = await _save_uploads(files, docs)
         if not saved:
             raise HTTPException(400, f"no supported documents ({', '.join(sorted(SUPPORTED))})")
         (base / "inputs" / "brief.txt").write_text(brief.strip(), encoding="utf-8")
@@ -295,14 +297,25 @@ def create_app(runs_root: Path = Path("runs"), settings: Settings | None = None)
         return jobs.start("build", f"build {name}", work).view()
 
     @app.post("/api/regress")
-    def run_regress(body: RegressIn) -> dict:
-        d = resolve_run(root, body.run)
+    async def run_regress(run: str = Form(...), files: list[UploadFile] | None = File(None)) -> dict:
+        """Same documents: re-run the saved evals against the run's agent. With files: the
+        documents changed - regenerate the agent from them and flag stale expectations."""
+        d = resolve_run(root, run)
+        docs = None
+        if files:
+            docs = root / "_scratch" / "ui" / "regress" / f"{time.strftime('%Y%m%d-%H%M%S')}-{uuid.uuid4().hex[:6]}" / "docs"
+            saved = await _save_uploads(files, docs)
+            if not saved:
+                raise HTTPException(400, f"no supported documents ({', '.join(sorted(SUPPORTED))})")
 
         def work(log) -> dict:
-            md, summary = regress.run(d, settings, embedder=OllamaEmbedder(settings), log=log)
-            return {"run": body.run, "report": md.name, "fixed": summary["fixed"], "regressed": summary["regressed"]}
+            if docs:
+                log(f"[ui] documents changed: {', '.join(sorted(p.name for p in docs.iterdir()))}")
+            md, summary = regress.run(d, settings, docs_dir=docs, embedder=OllamaEmbedder(settings), log=log)
+            return {"run": run, "report": md.name, "fixed": summary["fixed"], "regressed": summary["regressed"],
+                    "gate_failed": summary["gate_failed"]}
 
-        return jobs.start("regress", f"regression check {body.run}", work).view()
+        return jobs.start("regress", f"regression check {run}" + (" (documents changed)" if docs else ""), work).view()
 
     @app.get("/api/job")
     def job(id: str, since: int = 0) -> dict:

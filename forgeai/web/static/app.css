@@ -125,7 +125,9 @@ main { padding: clamp(1rem, 3vw, 2rem); max-width: 1280px; margin: 0 auto; }
 .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
 .btn:disabled { opacity: .55; cursor: not-allowed; transform: none; box-shadow: var(--shadow-sm); }
 .btn-pink { background: var(--pink); } .btn-blue { background: var(--blue); } .btn-green { background: var(--green); }
-.btn-plain { background: var(--surface); }
+.btn-plain { background: var(--surface); } .btn-orange { background: var(--orange); }
+.btn.disabled { opacity: .55; cursor: not-allowed; pointer-events: none; box-shadow: var(--shadow-sm); }
+label.btn:focus-within { outline: 3px solid var(--ink); outline-offset: 2px; }
 .btn-small { padding: .3rem .6rem; font-size: .9rem; }
 
 /* ---------- forms ---------- */

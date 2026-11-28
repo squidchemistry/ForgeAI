@@ -110,17 +110,22 @@ def build(
 def regress(
     run_dir: Path = typer.Argument(..., help="a finished build's run directory"),
     agent: Optional[Path] = typer.Option(None, help="agent definition to test (default: the run's agent.json)"),
+    docs: Optional[Path] = typer.Option(None, help="changed documents folder: regenerate the agent from it, "
+                                                   "flag eval cases whose expected facts changed"),
     baseline: Optional[Path] = typer.Option(None, help="results to compare against (default: results/final.json)"),
     embeddings: bool = typer.Option(True, help="use dense embeddings (off = BM25 only)"),
     config: Optional[Path] = None,
 ):
-    """Re-run a build's saved evals against an (edited) agent; exit 1 on any regression."""
+    """Re-run a build's saved evals against an edited agent, or an agent regenerated from changed
+    documents (--docs). Exit 1 on any agent regression or mishandled document change."""
     from . import regress as regression
 
+    if agent and docs:
+        raise typer.BadParameter("use --agent or --docs, not both")
     s = load_settings(config)
-    md, summary = regression.run(run_dir, s, agent_path=agent, baseline_path=baseline,
+    md, summary = regression.run(run_dir, s, agent_path=agent, docs_dir=docs, baseline_path=baseline,
                                  embedder=_embedder(s, embeddings), log=lambda m: console.print(escape(m)))
-    raise typer.Exit(1 if summary["regressed"] else 0)
+    raise typer.Exit(1 if summary["gate_failed"] else 0)
 
 
 @app.command()

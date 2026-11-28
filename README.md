@@ -31,7 +31,7 @@ A neo-brutalist single page served by FastAPI on 127.0.0.1 only. It lets you:
 - **Browse runs:** every run in `runs/` with its holdout headline, version chart, scorecard, guard and tool decisions, the optimizer timeline (kept or reverted, with the exact patch), every eval case (the agent's answer, citations and grader notes), the report and regression reports.
 - **Chat:** talk to any produced agent, with citations, tool calls, refusals and retrieved passages shown.
 - **Build:** upload a brief and documents and watch the unattended build's log live. UI builds go to `runs/_scratch/ui/`.
-- **Regression check:** one click from any run.
+- **Regression check:** one click from any run, or upload changed documents ("Documents changed…") to regenerate the agent and see what broke.
 
 GPU jobs run one at a time.
 
@@ -41,6 +41,7 @@ Useful options:
 forge build <brief> <docs> --out runs/x --auto --max-minutes 30   # budget cap (also --max-tokens)
 forge build <brief> <docs> --out runs/x --review                  # approve/edit requirements before generation
 forge regress runs/hr --agent my_edited_agent.json                # re-run saved evals; exit 1 on regressions
+forge regress runs/hr --docs demos/hr_v2/docs                      # documents changed: regenerate the agent, flag stale evals
 ```
 
 ### No local GPU?
@@ -67,7 +68,7 @@ forgeai/
   chat.py          CLI chat runner
   pipeline.py      end-to-end orchestration and run directory
   budget.py        token/time cap on optimizer work (stretch)
-  regress.py       `forge regress`: saved evals vs an edited agent (stretch)
+  regress.py       `forge regress`: saved evals vs an edited or regenerated agent (stretch)
   web/             `forge ui`: FastAPI backend + static neo-brutalist front end (stretch)
   stages/          intake, groundability, generator, evalgen, judge, optimizer, report
   prompts/*.md     every prompt the factory uses (committed)
@@ -86,7 +87,7 @@ examples/smoke/    hand-written definition that exercises the runtime
 | 2 | Groundability guard | done: absolute retrieval signals + LLM coverage verdict with a **verified verbatim quote**; gaps move to must_refuse |
 | – | Stretch: human checkpoint | done: `--review` |
 | – | Stretch: budget cap | done: `--max-tokens` / `--max-minutes` (or `budget:` in forgeai.yaml). Core stages always run so a report is always written; before each optimizer iteration the spend so far plus the measured cost of one eval pass is checked, and the report states why optimization stopped |
-| – | Stretch: regression mode | done: `forge regress <run> [--agent edited.json]` re-runs the saved eval set (same eval date), diffs every case against `results/final.json`, writes `regression/<time>.md`, exits 1 on any regression (CI gate) |
+| – | Stretch: regression mode | done: `forge regress <run> [--agent edited.json \| --docs new_docs/]` re-runs the saved eval set (same eval date) and diffs every case against `results/final.json`. With `--docs` the agent is **regenerated** from the changed documents (guard + generator on the pre-guard requirements, kept optimizer patches replayed); every expected fact is re-checked against the new text, so each regression is labelled *document changed* or *agent*, and the agent's answer to a changed fact is checked for the new vs the old value. Writes `regression/<time>.md`; exits 1 on agent regressions or stale facts the agent still states (CI gate). Demo: [`demos/hr_v2`](demos/hr_v2/CHANGES.md) |
 | – | Stretch: UI | done: `forge ui`. Browse runs, chat with agents, start builds and regression checks from the browser (see above) |
 | – | Stretch: tournament, naive-RAG baseline | not built |
 | 3 | Agent generator | done: deterministic retrieval heuristics; tools pass 3 checks (corpus gate, verified quote, trigger term); prompt in named sections |
@@ -137,3 +138,4 @@ Known remaining weaknesses, found by reading every failure by hand (see [`demos/
 - The eval generator can still produce a multi-document question that glues two unrelated topics together. Verification proves that each fact is in its source, not that the question is well posed.
 - The judge can miss a plausible-sounding inference the sources don't state ("unpaid leave policies are separate from disciplinary actions"). Invented numbers are always caught by the deterministic check; invented reasoning without numbers relies on the 8B judge.
 - The 7B agent over-answers questions next to its domain ("is there a way to get a new laptop if mine is broken?") instead of refusing. In the rehearsal, neither prompt edits nor the LLM rewrite fixed it. A retrieval-score floor was considered and rejected on the data: the top retrieval scores of out-of-scope and answerable questions overlap (rehearsal 0.68-0.75 vs 0.67-0.87; procurement fully overlapping). A stronger agent model is the real fix.
+- The eval judge's refusal check is lenient: the agent's own `refused` flag, or a refusal phrase, is enough. An answer that gives generic advice and then redirects can pass as a refusal (HR holdout oos-05), and an invented procedure that ends with the scope disclaimer can be scored as a "wrong refusal" instead of a hallucination (HR v2 ans-12). Regression mode already uses a stricter rule: at most 12 words of substance besides the refusal. The main judge has not been switched yet, because that changes the committed demo scores (HR holdout would read 5/6).

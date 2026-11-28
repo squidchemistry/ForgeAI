@@ -90,3 +90,31 @@ def test_serves_the_page(client):
     page = c.get("/")
     assert page.status_code == 200 and "<title>ForgeAI</title>" in page.text
     assert c.get("/static/app.js").status_code == 200
+
+
+def test_regress_accepts_changed_documents(client, monkeypatch):
+    c, root = client
+    bad = [("files", ("notes.exe", b"x", "application/octet-stream"))]
+    assert c.post("/api/regress", data={"run": "hr"}, files=bad).status_code == 400
+    assert c.post("/api/regress", data={"run": "../tests"}).status_code == 404
+
+    from forgeai import regress
+
+    seen = {}
+
+    def fake_run(run_dir, settings, *, docs_dir=None, embedder=None, log=print, **kw):
+        seen["docs"] = docs_dir
+        log("fake regress")
+        return run_dir / "regression" / "x.md", {"fixed": [], "regressed": ["ans-07"], "gate_failed": False}
+
+    monkeypatch.setattr(regress, "run", fake_run)
+    ok = [("files", ("leave_policy.md", b"# Leave\n\nStaff get 26 days.", "text/markdown"))]
+    job = c.post("/api/regress", data={"run": "hr"}, files=ok).json()
+    for _ in range(50):
+        view = c.get("/api/job", params={"id": job["id"]}).json()
+        if view["status"] != "running":
+            break
+        time.sleep(0.05)
+    assert view["status"] == "done" and view["result"]["gate_failed"] is False
+    assert seen["docs"].parent.parent == root / "_scratch" / "ui" / "regress"
+    assert (seen["docs"] / "leave_policy.md").exists()
