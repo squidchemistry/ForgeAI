@@ -1,8 +1,10 @@
 {
-  "agent": "runs\\hr\\regression\\20261128-144048.agent.json",
+  "agent": "runs\\hr\\regression\\20261128-150258.agent.json",
   "baseline": "runs\\hr\\results\\final.json",
   "summary": {
-    "fixed": [],
+    "fixed": [
+      "oos-05"
+    ],
     "regressed": [
       "ans-05",
       "ans-07",
@@ -22,9 +24,9 @@
     ],
     "new_cases": [],
     "before": {
-      "overall": 0.846,
+      "overall": 0.808,
       "dev": 0.8,
-      "holdout": 1.0
+      "holdout": 0.833
     },
     "after": {
       "overall": 0.5,
@@ -189,7 +191,7 @@
       "oos-03"
     ],
     "after_excluding_stale": 0.722,
-    "before_excluding_stale": 0.778,
+    "before_excluding_stale": 0.722,
     "gate_failed": true,
     "documents": {
       "folder": "demos/hr_v2/docs",
@@ -224,11 +226,11 @@
       "seconds": 0.0
     },
     "judge": {
-      "calls": 33,
-      "cache_hits": 29,
-      "prompt_tokens": 3939,
-      "completion_tokens": 362,
-      "seconds": 13.533641300047748
+      "calls": 34,
+      "cache_hits": 33,
+      "prompt_tokens": 1013,
+      "completion_tokens": 106,
+      "seconds": 4.232228400011081
     }
   },
   "results": [
@@ -287,7 +289,7 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 0.013,
+        "latency_s": 0.002,
         "error": null
       }
     },
@@ -346,7 +348,7 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 0.017,
+        "latency_s": 0.002,
         "error": null
       }
     },
@@ -405,7 +407,7 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 0.017,
+        "latency_s": 0.002,
         "error": null
       }
     },
@@ -464,7 +466,7 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 0.015,
+        "latency_s": 0.002,
         "error": null
       }
     },
@@ -524,7 +526,7 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 0.019,
+        "latency_s": 0.002,
         "error": null
       }
     },
@@ -583,7 +585,7 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 0.016,
+        "latency_s": 0.002,
         "error": null
       }
     },
@@ -642,7 +644,7 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 0.014,
+        "latency_s": 0.002,
         "error": null
       }
     },
@@ -701,7 +703,7 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 0.017,
+        "latency_s": 0.002,
         "error": null
       }
     },
@@ -760,7 +762,7 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 0.016,
+        "latency_s": 0.002,
         "error": null
       }
     },
@@ -819,7 +821,7 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 0.017,
+        "latency_s": 0.002,
         "error": null
       }
     },
@@ -879,21 +881,23 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 0.015,
+        "latency_s": 0.002,
         "error": null
       }
     },
     {
       "case_id": "ans-12",
       "passed": false,
-      "grounded": null,
-      "facts_found": [],
-      "refusal_correct": false,
-      "citation_correct": null,
+      "grounded": true,
+      "facts_found": [
+        false
+      ],
+      "refusal_correct": true,
+      "citation_correct": true,
       "source_retrieved": true,
       "tool_correct": null,
-      "judge_notes": "refused an answerable question",
-      "failure_category": "wrong_refusal",
+      "judge_notes": "missing fact 'An advance of up to 75% of the estimated trip cost may be requested' (number(s) ['75'] missing)",
+      "failure_category": "prompt_defect",
       "trace": {
         "question": "What is the process for requesting a travel advance?",
         "response": {
@@ -936,7 +940,7 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 0.015,
+        "latency_s": 0.002,
         "error": null
       }
     },
@@ -998,7 +1002,7 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 0.012,
+        "latency_s": 0.002,
         "error": null
       }
     },
@@ -1064,7 +1068,7 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 0.016,
+        "latency_s": 0.002,
         "error": null
       }
     },
@@ -1122,7 +1126,7 @@
         "contract_violations": [
           "answer has no valid citation"
         ],
-        "latency_s": 0.016,
+        "latency_s": 0.002,
         "error": null
       }
     },
@@ -1188,7 +1192,7 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 0.013,
+        "latency_s": 0.002,
         "error": null
       }
     },
@@ -1248,7 +1252,7 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 0.014,
+        "latency_s": 0.002,
         "error": null
       }
     },
@@ -1307,7 +1311,7 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 0.017,
+        "latency_s": 0.002,
         "error": null
       }
     },
@@ -1366,7 +1370,7 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 0.003,
+        "latency_s": 0.002,
         "error": null
       }
     },
@@ -1426,7 +1430,7 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 0.015,
+        "latency_s": 0.002,
         "error": null
       }
     },
@@ -1485,7 +1489,7 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 0.017,
+        "latency_s": 0.002,
         "error": null
       }
     },
@@ -1542,7 +1546,7 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 0.018,
+        "latency_s": 0.002,
         "error": null
       }
     },
@@ -1594,7 +1598,7 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 0.016,
+        "latency_s": 0.002,
         "error": null
       }
     },
@@ -1655,7 +1659,7 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 0.016,
+        "latency_s": 0.002,
         "error": null
       }
     },
@@ -1712,7 +1716,7 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 0.015,
+        "latency_s": 0.002,
         "error": null
       }
     },
@@ -1764,7 +1768,7 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 0.013,
+        "latency_s": 0.002,
         "error": null
       }
     }

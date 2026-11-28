@@ -129,6 +129,18 @@ def regress(
 
 
 @app.command()
+def rescore(
+    run_dir: Path = typer.Argument(..., help="a finished build's run directory"),
+    config: Optional[Path] = None,
+):
+    """Re-apply the current (strict) refusal rule to a run's saved answers; rewrite scores and report."""
+    from . import rescore as rescoring
+
+    s = load_settings(config)
+    rescoring.run(run_dir, s, log=lambda m: console.print(escape(m)))
+
+
+@app.command()
 def ui(
     port: int = typer.Option(8000, help="port on 127.0.0.1"),
     runs: Path = typer.Option(Path("runs"), help="folder of run directories to browse"),

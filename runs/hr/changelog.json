@@ -18,7 +18,7 @@
     ],
     "score_before": 0.8,
     "score_after": 0.75,
-    "holdout_before": 1.0,
+    "holdout_before": 0.833,
     "holdout_after": 1.0,
     "fixed": [],
     "regressions": [
@@ -46,8 +46,8 @@
     ],
     "score_before": 0.8,
     "score_after": 0.75,
-    "holdout_before": 1.0,
-    "holdout_after": 1.0,
+    "holdout_before": 0.833,
+    "holdout_after": 0.833,
     "fixed": [],
     "regressions": [
       "ans-12"
@@ -72,8 +72,8 @@
     ],
     "score_before": 0.8,
     "score_after": 0.7,
-    "holdout_before": 1.0,
-    "holdout_after": 1.0,
+    "holdout_before": 0.833,
+    "holdout_after": 0.833,
     "fixed": [],
     "regressions": [
       "ans-04",

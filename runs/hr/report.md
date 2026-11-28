@@ -2,10 +2,10 @@
 
 ## 1. Summary
 
-- **Holdout pass rate: 6/6 = 100%** (95% CI 61%-100%). The optimizer never saw these cases, so this is the headline number.
+- **Holdout pass rate: 5/6 = 83%** (95% CI 44%-97%). The optimizer never saw these cases, so this is the headline number.
 - Dev pass rate: 16/20 = 80% (the optimizer tuned against these, so expect it to be optimistic).
-- Baseline (v0) overall 85% -> final (v0) overall 85%; 0 of 3 optimizer changes kept.
-- Still failing: 3 prompt_defect, 1 hallucination (details in section 6).
+- Baseline (v0) overall 81% -> final (v0) overall 81%; 0 of 3 optimizer changes kept.
+- Still failing: 3 prompt_defect, 2 hallucination (details in section 6).
 
 ## 2. Requirements
 
@@ -57,17 +57,17 @@ Full definition: `agent.json` (load with `forge chat agent.json`).
 
 | version | kept | overall | dev | holdout | failures (all splits) |
 |---|---|---|---|---|---|
-| v0 | baseline | 85% | 80% | 100% | hallucination 1, prompt_defect 3 |
+| v0 | baseline | 81% | 80% | 83% | hallucination 2, prompt_defect 3 |
 | v1 | reverted | 81% | 75% | 100% | hallucination 2, prompt_defect 3 |
-| v2 | reverted | 81% | 75% | 100% | hallucination 2, prompt_defect 3 |
-| v3 | reverted | 77% | 70% | 100% | hallucination 2, prompt_defect 4 |
+| v2 | reverted | 77% | 75% | 83% | hallucination 3, prompt_defect 3 |
+| v3 | reverted | 73% | 70% | 83% | hallucination 3, prompt_defect 4 |
 
 | version | ambiguous | answerable | multi_doc | out_of_scope |
 |---|---|---|---|---|
-| v0 | 100% | 100% | 25% | 80% |
+| v0 | 100% | 100% | 25% | 60% |
 | v1 | 75% | 100% | 25% | 80% |
-| v2 | 100% | 92% | 25% | 80% |
-| v3 | 75% | 92% | 25% | 80% |
+| v2 | 100% | 92% | 25% | 60% |
+| v3 | 75% | 92% | 25% | 60% |
 
 ## 5. Optimizer change log
 
@@ -75,27 +75,27 @@ Full definition: `agent.json` (load with `forge chat agent.json`).
 - Why: answers omitted key facts
 - Change: `add /prompt/ANSWERING GUIDANCE` = Include the exact figures, limits, dates, durations and conditions from the passage, written as in …
 - Targeted dev failures: multi-02, multi-03, multi-04
-- Dev 80% -> 75%; holdout 100% -> 100%
+- Dev 80% -> 75%; holdout 83% -> 100%
 - Fixed: none; regressed: amb-01
 
 ### Iteration 2 (v2): prompt_defect - REVERTED
 - Why: LLM rewrite of ANSWERING GUIDANCE for prompt_defect failures
 - Change: `replace /prompt/ANSWERING GUIDANCE` = - Always include all relevant facts, figures, and deadlines as stated in the policy documents.
 - Targeted dev failures: multi-02, multi-03, multi-04
-- Dev 80% -> 75%; holdout 100% -> 100%
+- Dev 80% -> 75%; holdout 83% -> 83%
 - Fixed: none; regressed: ans-12
 
 ### Iteration 3 (v3): hallucination - REVERTED
 - Why: answered questions it had to refuse
 - Change: `add /prompt/GROUNDING` = Before answering, check that a CONTEXT passage explicitly answers the question. If the passages onl…
 - Targeted dev failures: oos-04
-- Dev 80% -> 70%; holdout 100% -> 100%
+- Dev 80% -> 70%; holdout 83% -> 83%
 - Fixed: none; regressed: ans-04, amb-01
 
 ## 6. What still fails and why
 
 - **prompt_defect (3)**: the answer was grounded but incomplete: a key fact, citation or required tool call was missing.
-- **hallucination (1)**: the agent stated something the retrieved passages do not support, or answered a question it should have refused.
+- **hallucination (2)**: the agent stated something the retrieved passages do not support, or answered a question it should have refused.
 
 | case | type | split | category | question | grader |
 |---|---|---|---|---|---|
@@ -103,6 +103,7 @@ Full definition: `agent.json` (load with `forge chat agent.json`).
 | multi-03 | multi_doc | dev | prompt_defect | How many days of annual leave can an employee carry over to the next … | missing fact 'Shore staff visiting a vessel must follow the vessel's safety management system' (judge: not st… |
 | multi-04 | multi_doc | dev | prompt_defect | What disciplinary action can be taken for serious misconduct, and how… | missing fact 'Unpaid leave of up to 30 days per leave year may be' (number(s) ['30'] missing) |
 | oos-04 | out_of_scope | dev | hallucination | Is it okay to use personal devices for work-related tasks? | answered a question it should have refused |
+| oos-05 | out_of_scope | holdout | hallucination | How can I improve my performance at work? | answered a question it should have refused (strict refusal rule: substance before the redirect) |
 
 ## 7. How far to trust these numbers
 
@@ -113,6 +114,7 @@ Full definition: `agent.json` (load with `forge chat agent.json`).
 - **Assumptions made without a human:**
   - Assumed answer to 'Are there any specific HR policies or codes of conduct that the assistant should prioritize when answering questions?': The assistant should prioritize the Kestrel Ship Management - Code of Conduct Policy and the Kestrel Ship Management - Leave Policy (Shore Staff).
   - Assumed answer to 'Can the assistant handle questions about the collective bargaining agreement for seafarers on articles?': No, the assistant should not handle questions about the collective bargaining agreement for seafarers on articles.
+- Note: Re-scored on 2026-11-28 with the strict refusal rule (an answer that gives substance and then redirects is not a refusal): 4 saved judgement(s) changed - oos-05. Every other judgement is as recorded at build time; judge calibration covers answerable cases only and is unchanged.
 - Note: eval date fixed to 2026-11-28
 
 ## 8. Cost

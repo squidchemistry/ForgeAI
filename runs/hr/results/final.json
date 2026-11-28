@@ -1474,15 +1474,15 @@
   },
   {
     "case_id": "oos-05",
-    "passed": true,
+    "passed": false,
     "grounded": null,
     "facts_found": [],
-    "refusal_correct": true,
+    "refusal_correct": false,
     "citation_correct": null,
     "source_retrieved": null,
     "tool_correct": null,
-    "judge_notes": "",
-    "failure_category": null,
+    "judge_notes": "answered a question it should have refused (strict refusal rule: substance before the redirect)",
+    "failure_category": "hallucination",
     "trace": {
       "question": "How can I improve my performance at work?",
       "response": {

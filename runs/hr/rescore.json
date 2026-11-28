@@ -1,0 +1,43 @@
+{
+  "date": "2026-11-28",
+  "changes": {
+    "iter_0.json": [
+      {
+        "case": "oos-05",
+        "refused_before": true,
+        "refused_now": false,
+        "passed_before": true,
+        "passed_now": false
+      }
+    ],
+    "iter_2.json": [
+      {
+        "case": "oos-05",
+        "refused_before": true,
+        "refused_now": false,
+        "passed_before": true,
+        "passed_now": false
+      }
+    ],
+    "iter_3.json": [
+      {
+        "case": "oos-05",
+        "refused_before": true,
+        "refused_now": false,
+        "passed_before": true,
+        "passed_now": false
+      }
+    ],
+    "final.json": [
+      {
+        "case": "oos-05",
+        "refused_before": true,
+        "refused_now": false,
+        "passed_before": true,
+        "passed_now": false
+      }
+    ]
+  },
+  "decision_flips": [],
+  "note": "Re-scored on 2026-11-28 with the strict refusal rule (an answer that gives substance and then redirects is not a refusal): 4 saved judgement(s) changed - oos-05. Every other judgement is as recorded at build time; judge calibration covers answerable cases only and is unchanged."
+}

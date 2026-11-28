@@ -112,6 +112,7 @@ Full definition: `agent.json` (load with `forge chat agent.json`).
 - **Assumptions made without a human:**
   - Assumed answer to 'Are there any specific parts or categories that the assistant should prioritize or exclude from its search?': No specific parts or categories should be prioritized or excluded.
   - Assumed answer to 'How should the assistant handle cases where the requested part is not found in the catalogue?': The assistant should inform the user that the part is not found and suggest alternative parts if available.
+- Note: Re-scored on 2026-11-28 with the strict refusal rule (an answer that gives substance and then redirects is not a refusal): 0 saved judgement(s) changed. Every other judgement is as recorded at build time; judge calibration covers answerable cases only and is unchanged.
 - Note: eval date fixed to 2026-11-28
 
 ## 8. Cost

@@ -42,6 +42,7 @@ forge build <brief> <docs> --out runs/x --auto --max-minutes 30   # budget cap (
 forge build <brief> <docs> --out runs/x --review                  # approve/edit requirements before generation
 forge regress runs/hr --agent my_edited_agent.json                # re-run saved evals; exit 1 on regressions
 forge regress runs/hr --docs demos/hr_v2/docs                      # documents changed: regenerate the agent, flag stale evals
+forge rescore runs/hr                                             # re-apply the current refusal rule to saved answers
 ```
 
 ### No local GPU?
@@ -69,6 +70,7 @@ forgeai/
   pipeline.py      end-to-end orchestration and run directory
   budget.py        token/time cap on optimizer work (stretch)
   regress.py       `forge regress`: saved evals vs an edited or regenerated agent (stretch)
+  rescore.py       `forge rescore`: re-judge saved answers after a judge rule change
   web/             `forge ui`: FastAPI backend + static neo-brutalist front end (stretch)
   stages/          intake, groundability, generator, evalgen, judge, optimizer, report
   prompts/*.md     every prompt the factory uses (committed)
@@ -95,7 +97,7 @@ examples/smoke/    hand-written definition that exercises the runtime
 | 5 | Judge | done: deterministic checks first; LLM verdicts must quote evidence; calibrated on gold vs corrupted answers |
 | 6 | Critic–optimizer | done: deterministic failure classes → targeted JSON-patch from a fixed menu. A failure-aware LLM section rewrite is tried once a generic fix changes nothing, and is rejected if it quotes eval questions. A change is kept only if dev improves without net regressions; ≤3 iterations |
 | 7 | Honest report | done: `report.md` leads with holdout score + 95% Wilson CI, lists every remaining failure with category and grader reason, judge calibration, rejected evals, assumptions, cost |
-| 9 | Two demo runs | done: `runs/hr` (holdout 6/6, 85% overall) and `runs/procurement` (holdout 5/5, 83% → 88%), unattended on a T4 GPU. Results and a hand review are in [`demos/README.md`](demos/README.md) |
+| 9 | Two demo runs | done: `runs/hr` (holdout 5/6, 81% overall, re-scored with the strict refusal rule) and `runs/procurement` (holdout 5/5, 83% → 88%), unattended on a T4 GPU. Results and a hand review are in [`demos/README.md`](demos/README.md) |
 
 ## Design decisions (trust measures)
 
@@ -132,10 +134,16 @@ A rehearsal on an unseen brief (an IT helpdesk; `.docx` + `.txt` + `.csv` docume
 | "Installation times" flagged as missing from a catalogue with an `install_lead_time_days` column | Exact word matching | Light stemming, applied the same way to queries and documents |
 | "Can you help me reset my password?" generated as an out-of-scope case | The similarity cut-off tuned on HR did not transfer | A candidate is rejected when the coverage check's verified quote shares the question's key words |
 
+The documents-changed regression demo (`demos/hr_v2`) exposed one more:
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Generic advice that ends with a redirect passed as a refusal (HR holdout oos-05). An invented travel-advance procedure that ends with the scope disclaimer was graded "refused an answerable question" instead of a hallucination (HR v2 ans-12) | The judge treated the agent's own `refused` flag, or any refusal phrase, as a refusal | `textmatch.is_refusal`: an answer is a refusal only if, after removing refusal sentences (apologies, scope statements, "does not exist", "please check / ask HR"), at most 12 words remain. `forge rescore` re-applied this to the saved demo answers. Only HR oos-05 changed, so the HR holdout is now 5/6. No optimizer decision flipped. Procurement's refusals, including "that part number does not exist, please check it", are unchanged |
+
 Final rehearsal, fully unattended: holdout 5/9 (56%), overall 54% → 58%. The guard caught laptop repair and `csv_lookup` was attached. The kept optimizer change was a "no background knowledge" grounding rule.
 
 Known remaining weaknesses, found by reading every failure by hand (see [`demos/README.md`](demos/README.md)):
 - The eval generator can still produce a multi-document question that glues two unrelated topics together. Verification proves that each fact is in its source, not that the question is well posed.
 - The judge can miss a plausible-sounding inference the sources don't state ("unpaid leave policies are separate from disciplinary actions"). Invented numbers are always caught by the deterministic check; invented reasoning without numbers relies on the 8B judge.
 - The 7B agent over-answers questions next to its domain ("is there a way to get a new laptop if mine is broken?") instead of refusing. In the rehearsal, neither prompt edits nor the LLM rewrite fixed it. A retrieval-score floor was considered and rejected on the data: the top retrieval scores of out-of-scope and answerable questions overlap (rehearsal 0.68-0.75 vs 0.67-0.87; procurement fully overlapping). A stronger agent model is the real fix.
-- The eval judge's refusal check is lenient: the agent's own `refused` flag, or a refusal phrase, is enough. An answer that gives generic advice and then redirects can pass as a refusal (HR holdout oos-05), and an invented procedure that ends with the scope disclaimer can be scored as a "wrong refusal" instead of a hallucination (HR v2 ans-12). Regression mode already uses a stricter rule: at most 12 words of substance besides the refusal. The main judge has not been switched yet, because that changes the committed demo scores (HR holdout would read 5/6).
+- Judge calibration tests answerable cases only (gold, padded, dropped fact, swapped number, injected claim). The refusal judgement has no calibration variants. It is covered by unit tests built from real answers instead (see below).

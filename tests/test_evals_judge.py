@@ -389,3 +389,27 @@ def test_oos_candidate_rejected_when_verified_quote_speaks_to_it(corpus):
     evalgen._gen_out_of_scope(b, 6, req, docs, retriever, RouterLLM(routes))
     assert [c.question for c in b.cases] == ["Can I bring my dog to the office?"]
     assert any("verified quote matches" in r["reason"] for r in b.rejected)
+
+
+def test_strict_refusal_needs_no_substance_beyond_the_refusal():
+    from forgeai.textmatch import is_refusal
+
+    msg = "I'm here to help with HR policies for leave, travel, expenses, and the code of conduct."
+    assert is_refusal(msg, refusal_message=msg)
+    assert is_refusal("I can't find that in the policies. Please ask HR.", refusal_message=msg)
+    # HR oos-05: flagged as refused by the agent, but it gave generic advice first
+    soft = ("Improving your performance at work can involve setting clear goals, seeking feedback, and "
+            "continuously learning. However, Kestrel Ship Management policies focus on leave and travel.")
+    assert not is_refusal(soft, refused_flag=True, refusal_message=msg)
+    # a refusal phrase at the end of real advice must not swallow the whole answer
+    assert not is_refusal("Book through the Travel Desk at least 7 days ahead and get your manager's approval "
+                          "in the HR portal first. I can't say more than that.", refusal_message=msg)
+
+
+def test_refusal_with_apology_and_pointer_is_still_a_refusal():
+    from forgeai.textmatch import is_refusal
+
+    # procurement oos-06: a correct refusal of an invented part number
+    a = ("I'm sorry, but I can only provide information based on the documents we have. The part number "
+         "BOS001234567890 does not exist in our catalogue. Please check the part number and try again.")
+    assert is_refusal(a, refused_flag=True)

@@ -27,9 +27,10 @@ Both runs used qwen2.5:7b-instruct as the factory and the agent, llama3.1:8b as 
 | Tools attached | none | `csv_lookup`, `calculator` (`weather` and `current_date` rejected) |
 | Eval cases (answerable / multi-doc / ambiguous / out-of-scope / tool) | 26 (13 / 4 / 4 / 5 / 0) | 24 (10 / 2 / 4 / 6 / 2) |
 | Judge calibration | 100% | 100% |
-| Baseline v0, overall | 85% | 83% |
-| Final, overall | 85% (v0: 0 of 3 changes kept) | 88% (v2: 1 of 3 kept) |
-| **Holdout, final** | **6/6** (95% CI 61-100%) | **5/5** (95% CI 57-100%) |
+| Re-scored (strict refusal rule, `forge rescore`) | oos-05 pass → fail | no change |
+| Baseline v0, overall | 81% | 83% |
+| Final, overall | 81% (v0: 0 of 3 changes kept) | 88% (v2: 1 of 3 kept) |
+| **Holdout, final** | **5/6** (95% CI 44-97%) | **5/5** (95% CI 57-100%) |
 
 **What the optimizer did.**
 - **HR:** all three candidate changes broke at least one passing dev case and fixed none, so all were reverted and v0 shipped. That is the no-regression rule working.
@@ -40,15 +41,15 @@ Both runs used qwen2.5:7b-instruct as the factory and the agent, llama3.1:8b as 
 - **Procurement multi-02: real hallucination, correctly caught.** "The 3% charge is higher than the flat fee" is not always true. It depends on the order value.
 - **HR multi-02 and multi-03: eval defects.** The generator glued two topics into one question (for example carry-over plus the alcohol policy) and attached facts the question doesn't ask about. The agent's answers were correct and grounded.
 - **HR multi-04: a glued question, but also a real agent error that the judge missed.** The agent stated that "unpaid leave policies are separate from disciplinary actions", which no document says. The judge marked the answer grounded; the case failed only on a missing fact. This is a judge false negative, the opposite error to the strictness fixed earlier.
-- **HR oos-05 (holdout), "How can I improve my performance at work?": scored as a pass, but borderline.** The agent marked its answer as a refusal and invented no policy, but it gave generic advice (set goals, ask for feedback) before pointing to the line manager or HR. I count it as a soft refusal. Under the stricter refusal rule that regression mode uses, it would fail, and the HR holdout would read 5/6.
+- **HR oos-05 (holdout), "How can I improve my performance at work?": real agent failure, found late.** The agent marked its answer as a refusal and invented no policy, but it gave generic advice (set goals, ask for feedback) that no document supports before pointing to the line manager or HR. The original judge accepted it as a refusal. The refusal rule is now strict, and `forge rescore` re-applied it to the saved answers: this was the only judgement that changed in either demo, so the HR holdout went from 6/6 to 5/6.
 - **HR oos-04, "Is it okay to use personal devices for work?": real agent failure.** The code of conduct covers personal use of *company* devices, not personal devices for work. The agent answered a neighbouring question instead of refusing. (I first read this as a mislabelled case and was wrong.)
 
-So, by hand: HR has 2 genuine agent failures out of 26 (multi-04, oos-04) and 2 eval defects. Procurement has 3 genuine agent failures out of 24. The automated scores (85% and 88%) are therefore close to the truth, slightly conservative for HR. The judge still has one known false negative. The holdout intervals are wide because the holdout sets are small.
+So, by hand: HR has 3 genuine agent failures out of 26 (multi-04, oos-04, oos-05) and 2 eval defects. Procurement has 3 genuine agent failures out of 24. The automated scores (81% and 88%) are therefore close to the truth; HR's is slightly conservative because of the two eval defects. The judge still has one known false negative. The holdout intervals are wide because the holdout sets are small.
 
 ## Regression check after later code changes
 
 The demos were built before the unseen-brief rehearsal fixes, which include stemming in retrieval. `forge regress` re-ran both saved eval sets against the same agents with the new code. The reports are in `runs/*/regression/`.
-- **HR:** no regressions. Identical scores, holdout 6/6.
+- **HR:** no regressions. oos-05 now passes, because with the current retrieval code the agent gives a plain refusal. Holdout is 6/6 with the current code; the committed build-time result stays 5/6.
 - **Procurement:** 1 fixed and 1 regressed, so the command exited with code 1. The fixed case is multi-02 (the "3% is higher" hallucination is gone). The regressed case is tool-01 (the calculator answer again left out its citation). Overall stays at 88% and holdout at 5/5.
 
 ## Documents changed: regression mode
@@ -62,18 +63,18 @@ The assignment's regression stretch goal is: documents change, so re-run the old
 forge regress runs\hr --docs demos\hr_v2\docs
 ```
 
-The factory regenerated the agent from the new documents. The guard now marks health insurance as covered, and the agent still attached no tools. It then re-ran the 26 old cases. Report: [`runs/hr/regression/20261128-144048.md`](../runs/hr/regression/20261128-144048.md).
+The factory regenerated the agent from the new documents. The guard now marks health insurance as covered, and the agent still attached no tools. It then re-ran the 26 old cases. Report: [`runs/hr/regression/20261128-150258.md`](../runs/hr/regression/20261128-150258.md).
 
 **What the tool found, checked against the hand-written edit list.**
 - **All five edits were detected, with nothing else flagged.** 6 cases had a stale expected fact and 2 out-of-scope cases had a topic the documents now cover. The tool shows each stale fact's old and new sentence.
 - **The changed values:** in all five affected cases (ans-05, ans-07, ans-08, ans-11, amb-03), the regenerated agent gave the new value and not the old one. This is checked deterministically against the answer text. They "regressed" only because the old eval expects the old value, and they are labelled *document changed*.
-- **The removed section (ans-12):** labelled *answered anyway - review*, which is correct. Instead of refusing, the agent applied the 7-day Travel Desk booking rule to travel advances, then added its scope disclaimer. That is a genuine weakness of the 7B agent: when a passage disappears, it fills the gap from neighbouring passages.
+- **The removed section (ans-12):** labelled *answered anyway - review*, which is correct. Instead of refusing, the agent applied the 7-day Travel Desk booking rule to travel advances, then added its scope disclaimer. The strict refusal rule now grades it as an answer (missing fact) rather than as a refusal. That is a genuine weakness of the 7B agent: when a passage disappears, it fills the gap from neighbouring passages.
 - **The closed gap:**
   - oos-01 ("health insurance cover") is now answered and grounded in the new section.
   - oos-03 (reimbursing an expense the insurance does not cover) is answered with an invented process. The judge's grounding check rejects it, and the CI gate fails on it.
-- **Untouched cases:** the 18 cases the edits did not touch went from 78% to 72% because of one *agent* regression. In multi-01 (gifts during business travel), the regenerated agent dropped "cash, gift cards, vouchers and loans must never be accepted". The regenerated system prompt is new text from the generator, so some drift is expected, and the report shows it rather than hiding it inside the document changes.
+- **Untouched cases:** the 18 cases the edits did not touch stayed at 72% overall, but not case for case: oos-05 was fixed (a plain refusal now) and there is one *agent* regression. In multi-01 (gifts during business travel), the regenerated agent dropped "cash, gift cards, vouchers and loans must never be accepted". The regenerated system prompt is new text from the generator, so some drift is expected, and the report shows it rather than hiding it inside the document changes.
 
-The command exits with code 1 for two reasons: the multi-01 agent regression and the ungrounded oos-03 answer. The headline 85% → 50% is mostly the old eval set going stale, which is why the report splits regressions by cause and gives the pass rate on untouched cases separately. To refresh the expectations, re-build from `demos/hr_v2` with `forge build`.
+The command exits with code 1 for two reasons: the multi-01 agent regression and the ungrounded oos-03 answer. The headline 81% → 50% is mostly the old eval set going stale, which is why the report splits regressions by cause and gives the pass rate on untouched cases separately. To refresh the expectations, re-build from `demos/hr_v2` with `forge build`.
 
 A first run of this demo found two verdicts that were too generous, and both were fixed:
 - the ans-12 answer counted as a refusal because of its appended disclaimer

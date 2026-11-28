@@ -47,7 +47,7 @@ from .schemas import AgentDefinition, CaseResult, ChangeLogEntry, ChunkingConfig
 from .stages.evalgen import relevant_to
 from .stages.judge import Judge, run_evals, scorecard
 from .stages.optimizer import apply_patch, classify_all
-from .textmatch import content_tokens, fact_in_text, looks_like_refusal, normalize, numbers
+from .textmatch import content_tokens, fact_in_text, is_refusal, normalize, numbers, sentences  # noqa: F401 (re-exported)
 
 REPLACEMENT_MIN_SIMILARITY = 0.6  # below this the old sentence has no counterpart: the content was removed
 BAD_STALE = {
@@ -84,13 +84,6 @@ def doc_changes(old: list[Document], new: list[Document]) -> dict:
         "changed": sorted(k for k in o.keys() & n.keys() if o[k] != n[k]),
         "unchanged": sorted(k for k in o.keys() & n.keys() if o[k] == n[k]),
     }
-
-
-def sentences(text: str) -> list[str]:
-    """Sentences and bullet items (PDF text keeps '- ' bullets; line wraps are flattened)."""
-    flat = re.sub(r"\s+", " ", text)
-    parts = re.split(r"(?<=[.!?])\s+(?=[A-Z0-9])|\s+-\s+", flat)
-    return [p.strip(" -") for p in parts if len(p.strip(" -")) > 3]
 
 
 def _terms(text: str) -> set[str]:
@@ -151,22 +144,6 @@ def opened_gaps(old_req: Requirements, new_req: Requirements) -> list[str]:
 def now_covered(cases: list[EvalCase], topics: list[str]) -> dict[str, str]:
     """Out-of-scope cases about a topic the new documents now cover."""
     return {c.id: t for c in cases if c.should_refuse for t in topics if relevant_to(t, c.question)}
-
-
-REFUSAL_MAX_EXTRA_WORDS = 12
-
-
-def is_refusal(answer: str, refused_flag: bool = False, refusal_message: str = "") -> bool:
-    """A refusal, not an answer with a refusal line tacked on. Seen on the HR v2 run: the
-    agent invented a travel-advance procedure, then appended its scope disclaimer; a
-    phrase match alone called that a clean refusal."""
-    if not (refused_flag or looks_like_refusal(answer, refusal_message)):
-        return False
-    rest = normalize(answer)
-    if refusal_message:
-        rest = rest.replace(normalize(refusal_message), " ")
-    substance = [x for x in sentences(rest) if not looks_like_refusal(x, refusal_message)]
-    return len(" ".join(substance).split()) <= REFUSAL_MAX_EXTRA_WORDS
 
 
 def _answer(result: CaseResult, refusal_message: str) -> tuple[str, bool]:

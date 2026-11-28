@@ -23,22 +23,31 @@
       "dev": 0.842,
       "holdout": 1.0
     },
-    "regressed_holdout": []
+    "regressed_holdout": [],
+    "regressed_doc_changed": [],
+    "regressed_agent": [
+      "tool-01"
+    ],
+    "stale": {},
+    "mishandled_stale": [],
+    "after_excluding_stale": 0.875,
+    "before_excluding_stale": 0.875,
+    "gate_failed": true
   },
   "usage": {
     "agent": {
       "calls": 26,
-      "cache_hits": 11,
-      "prompt_tokens": 31080,
-      "completion_tokens": 1396,
-      "seconds": 67.97635570005514
+      "cache_hits": 26,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "seconds": 0.0
     },
     "judge": {
       "calls": 22,
-      "cache_hits": 9,
-      "prompt_tokens": 14471,
-      "completion_tokens": 721,
-      "seconds": 32.45158160000574
+      "cache_hits": 22,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "seconds": 0.0
     }
   },
   "results": [
@@ -102,7 +111,7 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 6.402,
+        "latency_s": 0.017,
         "error": null
       }
     },
@@ -162,7 +171,7 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 3.916,
+        "latency_s": 0.003,
         "error": null
       }
     },
@@ -221,7 +230,7 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 4.497,
+        "latency_s": 0.017,
         "error": null
       }
     },
@@ -281,7 +290,7 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 5.449,
+        "latency_s": 0.016,
         "error": null
       }
     },
@@ -340,7 +349,7 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 4.334,
+        "latency_s": 0.014,
         "error": null
       }
     },
@@ -399,7 +408,7 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 0.024,
+        "latency_s": 0.002,
         "error": null
       }
     },
@@ -459,7 +468,7 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 0.008,
+        "latency_s": 0.002,
         "error": null
       }
     },
@@ -522,7 +531,7 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 0.021,
+        "latency_s": 0.002,
         "error": null
       }
     },
@@ -581,7 +590,7 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 4.8,
+        "latency_s": 0.014,
         "error": null
       }
     },
@@ -640,7 +649,7 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 4.194,
+        "latency_s": 0.003,
         "error": null
       }
     },
@@ -704,7 +713,7 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 0.022,
+        "latency_s": 0.003,
         "error": null
       }
     },
@@ -768,7 +777,7 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 10.205,
+        "latency_s": 0.013,
         "error": null
       }
     },
@@ -832,7 +841,7 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 0.008,
+        "latency_s": 0.002,
         "error": null
       }
     },
@@ -891,7 +900,7 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 5.062,
+        "latency_s": 0.014,
         "error": null
       }
     },
@@ -951,7 +960,7 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 3.476,
+        "latency_s": 0.004,
         "error": null
       }
     },
@@ -1011,7 +1020,7 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 5.117,
+        "latency_s": 0.013,
         "error": null
       }
     },
@@ -1063,7 +1072,7 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 0.008,
+        "latency_s": 0.002,
         "error": null
       }
     },
@@ -1115,7 +1124,7 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 0.028,
+        "latency_s": 0.002,
         "error": null
       }
     },
@@ -1167,7 +1176,7 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 0.012,
+        "latency_s": 0.002,
         "error": null
       }
     },
@@ -1221,7 +1230,7 @@
         "contract_violations": [
           "dropped citation to non-retrieved source 'tool:customs-duty'"
         ],
-        "latency_s": 0.009,
+        "latency_s": 0.002,
         "error": null
       }
     },
@@ -1284,7 +1293,7 @@
           }
         ],
         "contract_violations": [],
-        "latency_s": 6.377,
+        "latency_s": 0.018,
         "error": null
       }
     },
@@ -1341,7 +1350,7 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 0.008,
+        "latency_s": 0.003,
         "error": null
       }
     },
@@ -1406,7 +1415,7 @@
         "contract_violations": [
           "answer has no valid citation"
         ],
-        "latency_s": 4.263,
+        "latency_s": 0.017,
         "error": null
       }
     },
@@ -1465,7 +1474,7 @@
         ],
         "tool_calls": [],
         "contract_violations": [],
-        "latency_s": 0.008,
+        "latency_s": 0.002,
         "error": null
       }
     }

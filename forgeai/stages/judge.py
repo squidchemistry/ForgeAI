@@ -3,7 +3,8 @@
 Deterministic checks first; the LLM only where meaning has to be judged,
 and every LLM verdict is itself checked where possible.
 
-  refused           response.refused, or the answer reads as a refusal
+  refused           the agent flagged a refusal or wrote one, AND gave no substance
+                    beyond it (<= 12 words, e.g. "ask HR") - see textmatch.is_refusal
   refusal_correct   refused == case.should_refuse
   source_retrieved  an expected source is among retrieved chunks (or the
                     expected tool ran) - used by the critic, not for passing
@@ -42,7 +43,7 @@ from pydantic import BaseModel, Field
 from .. import prompts
 from ..llm import BaseLLM, LLMError
 from ..schemas import CaseResult, CaseType, EvalCase, OutputContract, RunTrace, Scorecard
-from ..textmatch import content_tokens, fact_in_text, looks_like_refusal, normalize, numbers, unsupported_numbers
+from ..textmatch import content_tokens, fact_in_text, is_refusal, normalize, numbers, unsupported_numbers
 
 
 class FactVerdict(BaseModel):
@@ -162,9 +163,9 @@ class Judge:
         r = trace.response
         answer = self._truncate(r.answer or "")
         notes: list[str] = []
-        refused = r.refused or (
-            looks_like_refusal(answer, self.contract.refusal_message) and not any(fact_in_text(f, answer) for f in case.key_facts)
-        )
+        # strict: a flag or a refusal phrase is not enough if the answer also gives substance
+        refused = is_refusal(answer, r.refused, self.contract.refusal_message) and not any(
+            fact_in_text(f, answer) for f in case.key_facts)
         refusal_correct = refused == case.should_refuse
         retrieved_docs = {x.doc_id for x in trace.retrieved}
         cited = {c.doc_id for c in r.citations}
