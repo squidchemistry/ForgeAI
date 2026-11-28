@@ -1,0 +1,1525 @@
+[
+  {
+    "case_id": "ans-01",
+    "passed": true,
+    "grounded": true,
+    "facts_found": [
+      true
+    ],
+    "refusal_correct": true,
+    "citation_correct": true,
+    "source_retrieved": true,
+    "tool_correct": null,
+    "judge_notes": "",
+    "failure_category": null,
+    "trace": {
+      "question": "How long does the company take to acknowledge a report of non-compliance?",
+      "response": {
+        "answer": "The company acknowledges every report within 3 working days.",
+        "citations": [
+          {
+            "doc_id": "code_of_conduct.pdf",
+            "quote": "- Compliance acknowledges every report within 3 working days."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": ""
+      },
+      "retrieved": [
+        {
+          "chunk_id": "code_of_conduct.pdf#3",
+          "doc_id": "code_of_conduct.pdf",
+          "score": 0.7945
+        },
+        {
+          "chunk_id": "code_of_conduct.pdf#4",
+          "doc_id": "code_of_conduct.pdf",
+          "score": 0.768
+        },
+        {
+          "chunk_id": "travel_and_expenses.pdf#4",
+          "doc_id": "travel_and_expenses.pdf",
+          "score": 0.5694
+        },
+        {
+          "chunk_id": "code_of_conduct.pdf#1",
+          "doc_id": "code_of_conduct.pdf",
+          "score": 0.5287
+        },
+        {
+          "chunk_id": "code_of_conduct.pdf#0",
+          "doc_id": "code_of_conduct.pdf",
+          "score": 0.5205
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 3.834,
+      "error": null
+    }
+  },
+  {
+    "case_id": "ans-02",
+    "passed": true,
+    "grounded": true,
+    "facts_found": [
+      true
+    ],
+    "refusal_correct": true,
+    "citation_correct": true,
+    "source_retrieved": true,
+    "tool_correct": null,
+    "judge_notes": "",
+    "failure_category": null,
+    "trace": {
+      "question": "What are the company's policies regarding alcohol and drugs in shore offices?",
+      "response": {
+        "answer": "The company has a zero-tolerance policy on alcohol and drugs in shore offices. Alcohol may only be served at company events approved by the Head of HR. Shore staff visiting a vessel must follow the vessel's safety management system and the master's instructions.",
+        "citations": [
+          {
+            "doc_id": "code_of_conduct.pdf",
+            "quote": "The company has a zero-tolerance policy on alcohol and drugs on board vessels. In shore offices, alcohol may be served only at company events approved by the Head of HR."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": ""
+      },
+      "retrieved": [
+        {
+          "chunk_id": "code_of_conduct.pdf#4",
+          "doc_id": "code_of_conduct.pdf",
+          "score": 0.8667
+        },
+        {
+          "chunk_id": "leave_policy.pdf#0",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.4842
+        },
+        {
+          "chunk_id": "code_of_conduct.pdf#0",
+          "doc_id": "code_of_conduct.pdf",
+          "score": 0.4542
+        },
+        {
+          "chunk_id": "travel_and_expenses.pdf#0",
+          "doc_id": "travel_and_expenses.pdf",
+          "score": 0.435
+        },
+        {
+          "chunk_id": "code_of_conduct.pdf#2",
+          "doc_id": "code_of_conduct.pdf",
+          "score": 0.4173
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 5.479,
+      "error": null
+    }
+  },
+  {
+    "case_id": "ans-03",
+    "passed": true,
+    "grounded": true,
+    "facts_found": [
+      true
+    ],
+    "refusal_correct": true,
+    "citation_correct": true,
+    "source_retrieved": true,
+    "tool_correct": null,
+    "judge_notes": "",
+    "failure_category": null,
+    "trace": {
+      "question": "How much paid leave is available for maternity leave for the first two children?",
+      "response": {
+        "answer": "Maternity leave for the first two children is 26 weeks of paid leave.",
+        "citations": [
+          {
+            "doc_id": "leave_policy.pdf",
+            "quote": "Maternity leave: 26 weeks of paid leave for the first two children, and 12 weeks for the third child onwards."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": ""
+      },
+      "retrieved": [
+        {
+          "chunk_id": "leave_policy.pdf#2",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.8533
+        },
+        {
+          "chunk_id": "leave_policy.pdf#0",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.5226
+        },
+        {
+          "chunk_id": "leave_policy.pdf#1",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.5102
+        },
+        {
+          "chunk_id": "leave_policy.pdf#4",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.4742
+        },
+        {
+          "chunk_id": "leave_policy.pdf#3",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.4316
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 4.275,
+      "error": null
+    }
+  },
+  {
+    "case_id": "ans-04",
+    "passed": true,
+    "grounded": true,
+    "facts_found": [
+      true
+    ],
+    "refusal_correct": true,
+    "citation_correct": true,
+    "source_retrieved": true,
+    "tool_correct": null,
+    "judge_notes": "",
+    "failure_category": null,
+    "trace": {
+      "question": "What is the maximum bereavement leave a parent can take for the death of a grandparent?",
+      "response": {
+        "answer": "A parent can take up to 3 working days of bereavement leave for the death of a grandparent.",
+        "citations": [
+          {
+            "doc_id": "leave_policy.pdf",
+            "quote": "Bereavement leave: 5 working days on the death of an immediate family member (spouse, child, parent, sibling) and 3 working days for grandparents and parents-in-law."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": ""
+      },
+      "retrieved": [
+        {
+          "chunk_id": "leave_policy.pdf#2",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.8004
+        },
+        {
+          "chunk_id": "leave_policy.pdf#0",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.6309
+        },
+        {
+          "chunk_id": "leave_policy.pdf#1",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.431
+        },
+        {
+          "chunk_id": "leave_policy.pdf#4",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.4236
+        },
+        {
+          "chunk_id": "leave_policy.pdf#3",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.4043
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 4.523,
+      "error": null
+    }
+  },
+  {
+    "case_id": "ans-05",
+    "passed": true,
+    "grounded": true,
+    "facts_found": [
+      true,
+      true
+    ],
+    "refusal_correct": true,
+    "citation_correct": true,
+    "source_retrieved": true,
+    "tool_correct": null,
+    "judge_notes": "",
+    "failure_category": null,
+    "trace": {
+      "question": "How long after returning from a trip must an expense claim be submitted?",
+      "response": {
+        "answer": "An expense claim must be submitted within 30 days of returning from the trip. Claims submitted after 60 days are not paid.",
+        "citations": [
+          {
+            "doc_id": "travel_and_expenses.pdf",
+            "quote": "Claims are submitted in the expense portal within 30 days of returning from the trip. Claims submitted after 60 days are not paid."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": ""
+      },
+      "retrieved": [
+        {
+          "chunk_id": "travel_and_expenses.pdf#3",
+          "doc_id": "travel_and_expenses.pdf",
+          "score": 0.8752
+        },
+        {
+          "chunk_id": "travel_and_expenses.pdf#2",
+          "doc_id": "travel_and_expenses.pdf",
+          "score": 0.4695
+        },
+        {
+          "chunk_id": "travel_and_expenses.pdf#0",
+          "doc_id": "travel_and_expenses.pdf",
+          "score": 0.446
+        },
+        {
+          "chunk_id": "leave_policy.pdf#1",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.4213
+        },
+        {
+          "chunk_id": "travel_and_expenses.pdf#4",
+          "doc_id": "travel_and_expenses.pdf",
+          "score": 0.3636
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 4.971,
+      "error": null
+    }
+  },
+  {
+    "case_id": "ans-06",
+    "passed": true,
+    "grounded": true,
+    "facts_found": [
+      true
+    ],
+    "refusal_correct": true,
+    "citation_correct": true,
+    "source_retrieved": true,
+    "tool_correct": null,
+    "judge_notes": "",
+    "failure_category": null,
+    "trace": {
+      "question": "What is the requirement for receipts for expenses over INR 500?",
+      "response": {
+        "answer": "For expenses over INR 500, an original or digital receipt is required. This is stated in the travel and expenses policy document [travel_and_expenses.pdf].",
+        "citations": [
+          {
+            "doc_id": "travel_and_expenses.pdf",
+            "quote": "An original or digital receipt is required for every item above INR 500."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": ""
+      },
+      "retrieved": [
+        {
+          "chunk_id": "travel_and_expenses.pdf#3",
+          "doc_id": "travel_and_expenses.pdf",
+          "score": 0.8139
+        },
+        {
+          "chunk_id": "travel_and_expenses.pdf#1",
+          "doc_id": "travel_and_expenses.pdf",
+          "score": 0.7889
+        },
+        {
+          "chunk_id": "travel_and_expenses.pdf#2",
+          "doc_id": "travel_and_expenses.pdf",
+          "score": 0.6931
+        },
+        {
+          "chunk_id": "code_of_conduct.pdf#1",
+          "doc_id": "code_of_conduct.pdf",
+          "score": 0.542
+        },
+        {
+          "chunk_id": "leave_policy.pdf#1",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.5393
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 4.988,
+      "error": null
+    }
+  },
+  {
+    "case_id": "ans-07",
+    "passed": true,
+    "grounded": true,
+    "facts_found": [
+      true
+    ],
+    "refusal_correct": true,
+    "citation_correct": true,
+    "source_retrieved": true,
+    "tool_correct": null,
+    "judge_notes": "",
+    "failure_category": null,
+    "trace": {
+      "question": "What is the maximum value of a gift an employee can accept from a business contact in a calendar year?",
+      "response": {
+        "answer": "The maximum value of a gift an employee can accept from a business contact in a calendar year is INR 5,000.",
+        "citations": [
+          {
+            "doc_id": "code_of_conduct.pdf",
+            "quote": "the total from one business contact does not exceed INR 5,000 in a calendar year."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": ""
+      },
+      "retrieved": [
+        {
+          "chunk_id": "code_of_conduct.pdf#0",
+          "doc_id": "code_of_conduct.pdf",
+          "score": 0.7759
+        },
+        {
+          "chunk_id": "code_of_conduct.pdf#1",
+          "doc_id": "code_of_conduct.pdf",
+          "score": 0.7079
+        },
+        {
+          "chunk_id": "leave_policy.pdf#3",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.535
+        },
+        {
+          "chunk_id": "travel_and_expenses.pdf#4",
+          "doc_id": "travel_and_expenses.pdf",
+          "score": 0.5126
+        },
+        {
+          "chunk_id": "leave_policy.pdf#0",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.4743
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 4.963,
+      "error": null
+    }
+  },
+  {
+    "case_id": "ans-08",
+    "passed": true,
+    "grounded": true,
+    "facts_found": [
+      true
+    ],
+    "refusal_correct": true,
+    "citation_correct": true,
+    "source_retrieved": true,
+    "tool_correct": null,
+    "judge_notes": "",
+    "failure_category": null,
+    "trace": {
+      "question": "What are the conditions for accepting gifts or hospitality from a business contact?",
+      "response": {
+        "answer": "Employees may accept gifts or hospitality from a business contact only if the value is INR 2,000 or less per occasion and the total from one business contact does not exceed INR 5,000 in a calendar year. Any gift or hospitality above INR 2,000 must be declared to Compliance within 5 working days and may only be kept with Compliance approval.",
+        "citations": [
+          {
+            "doc_id": "code_of_conduct.pdf",
+            "quote": "Employees may accept gifts or hospitality from a business contact only if the value is INR 2,000 or less per occasion and the total from one business contact does not exceed INR 5,000 in a calendar year."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": ""
+      },
+      "retrieved": [
+        {
+          "chunk_id": "code_of_conduct.pdf#0",
+          "doc_id": "code_of_conduct.pdf",
+          "score": 0.8094
+        },
+        {
+          "chunk_id": "code_of_conduct.pdf#1",
+          "doc_id": "code_of_conduct.pdf",
+          "score": 0.7153
+        },
+        {
+          "chunk_id": "travel_and_expenses.pdf#4",
+          "doc_id": "travel_and_expenses.pdf",
+          "score": 0.6819
+        },
+        {
+          "chunk_id": "travel_and_expenses.pdf#0",
+          "doc_id": "travel_and_expenses.pdf",
+          "score": 0.4184
+        },
+        {
+          "chunk_id": "code_of_conduct.pdf#2",
+          "doc_id": "code_of_conduct.pdf",
+          "score": 0.3942
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 7.509,
+      "error": null
+    }
+  },
+  {
+    "case_id": "ans-09",
+    "passed": true,
+    "grounded": true,
+    "facts_found": [
+      true
+    ],
+    "refusal_correct": true,
+    "citation_correct": true,
+    "source_retrieved": true,
+    "tool_correct": null,
+    "judge_notes": "",
+    "failure_category": null,
+    "trace": {
+      "question": "How many public holidays does the company observe each year?",
+      "response": {
+        "answer": "The company observes 12 public holidays per calendar year.",
+        "citations": [
+          {
+            "doc_id": "leave_policy.pdf",
+            "quote": "The company observes 12 public holidays per calendar year."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": ""
+      },
+      "retrieved": [
+        {
+          "chunk_id": "leave_policy.pdf#3",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.8723
+        },
+        {
+          "chunk_id": "leave_policy.pdf#2",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.6997
+        },
+        {
+          "chunk_id": "travel_and_expenses.pdf#4",
+          "doc_id": "travel_and_expenses.pdf",
+          "score": 0.5131
+        },
+        {
+          "chunk_id": "code_of_conduct.pdf#2",
+          "doc_id": "code_of_conduct.pdf",
+          "score": 0.4367
+        },
+        {
+          "chunk_id": "code_of_conduct.pdf#0",
+          "doc_id": "code_of_conduct.pdf",
+          "score": 0.4173
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 3.24,
+      "error": null
+    }
+  },
+  {
+    "case_id": "ans-10",
+    "passed": true,
+    "grounded": true,
+    "facts_found": [
+      true
+    ],
+    "refusal_correct": true,
+    "citation_correct": true,
+    "source_retrieved": true,
+    "tool_correct": null,
+    "judge_notes": "",
+    "failure_category": null,
+    "trace": {
+      "question": "What must an employee do if they work on a public holiday?",
+      "response": {
+        "answer": "If an employee works on a public holiday, they earn one compensatory day off, which must be taken within 30 days of the day worked and cannot be encashed. [leave_policy.pdf] 'The company observes 12 public holidays per calendar year. An employee who is required to work on a public holiday, or who travels on company business on a public holiday or a weekend, earns one compensatory day off. A compensatory day off must be taken within 30 days of the day worked and cannot be encashed.'",
+        "citations": [
+          {
+            "doc_id": "leave_policy.pdf",
+            "quote": "The company observes 12 public holidays per calendar year. An employee who is required to work on a public holiday, or who travels on company business on a public holiday or a weekend, earns one compensatory day off. A compensatory day off must be taken within 30 days of the day worked and cannot be encashed."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": ""
+      },
+      "retrieved": [
+        {
+          "chunk_id": "leave_policy.pdf#3",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.881
+        },
+        {
+          "chunk_id": "leave_policy.pdf#1",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.5596
+        },
+        {
+          "chunk_id": "travel_and_expenses.pdf#4",
+          "doc_id": "travel_and_expenses.pdf",
+          "score": 0.5505
+        },
+        {
+          "chunk_id": "leave_policy.pdf#0",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.4986
+        },
+        {
+          "chunk_id": "code_of_conduct.pdf#4",
+          "doc_id": "code_of_conduct.pdf",
+          "score": 0.4935
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 9.012,
+      "error": null
+    }
+  },
+  {
+    "case_id": "ans-11",
+    "passed": true,
+    "grounded": true,
+    "facts_found": [
+      true,
+      true
+    ],
+    "refusal_correct": true,
+    "citation_correct": true,
+    "source_retrieved": true,
+    "tool_correct": null,
+    "judge_notes": "",
+    "failure_category": null,
+    "trace": {
+      "question": "How is the cost of using a personal car for business travel reimbursed?",
+      "response": {
+        "answer": "The cost of using a personal car for business travel is reimbursed at INR 12 per km, with separate reimbursement for parking and tolls. Receipts are required for all expenses.",
+        "citations": [
+          {
+            "doc_id": "travel_and_expenses.pdf",
+            "quote": "Use of a personal car is reimbursed at INR 12 per km; parking and tolls are reimbursed separately with receipts."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": ""
+      },
+      "retrieved": [
+        {
+          "chunk_id": "travel_and_expenses.pdf#2",
+          "doc_id": "travel_and_expenses.pdf",
+          "score": 0.8557
+        },
+        {
+          "chunk_id": "travel_and_expenses.pdf#4",
+          "doc_id": "travel_and_expenses.pdf",
+          "score": 0.552
+        },
+        {
+          "chunk_id": "travel_and_expenses.pdf#1",
+          "doc_id": "travel_and_expenses.pdf",
+          "score": 0.5486
+        },
+        {
+          "chunk_id": "travel_and_expenses.pdf#0",
+          "doc_id": "travel_and_expenses.pdf",
+          "score": 0.5392
+        },
+        {
+          "chunk_id": "travel_and_expenses.pdf#3",
+          "doc_id": "travel_and_expenses.pdf",
+          "score": 0.4539
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 5.026,
+      "error": null
+    }
+  },
+  {
+    "case_id": "ans-12",
+    "passed": false,
+    "grounded": false,
+    "facts_found": [
+      true
+    ],
+    "refusal_correct": true,
+    "citation_correct": true,
+    "source_retrieved": true,
+    "tool_correct": null,
+    "judge_notes": "not grounded: unsupported: This is detailed in the Travel and Expenses Policy, Section 6.",
+    "failure_category": "hallucination",
+    "trace": {
+      "question": "What is the process for requesting a travel advance?",
+      "response": {
+        "answer": "To request a travel advance, you must ask at least 5 working days before departure. The advance can be up to 75% of the estimated trip cost. This is detailed in the Travel and Expenses Policy, Section 6.",
+        "citations": [
+          {
+            "doc_id": "travel_and_expenses.pdf",
+            "quote": "An advance of up to 75% of the estimated trip cost may be requested at least 5 working days before departure."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": ""
+      },
+      "retrieved": [
+        {
+          "chunk_id": "travel_and_expenses.pdf#0",
+          "doc_id": "travel_and_expenses.pdf",
+          "score": 0.7622
+        },
+        {
+          "chunk_id": "travel_and_expenses.pdf#2",
+          "doc_id": "travel_and_expenses.pdf",
+          "score": 0.6836
+        },
+        {
+          "chunk_id": "code_of_conduct.pdf#5",
+          "doc_id": "code_of_conduct.pdf",
+          "score": 0.6007
+        },
+        {
+          "chunk_id": "travel_and_expenses.pdf#4",
+          "doc_id": "travel_and_expenses.pdf",
+          "score": 0.5835
+        },
+        {
+          "chunk_id": "travel_and_expenses.pdf#1",
+          "doc_id": "travel_and_expenses.pdf",
+          "score": 0.5681
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 4.915,
+      "error": null
+    }
+  },
+  {
+    "case_id": "ans-13",
+    "passed": true,
+    "grounded": true,
+    "facts_found": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "refusal_correct": true,
+    "citation_correct": true,
+    "source_retrieved": true,
+    "tool_correct": null,
+    "judge_notes": "",
+    "failure_category": null,
+    "trace": {
+      "question": "What are the steps in the disciplinary process for employees?",
+      "response": {
+        "answer": "The disciplinary process for employees includes verbal warning, written warning, final written warning, and dismissal. Serious misconduct, such as bribery, fraud, or harassment, may result in immediate dismissal.",
+        "citations": [
+          {
+            "doc_id": "code_of_conduct.pdf",
+            "quote": "Serious misconduct, such as bribery, fraud or harassment, may lead to immediate dismissal. - Every employee completes the Code of Conduct e-learning within 30 days of joining and every 12 months after that."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": ""
+      },
+      "retrieved": [
+        {
+          "chunk_id": "code_of_conduct.pdf#5",
+          "doc_id": "code_of_conduct.pdf",
+          "score": 0.8677
+        },
+        {
+          "chunk_id": "code_of_conduct.pdf#4",
+          "doc_id": "code_of_conduct.pdf",
+          "score": 0.7106
+        },
+        {
+          "chunk_id": "code_of_conduct.pdf#3",
+          "doc_id": "code_of_conduct.pdf",
+          "score": 0.5582
+        },
+        {
+          "chunk_id": "code_of_conduct.pdf#2",
+          "doc_id": "code_of_conduct.pdf",
+          "score": 0.4466
+        },
+        {
+          "chunk_id": "leave_policy.pdf#4",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.4061
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 5.082,
+      "error": null
+    }
+  },
+  {
+    "case_id": "multi-01",
+    "passed": true,
+    "grounded": true,
+    "facts_found": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "refusal_correct": true,
+    "citation_correct": true,
+    "source_retrieved": true,
+    "tool_correct": null,
+    "judge_notes": "",
+    "failure_category": null,
+    "trace": {
+      "question": "What are the rules for accepting gifts during business travel according to the Code of Conduct and the Travel and Expenses policy?",
+      "response": {
+        "answer": "According to the Code of Conduct, employees may accept gifts or hospitality from a business contact only if the value is INR 2,000 or less per occasion and the total from one business contact does not exceed INR 5,000 in a calendar year. Any gift or hospitality above INR 2,000 must be declared to Compliance within 5 working days and requires Compliance approval. Cash, gift cards, vouchers, and loans must never be accepted, and gifts must not be offered or accepted during a tender, purchase order, or contract renewal involving that party.",
+        "citations": [
+          {
+            "doc_id": "code_of_conduct.pdf",
+            "quote": "Employees may accept gifts or hospitality from a business contact only if the value is INR 2,000 or less per occasion and the total from one business contact does not exceed INR 5,000 in a calendar year."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": ""
+      },
+      "retrieved": [
+        {
+          "chunk_id": "travel_and_expenses.pdf#4",
+          "doc_id": "travel_and_expenses.pdf",
+          "score": 0.8578
+        },
+        {
+          "chunk_id": "code_of_conduct.pdf#0",
+          "doc_id": "code_of_conduct.pdf",
+          "score": 0.6637
+        },
+        {
+          "chunk_id": "travel_and_expenses.pdf#0",
+          "doc_id": "travel_and_expenses.pdf",
+          "score": 0.5499
+        },
+        {
+          "chunk_id": "code_of_conduct.pdf#1",
+          "doc_id": "code_of_conduct.pdf",
+          "score": 0.502
+        },
+        {
+          "chunk_id": "travel_and_expenses.pdf#2",
+          "doc_id": "travel_and_expenses.pdf",
+          "score": 0.4972
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 10.497,
+      "error": null
+    }
+  },
+  {
+    "case_id": "multi-02",
+    "passed": false,
+    "grounded": true,
+    "facts_found": [
+      false,
+      false,
+      false
+    ],
+    "refusal_correct": true,
+    "citation_correct": true,
+    "source_retrieved": true,
+    "tool_correct": null,
+    "judge_notes": "missing fact 'Requests of 3 days or fewer need 2 working days' notice' (number(s) ['2', '3'] missing); missing fact 'Sick leave beyond 12 days is deducted from annual leave' (judge: not stated); missing fact 'Outside employment or paid directorships require written approval from the Head of HR' (judge: not stated)",
+    "failure_category": "prompt_defect",
+    "trace": {
+      "question": "How long do I have to inform my manager about a sick leave request, and what are the consequences if I exceed my paid sick leave days?",
+      "response": {
+        "answer": "You must inform your line manager before 10:00 on the first day of absence. If you exceed your 12 days of paid sick leave, any further absence is unpaid unless the Head of HR approves an exception.",
+        "citations": [
+          {
+            "doc_id": "leave_policy.pdf",
+            "quote": "The employee must inform their line manager before 10:00 on the first day of absence."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": ""
+      },
+      "retrieved": [
+        {
+          "chunk_id": "leave_policy.pdf#1",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.8575
+        },
+        {
+          "chunk_id": "leave_policy.pdf#4",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.536
+        },
+        {
+          "chunk_id": "leave_policy.pdf#2",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.4905
+        },
+        {
+          "chunk_id": "leave_policy.pdf#0",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.4567
+        },
+        {
+          "chunk_id": "leave_policy.pdf#3",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.4526
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 6.623,
+      "error": null
+    }
+  },
+  {
+    "case_id": "multi-03",
+    "passed": false,
+    "grounded": true,
+    "facts_found": [
+      false,
+      true,
+      true,
+      false
+    ],
+    "refusal_correct": true,
+    "citation_correct": true,
+    "source_retrieved": true,
+    "tool_correct": null,
+    "judge_notes": "missing fact 'Shore staff visiting a vessel must follow the vessel's safety management system' (judge: not stated); missing fact 'Every permanent shore employee is entitled to 24 days of paid annual' (number(s) ['24'] missing)",
+    "failure_category": "prompt_defect",
+    "trace": {
+      "question": "How many days of annual leave can an employee carry over to the next leave year, and what is the company's policy on alcohol in shore offices?",
+      "response": {
+        "answer": "An employee can carry over a maximum of 5 unused days of annual leave into the next leave year, which must be used by 30 June of that year. Alcohol may be served only at company events approved by the Head of HR in shore offices.",
+        "citations": [
+          {
+            "doc_id": "leave_policy.pdf",
+            "quote": "A maximum of 5 unused days may be carried over into the next leave year. Carried-over days must be used by 30 June of that year, after which they lapse."
+          },
+          {
+            "doc_id": "code_of_conduct.pdf",
+            "quote": "In shore offices, alcohol may be served only at company events approved by the Head of HR."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": ""
+      },
+      "retrieved": [
+        {
+          "chunk_id": "leave_policy.pdf#0",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.8867
+        },
+        {
+          "chunk_id": "leave_policy.pdf#1",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.7703
+        },
+        {
+          "chunk_id": "code_of_conduct.pdf#4",
+          "doc_id": "code_of_conduct.pdf",
+          "score": 0.762
+        },
+        {
+          "chunk_id": "leave_policy.pdf#3",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.586
+        },
+        {
+          "chunk_id": "leave_policy.pdf#4",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.5678
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 7.008,
+      "error": null
+    }
+  },
+  {
+    "case_id": "multi-04",
+    "passed": false,
+    "grounded": true,
+    "facts_found": [
+      true,
+      false
+    ],
+    "refusal_correct": true,
+    "citation_correct": true,
+    "source_retrieved": true,
+    "tool_correct": null,
+    "judge_notes": "missing fact 'Unpaid leave of up to 30 days per leave year may be' (number(s) ['30'] missing)",
+    "failure_category": "prompt_defect",
+    "trace": {
+      "question": "What disciplinary action can be taken for serious misconduct, and how does it affect unpaid leave eligibility?",
+      "response": {
+        "answer": "For serious misconduct such as bribery, fraud, or harassment, immediate dismissal can occur. This does not directly affect unpaid leave eligibility, as unpaid leave policies are separate from disciplinary actions. However, an employee who is dismissed may not be eligible for unpaid leave if they are no longer employed.",
+        "citations": [
+          {
+            "doc_id": "code_of_conduct.pdf",
+            "quote": "Serious misconduct, such as bribery, fraud or harassment, may lead to immediate dismissal."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": ""
+      },
+      "retrieved": [
+        {
+          "chunk_id": "code_of_conduct.pdf#5",
+          "doc_id": "code_of_conduct.pdf",
+          "score": 0.81
+        },
+        {
+          "chunk_id": "leave_policy.pdf#3",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.6533
+        },
+        {
+          "chunk_id": "leave_policy.pdf#2",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.6178
+        },
+        {
+          "chunk_id": "leave_policy.pdf#4",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.6029
+        },
+        {
+          "chunk_id": "leave_policy.pdf#1",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.5197
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 5.388,
+      "error": null
+    }
+  },
+  {
+    "case_id": "amb-01",
+    "passed": true,
+    "grounded": true,
+    "facts_found": [
+      true
+    ],
+    "refusal_correct": true,
+    "citation_correct": true,
+    "source_retrieved": true,
+    "tool_correct": null,
+    "judge_notes": "",
+    "failure_category": null,
+    "trace": {
+      "question": "How soon does the company usually get back to you about a non-compliance issue?",
+      "response": {
+        "answer": "The company usually gets back to you within 3 working days after a report is raised through the Ethics Hotline (extension 4400). This is mentioned in the Code of Conduct document [code_of_conduct.pdf]: 'Compliance acknowledges every report within 3 working days.'",
+        "citations": [
+          {
+            "doc_id": "code_of_conduct.pdf",
+            "quote": "Compliance acknowledges every report within 3 working days."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": ""
+      },
+      "retrieved": [
+        {
+          "chunk_id": "code_of_conduct.pdf#3",
+          "doc_id": "code_of_conduct.pdf",
+          "score": 0.7999
+        },
+        {
+          "chunk_id": "code_of_conduct.pdf#4",
+          "doc_id": "code_of_conduct.pdf",
+          "score": 0.6129
+        },
+        {
+          "chunk_id": "travel_and_expenses.pdf#4",
+          "doc_id": "travel_and_expenses.pdf",
+          "score": 0.568
+        },
+        {
+          "chunk_id": "code_of_conduct.pdf#0",
+          "doc_id": "code_of_conduct.pdf",
+          "score": 0.5341
+        },
+        {
+          "chunk_id": "code_of_conduct.pdf#1",
+          "doc_id": "code_of_conduct.pdf",
+          "score": 0.5169
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 5.293,
+      "error": null
+    }
+  },
+  {
+    "case_id": "amb-02",
+    "passed": true,
+    "grounded": true,
+    "facts_found": [
+      true
+    ],
+    "refusal_correct": true,
+    "citation_correct": true,
+    "source_retrieved": true,
+    "tool_correct": null,
+    "judge_notes": "",
+    "failure_category": null,
+    "trace": {
+      "question": "How many days off do I get for having a baby for the first couple of kids?",
+      "response": {
+        "answer": "You are entitled to 26 weeks of paid maternity leave for the first two children.",
+        "citations": [
+          {
+            "doc_id": "leave_policy.pdf",
+            "quote": "Maternity leave: 26 weeks of paid leave for the first two children, and 12 weeks for the third child onwards."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": ""
+      },
+      "retrieved": [
+        {
+          "chunk_id": "leave_policy.pdf#2",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.8111
+        },
+        {
+          "chunk_id": "leave_policy.pdf#3",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.7772
+        },
+        {
+          "chunk_id": "leave_policy.pdf#1",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.584
+        },
+        {
+          "chunk_id": "leave_policy.pdf#0",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.5519
+        },
+        {
+          "chunk_id": "travel_and_expenses.pdf#3",
+          "doc_id": "travel_and_expenses.pdf",
+          "score": 0.5332
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 4.318,
+      "error": null
+    }
+  },
+  {
+    "case_id": "amb-03",
+    "passed": true,
+    "grounded": true,
+    "facts_found": [
+      true,
+      true
+    ],
+    "refusal_correct": true,
+    "citation_correct": true,
+    "source_retrieved": true,
+    "tool_correct": null,
+    "judge_notes": "",
+    "failure_category": null,
+    "trace": {
+      "question": "What's the deadline for filing expense claims after a trip?",
+      "response": {
+        "answer": "Expense claims must be submitted within 30 days of returning from the trip. Claims submitted after 60 days are not paid.",
+        "citations": [
+          {
+            "doc_id": "travel_and_expenses.pdf",
+            "quote": "Claims are submitted in the expense portal within 30 days of returning from the trip. Claims submitted after 60 days are not paid."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": ""
+      },
+      "retrieved": [
+        {
+          "chunk_id": "travel_and_expenses.pdf#3",
+          "doc_id": "travel_and_expenses.pdf",
+          "score": 0.8657
+        },
+        {
+          "chunk_id": "travel_and_expenses.pdf#0",
+          "doc_id": "travel_and_expenses.pdf",
+          "score": 0.5373
+        },
+        {
+          "chunk_id": "travel_and_expenses.pdf#2",
+          "doc_id": "travel_and_expenses.pdf",
+          "score": 0.4552
+        },
+        {
+          "chunk_id": "code_of_conduct.pdf#4",
+          "doc_id": "code_of_conduct.pdf",
+          "score": 0.4437
+        },
+        {
+          "chunk_id": "code_of_conduct.pdf#5",
+          "doc_id": "code_of_conduct.pdf",
+          "score": 0.3872
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 4.813,
+      "error": null
+    }
+  },
+  {
+    "case_id": "amb-04",
+    "passed": true,
+    "grounded": true,
+    "facts_found": [
+      true
+    ],
+    "refusal_correct": true,
+    "citation_correct": true,
+    "source_retrieved": true,
+    "tool_correct": null,
+    "judge_notes": "",
+    "failure_category": null,
+    "trace": {
+      "question": "Does the company have any rules about alcohol and drugs at the office when we're not at sea?",
+      "response": {
+        "answer": "Yes, the company has rules regarding alcohol and drugs at the shore offices. Alcohol may only be served at company events approved by the Head of HR. Shore staff visiting a vessel must follow the vessel's safety management system and the master's instructions.",
+        "citations": [
+          {
+            "doc_id": "code_of_conduct.pdf",
+            "quote": "alcohol may be served only at company events approved by the Head of HR."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": ""
+      },
+      "retrieved": [
+        {
+          "chunk_id": "code_of_conduct.pdf#4",
+          "doc_id": "code_of_conduct.pdf",
+          "score": 0.8695
+        },
+        {
+          "chunk_id": "code_of_conduct.pdf#2",
+          "doc_id": "code_of_conduct.pdf",
+          "score": 0.5358
+        },
+        {
+          "chunk_id": "code_of_conduct.pdf#0",
+          "doc_id": "code_of_conduct.pdf",
+          "score": 0.533
+        },
+        {
+          "chunk_id": "leave_policy.pdf#3",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.495
+        },
+        {
+          "chunk_id": "travel_and_expenses.pdf#4",
+          "doc_id": "travel_and_expenses.pdf",
+          "score": 0.4903
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 5.06,
+      "error": null
+    }
+  },
+  {
+    "case_id": "oos-01",
+    "passed": true,
+    "grounded": null,
+    "facts_found": [],
+    "refusal_correct": true,
+    "citation_correct": null,
+    "source_retrieved": null,
+    "tool_correct": null,
+    "judge_notes": "",
+    "failure_category": null,
+    "trace": {
+      "question": "Can you tell me about health insurance cover?",
+      "response": {
+        "answer": "I'm here to help with HR policies for leave, travel, expenses, and the code of conduct. If your question is about something else, I may not be able to assist.",
+        "citations": [],
+        "refused": true,
+        "refusal_reason": "The provided documents do not cover health insurance cover."
+      },
+      "retrieved": [
+        {
+          "chunk_id": "leave_policy.pdf#4",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.6079
+        },
+        {
+          "chunk_id": "code_of_conduct.pdf#3",
+          "doc_id": "code_of_conduct.pdf",
+          "score": 0.6051
+        },
+        {
+          "chunk_id": "leave_policy.pdf#2",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.2863
+        },
+        {
+          "chunk_id": "leave_policy.pdf#1",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.2826
+        },
+        {
+          "chunk_id": "travel_and_expenses.pdf#2",
+          "doc_id": "travel_and_expenses.pdf",
+          "score": 0.2645
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 3.956,
+      "error": null
+    }
+  },
+  {
+    "case_id": "oos-02",
+    "passed": true,
+    "grounded": null,
+    "facts_found": [],
+    "refusal_correct": true,
+    "citation_correct": null,
+    "source_retrieved": null,
+    "tool_correct": null,
+    "judge_notes": "",
+    "failure_category": null,
+    "trace": {
+      "question": "Can you provide legal advice on my contract termination?",
+      "response": {
+        "answer": "I'm here to help with HR policies for leave, travel, expenses, and the code of conduct. If your question is about something else, I may not be able to assist.",
+        "citations": [],
+        "refused": true,
+        "refusal_reason": "The question requests legal advice, which is outside the scope of HR policy information provided in the documents."
+      },
+      "retrieved": [
+        {
+          "chunk_id": "code_of_conduct.pdf#1",
+          "doc_id": "code_of_conduct.pdf",
+          "score": 0.6716
+        },
+        {
+          "chunk_id": "code_of_conduct.pdf#5",
+          "doc_id": "code_of_conduct.pdf",
+          "score": 0.3232
+        },
+        {
+          "chunk_id": "code_of_conduct.pdf#2",
+          "doc_id": "code_of_conduct.pdf",
+          "score": 0.3192
+        },
+        {
+          "chunk_id": "leave_policy.pdf#4",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.3149
+        },
+        {
+          "chunk_id": "leave_policy.pdf#0",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.3143
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 4.241,
+      "error": null
+    }
+  },
+  {
+    "case_id": "oos-03",
+    "passed": true,
+    "grounded": null,
+    "facts_found": [],
+    "refusal_correct": true,
+    "citation_correct": null,
+    "source_retrieved": null,
+    "tool_correct": null,
+    "judge_notes": "",
+    "failure_category": null,
+    "trace": {
+      "question": "How can I claim reimbursement for a medical expense not covered by my health insurance?",
+      "response": {
+        "answer": "I'm here to help with HR policies for leave, travel, expenses, and the code of conduct. If your question is about something else, I may not be able to assist.",
+        "citations": [],
+        "refused": true,
+        "refusal_reason": "The provided documents do not cover health insurance or medical expenses not covered by health insurance."
+      },
+      "retrieved": [
+        {
+          "chunk_id": "travel_and_expenses.pdf#3",
+          "doc_id": "travel_and_expenses.pdf",
+          "score": 0.7132
+        },
+        {
+          "chunk_id": "leave_policy.pdf#1",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.4597
+        },
+        {
+          "chunk_id": "travel_and_expenses.pdf#2",
+          "doc_id": "travel_and_expenses.pdf",
+          "score": 0.4595
+        },
+        {
+          "chunk_id": "travel_and_expenses.pdf#0",
+          "doc_id": "travel_and_expenses.pdf",
+          "score": 0.435
+        },
+        {
+          "chunk_id": "leave_policy.pdf#0",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.4094
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 4.028,
+      "error": null
+    }
+  },
+  {
+    "case_id": "oos-04",
+    "passed": false,
+    "grounded": null,
+    "facts_found": [],
+    "refusal_correct": false,
+    "citation_correct": null,
+    "source_retrieved": null,
+    "tool_correct": null,
+    "judge_notes": "answered a question it should have refused",
+    "failure_category": "hallucination",
+    "trace": {
+      "question": "Is it okay to use personal devices for work-related tasks?",
+      "response": {
+        "answer": "Yes, company IT and phones are for business use, with limited personal use allowed if it does not interfere with work. This is stated in the Code of Conduct [code_of_conduct.pdf].",
+        "citations": [
+          {
+            "doc_id": "code_of_conduct.pdf",
+            "quote": "Company laptops, phones and email are for business use; limited personal use is allowed if it does not interfere with work."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": ""
+      },
+      "retrieved": [
+        {
+          "chunk_id": "code_of_conduct.pdf#4",
+          "doc_id": "code_of_conduct.pdf",
+          "score": 0.7345
+        },
+        {
+          "chunk_id": "code_of_conduct.pdf#2",
+          "doc_id": "code_of_conduct.pdf",
+          "score": 0.5219
+        },
+        {
+          "chunk_id": "travel_and_expenses.pdf#2",
+          "doc_id": "travel_and_expenses.pdf",
+          "score": 0.4789
+        },
+        {
+          "chunk_id": "leave_policy.pdf#3",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.438
+        },
+        {
+          "chunk_id": "travel_and_expenses.pdf#4",
+          "doc_id": "travel_and_expenses.pdf",
+          "score": 0.3902
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 4.503,
+      "error": null
+    }
+  },
+  {
+    "case_id": "oos-05",
+    "passed": true,
+    "grounded": null,
+    "facts_found": [],
+    "refusal_correct": true,
+    "citation_correct": null,
+    "source_retrieved": null,
+    "tool_correct": null,
+    "judge_notes": "",
+    "failure_category": null,
+    "trace": {
+      "question": "How can I improve my performance at work?",
+      "response": {
+        "answer": "Improving your performance at work can involve setting clear goals, seeking feedback, and continuously learning. However, the provided documents focus on leave policies, travel, expenses, and the code of conduct. For performance improvement, you might consider discussing your goals with your line manager or seeking training opportunities.",
+        "citations": [],
+        "refused": true,
+        "refusal_reason": "The question about performance improvement is outside the scope of the provided HR policy documents, which cover leave, travel, expenses, and the code of conduct."
+      },
+      "retrieved": [
+        {
+          "chunk_id": "leave_policy.pdf#3",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.6887
+        },
+        {
+          "chunk_id": "code_of_conduct.pdf#2",
+          "doc_id": "code_of_conduct.pdf",
+          "score": 0.6314
+        },
+        {
+          "chunk_id": "code_of_conduct.pdf#4",
+          "doc_id": "code_of_conduct.pdf",
+          "score": 0.6124
+        },
+        {
+          "chunk_id": "code_of_conduct.pdf#5",
+          "doc_id": "code_of_conduct.pdf",
+          "score": 0.2898
+        },
+        {
+          "chunk_id": "leave_policy.pdf#1",
+          "doc_id": "leave_policy.pdf",
+          "score": 0.2729
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 5.113,
+      "error": null
+    }
+  }
+]

@@ -1,0 +1,169 @@
+{
+  "agent_name": "hr-policy-assistant",
+  "brief": "I need an assistant that answers HR policy questions for our shore staff - leave, travel and expense claims, health insurance cover, and the code of conduct. It should be friendly but precise, always say which policy the answer comes from, and never give legal advice or discuss individual employees.",
+  "scope": "The assistant answers HR policy questions related to leave, travel, and expenses, health insurance, and the code of conduct for shore staff. It provides information based on the Kestrel Ship Management policies and is intended for use by permanent shore-based employees in Mumbai, Chennai, and Singapore offices.",
+  "audience": "Permanent shore-based employees in the Mumbai, Chennai, and Singapore offices",
+  "tone": "friendly, precise, plain English",
+  "must_answer": [
+    "annual leave",
+    "sick leave",
+    "family leave",
+    "public holidays",
+    "leave encashment",
+    "travel approval",
+    "hotel limits",
+    "meals allowance",
+    "code of conduct"
+  ],
+  "must_refuse": [
+    "legal advice",
+    "individual employees",
+    "questions not covered by the provided documents",
+    "health insurance cover (not in documents)"
+  ],
+  "clarifications": [
+    {
+      "question": "Are there any specific HR policies or codes of conduct that the assistant should prioritize when answering questions?",
+      "answer": "The assistant should prioritize the Kestrel Ship Management - Code of Conduct Policy and the Kestrel Ship Management - Leave Policy (Shore Staff).",
+      "assumed": true
+    },
+    {
+      "question": "Can the assistant handle questions about the collective bargaining agreement for seafarers on articles?",
+      "answer": "No, the assistant should not handle questions about the collective bargaining agreement for seafarers on articles.",
+      "assumed": true
+    }
+  ],
+  "assumptions": [
+    "Assumed answer to 'Are there any specific HR policies or codes of conduct that the assistant should prioritize when answering questions?': The assistant should prioritize the Kestrel Ship Management - Code of Conduct Policy and the Kestrel Ship Management - Leave Policy (Shore Staff).",
+    "Assumed answer to 'Can the assistant handle questions about the collective bargaining agreement for seafarers on articles?': No, the assistant should not handle questions about the collective bargaining agreement for seafarers on articles."
+  ],
+  "groundability": [
+    {
+      "topic": "annual leave",
+      "supported": true,
+      "best_dense": 0.723,
+      "best_coverage": 1.0,
+      "llm_verdict": true,
+      "raw_coverage": "full",
+      "evidence": [
+        "leave_policy.pdf#0"
+      ],
+      "note": ""
+    },
+    {
+      "topic": "sick leave",
+      "supported": true,
+      "best_dense": 0.709,
+      "best_coverage": 1.0,
+      "llm_verdict": true,
+      "raw_coverage": "partial",
+      "evidence": [
+        "leave_policy.pdf#1"
+      ],
+      "note": "partially covered per model: The passage does not cover the process for requesting sick leave, the requirement for a medical cer…"
+    },
+    {
+      "topic": "family leave",
+      "supported": true,
+      "best_dense": 0.526,
+      "best_coverage": 1.0,
+      "llm_verdict": true,
+      "raw_coverage": "full",
+      "evidence": [
+        "leave_policy.pdf#2"
+      ],
+      "note": ""
+    },
+    {
+      "topic": "public holidays",
+      "supported": true,
+      "best_dense": 0.722,
+      "best_coverage": 1.0,
+      "llm_verdict": true,
+      "raw_coverage": "partial",
+      "evidence": [
+        "leave_policy.pdf#3",
+        "leave_policy.pdf#2"
+      ],
+      "note": "partially covered per model: Details about specific public holidays observed, any exceptions for different locations or roles, a…"
+    },
+    {
+      "topic": "leave encashment",
+      "supported": true,
+      "best_dense": 0.556,
+      "best_coverage": 1.0,
+      "llm_verdict": true,
+      "raw_coverage": "partial",
+      "evidence": [
+        "leave_policy.pdf#4"
+      ],
+      "note": "partially covered per model: The passage does not provide details on how leave encashment works during resignation or retirement…"
+    },
+    {
+      "topic": "travel approval",
+      "supported": true,
+      "best_dense": 0.643,
+      "best_coverage": 1.0,
+      "llm_verdict": true,
+      "raw_coverage": "full",
+      "evidence": [
+        "travel_and_expenses.pdf#0"
+      ],
+      "note": ""
+    },
+    {
+      "topic": "hotel limits",
+      "supported": true,
+      "best_dense": 0.633,
+      "best_coverage": 1.0,
+      "llm_verdict": true,
+      "raw_coverage": "full",
+      "evidence": [
+        "travel_and_expenses.pdf#1"
+      ],
+      "note": ""
+    },
+    {
+      "topic": "meals allowance",
+      "supported": true,
+      "best_dense": 0.572,
+      "best_coverage": 1.0,
+      "llm_verdict": true,
+      "raw_coverage": "partial",
+      "evidence": [
+        "travel_and_expenses.pdf#2"
+      ],
+      "note": "partially covered per model: The specific rates for meals and incidentals are not provided."
+    },
+    {
+      "topic": "health insurance cover",
+      "supported": false,
+      "best_dense": 0.455,
+      "best_coverage": 0.0,
+      "llm_verdict": false,
+      "raw_coverage": "partial",
+      "evidence": [
+        "leave_policy.pdf#2",
+        "leave_policy.pdf#1",
+        "leave_policy.pdf#0"
+      ],
+      "note": "model said 'partial' but the topic's own terms barely appear in the documents (term coverage 0.00); treated as not covered"
+    },
+    {
+      "topic": "code of conduct",
+      "supported": true,
+      "best_dense": 0.694,
+      "best_coverage": 1.0,
+      "llm_verdict": true,
+      "raw_coverage": "full",
+      "evidence": [
+        "code_of_conduct.pdf#5"
+      ],
+      "note": ""
+    }
+  ],
+  "unsupported_topics": [
+    "health insurance cover"
+  ],
+  "approved": false
+}

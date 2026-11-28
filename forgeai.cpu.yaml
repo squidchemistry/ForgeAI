@@ -1,0 +1,17 @@
+# CPU-only fallback profile (no GPU / cloud unavailable). Use with:
+#   $env:FORGE_CONFIG = "forgeai.cpu.yaml"
+# 3B models are ~2.5x faster than 7B on CPU; quality is lower, and the report says so.
+ollama_url: http://localhost:11434
+
+models:
+  factory: qwen2.5:3b-instruct
+  agent: qwen2.5:3b-instruct
+  judge: llama3.2:3b          # different family from the agent
+  embed: nomic-embed-text
+
+temperature: 0.0
+seed: 42
+num_ctx: 4096
+cache_dir: .forge_cache
+request_timeout: 300
+max_json_retries: 2

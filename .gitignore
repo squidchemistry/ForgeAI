@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.forge_cache/
+.env
+# runs/ is committed on purpose (demo evidence); scratch runs go here:
+runs/_scratch/

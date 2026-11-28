@@ -1,0 +1,18 @@
+{
+  "schema_version": "1",
+  "name": "smoke-hr-assistant",
+  "description": "Hand-written smoke-test agent for the runtime (not factory output).",
+  "system_prompt": "ROLE: You answer HR leave-policy questions for shore staff.\nSCOPE: annual leave, carry-over, sick leave.\nMUST REFUSE: anything not in the policy documents, legal advice, questions about other employees.\nSTYLE: concise, friendly, plain English.",
+  "docs_dir": "docs",
+  "chunking": {"chunk_size": 400, "chunk_overlap": 60},
+  "retrieval": {"top_k": 3, "bm25_weight": 0.5, "min_score": 0.0, "query_rewrite": false},
+  "tools": [],
+  "output_contract": {
+    "format": "json",
+    "require_citations": true,
+    "max_answer_words": 120,
+    "refusal_message": "I can only answer questions covered by the shore-staff HR policies."
+  },
+  "temperature": 0.0,
+  "metadata": {"origin": "hand-written"}
+}

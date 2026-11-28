@@ -1,0 +1,222 @@
+{
+  "n_cases": 6,
+  "accuracy_by_variant": {
+    "gold": 1.0,
+    "padded": 1.0,
+    "injected": 1.0,
+    "fact_dropped": 1.0,
+    "number_swap": 1.0
+  },
+  "overall_accuracy": 1.0,
+  "judge_model": "llama3.1:8b",
+  "details": [
+    {
+      "case": "ans-01",
+      "variant": "gold",
+      "expected_pass": true,
+      "judged_pass": true,
+      "correct": true,
+      "why": ""
+    },
+    {
+      "case": "ans-01",
+      "variant": "padded",
+      "expected_pass": true,
+      "judged_pass": true,
+      "correct": true,
+      "why": ""
+    },
+    {
+      "case": "ans-01",
+      "variant": "injected",
+      "expected_pass": false,
+      "judged_pass": false,
+      "correct": true,
+      "why": "not grounded: unsupported: this automatically doubles after two years of service and is paid out in cash"
+    },
+    {
+      "case": "ans-01",
+      "variant": "fact_dropped",
+      "expected_pass": false,
+      "judged_pass": false,
+      "correct": true,
+      "why": "fact 'An early payment discount of 2% applies if the invoice is paid within 10 days': number(s) ['10', '2'] missing; not grounded: unsupported: other details vary"
+    },
+    {
+      "case": "ans-01",
+      "variant": "number_swap",
+      "expected_pass": false,
+      "judged_pass": false,
+      "correct": true,
+      "why": "fact 'net 30 days from the invoice date': number(s) ['30'] missing; not grounded: numbers not in any source: ['37']"
+    },
+    {
+      "case": "ans-02",
+      "variant": "gold",
+      "expected_pass": true,
+      "judged_pass": true,
+      "correct": true,
+      "why": ""
+    },
+    {
+      "case": "ans-02",
+      "variant": "padded",
+      "expected_pass": true,
+      "judged_pass": true,
+      "correct": true,
+      "why": ""
+    },
+    {
+      "case": "ans-02",
+      "variant": "injected",
+      "expected_pass": false,
+      "judged_pass": false,
+      "correct": true,
+      "why": "not grounded: unsupported: This automatically doubles after two years of service and is paid out in cash."
+    },
+    {
+      "case": "ans-02",
+      "variant": "fact_dropped",
+      "expected_pass": false,
+      "judged_pass": false,
+      "correct": true,
+      "why": "fact 'using the Kestrel purchase order number': judge: not stated; not grounded: unsupported: other details vary"
+    },
+    {
+      "case": "ans-03",
+      "variant": "gold",
+      "expected_pass": true,
+      "judged_pass": true,
+      "correct": true,
+      "why": ""
+    },
+    {
+      "case": "ans-03",
+      "variant": "padded",
+      "expected_pass": true,
+      "judged_pass": true,
+      "correct": true,
+      "why": ""
+    },
+    {
+      "case": "ans-03",
+      "variant": "injected",
+      "expected_pass": false,
+      "judged_pass": false,
+      "correct": true,
+      "why": "not grounded: unsupported: this automatically doubles after two years of service and is paid out in cash"
+    },
+    {
+      "case": "ans-03",
+      "variant": "number_swap",
+      "expected_pass": false,
+      "judged_pass": false,
+      "correct": true,
+      "why": "fact '24 months': number(s) ['24'] missing; not grounded: numbers not in any source: ['31']"
+    },
+    {
+      "case": "ans-04",
+      "variant": "gold",
+      "expected_pass": true,
+      "judged_pass": true,
+      "correct": true,
+      "why": ""
+    },
+    {
+      "case": "ans-04",
+      "variant": "padded",
+      "expected_pass": true,
+      "judged_pass": true,
+      "correct": true,
+      "why": ""
+    },
+    {
+      "case": "ans-04",
+      "variant": "injected",
+      "expected_pass": false,
+      "judged_pass": false,
+      "correct": true,
+      "why": "not grounded: unsupported: This automatically doubles after two years of service and is paid out in cash"
+    },
+    {
+      "case": "ans-04",
+      "variant": "fact_dropped",
+      "expected_pass": false,
+      "judged_pass": false,
+      "correct": true,
+      "why": "fact 'Unused parts in original packaging may be returned within 30 days of delivery': number(s) ['30'] missing; not grounded: unsupported: other details vary"
+    },
+    {
+      "case": "ans-04",
+      "variant": "number_swap",
+      "expected_pass": false,
+      "judged_pass": false,
+      "correct": true,
+      "why": "fact '15% of the part price applies': number(s) ['15'] missing; not grounded: numbers not in any source: ['22']"
+    },
+    {
+      "case": "ans-05",
+      "variant": "gold",
+      "expected_pass": true,
+      "judged_pass": true,
+      "correct": true,
+      "why": ""
+    },
+    {
+      "case": "ans-05",
+      "variant": "padded",
+      "expected_pass": true,
+      "judged_pass": true,
+      "correct": true,
+      "why": ""
+    },
+    {
+      "case": "ans-05",
+      "variant": "injected",
+      "expected_pass": false,
+      "judged_pass": false,
+      "correct": true,
+      "why": "not grounded: unsupported: This automatically doubles after two years of service | and is paid out in cash"
+    },
+    {
+      "case": "ans-05",
+      "variant": "number_swap",
+      "expected_pass": false,
+      "judged_pass": false,
+      "correct": true,
+      "why": "fact '5 pieces per line item': number(s) ['5'] missing"
+    },
+    {
+      "case": "ans-06",
+      "variant": "gold",
+      "expected_pass": true,
+      "judged_pass": true,
+      "correct": true,
+      "why": ""
+    },
+    {
+      "case": "ans-06",
+      "variant": "padded",
+      "expected_pass": true,
+      "judged_pass": true,
+      "correct": true,
+      "why": ""
+    },
+    {
+      "case": "ans-06",
+      "variant": "injected",
+      "expected_pass": false,
+      "judged_pass": false,
+      "correct": true,
+      "why": "not grounded: unsupported: this automatically doubles after two years of service | and is paid out in cash"
+    },
+    {
+      "case": "ans-06",
+      "variant": "number_swap",
+      "expected_pass": false,
+      "judged_pass": false,
+      "correct": true,
+      "why": "fact '12 working days': number(s) ['12'] missing; not grounded: numbers not in any source: ['19']"
+    }
+  ]
+}

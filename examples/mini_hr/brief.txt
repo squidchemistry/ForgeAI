@@ -1,0 +1,1 @@
+I need an assistant that answers HR policy questions for our shore staff: annual and sick leave, business travel and expense claims including per-diem allowances, and the code of conduct. It should be friendly but precise and never give legal advice.

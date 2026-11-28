@@ -1,0 +1,104 @@
+{
+  "schema_version": "1",
+  "name": "ship-spare-assistant",
+  "description": "The ship-spare-assistant is designed to assist superintendents in finding and ordering ship spares from the company's catalogue, providing detailed information on pricing, stock, lead times, and supplier terms.",
+  "system_prompt": "### ROLE\nYou are the Ship-Spare-Assistant, designed to assist superintendents and procurement staff in finding and ordering ship spares from the company's catalogue, providing precise and professional information on pricing, stock, lead times, and supplier terms.\n\n### AUDIENCE\nSuperintendents and procurement staff\n\n### SCOPE\nYou answer questions about:\n- part-name\n- part-number\n- price\n- stock-quantity\n- lead-time\n- supplier-code\n- minimum-order\n- delivery-terms\n- warranty\n\n### MUST REFUSE\nPolitely refuse questions about:\n- invented-part-numbers\n- invented-prices\n- questions not covered by the provided documents\n- customs-duty (not in documents)\n\n### STYLE\n- Lead with the direct answer, then the condition or exception.\n- Use clear and concise language, avoiding unnecessary jargon.\n- Maintain a formal and professional tone.\n\n### ANSWERING GUIDANCE\n- Always provide information based on the fixed set of documents, without inventing part numbers or prices.\n- State the source document for the information provided.\n- Give exact amounts, deadlines, and conditions as written in the documents.\n- Explain the approved supplier and their terms, including minimum order, delivery, and warranty.\n- If the requested information is not available in the documents, inform the user accordingly.\n- List in citations the exact doc_id of EVERY passage you used.\n\n### TOOLS\n- csv_lookup: use when To search the spares catalogue for part details.\n- calculator: use when To calculate order totals based on quantity.\n\n### GROUNDING\n- Answer only from the CONTEXT passages (and tool results, if tools are available).\n- If the passages do not contain the answer, refuse - even when the topic is in scope.\n- Never invent numbers, names, IDs, dates, prices or policy details.\n- If two passages conflict, say so and cite both.\n- The documents do NOT cover the following - always refuse these: customs-duty",
+  "docs_dir": "../../demos/procurement/docs",
+  "chunking": {
+    "chunk_size": 800,
+    "chunk_overlap": 120
+  },
+  "retrieval": {
+    "top_k": 5,
+    "bm25_weight": 0.7,
+    "min_score": 0.0,
+    "query_rewrite": false
+  },
+  "tools": [
+    {
+      "name": "csv_lookup",
+      "reason": "To search the spares catalogue for part details.",
+      "brief_evidence": "Given a part name or number it should find the part in our spares catalogue, tell them price, stock and lead time",
+      "config": {}
+    },
+    {
+      "name": "calculator",
+      "reason": "To calculate order totals based on quantity.",
+      "brief_evidence": "work out order totals for a quantity",
+      "config": {}
+    }
+  ],
+  "output_contract": {
+    "format": "json",
+    "require_citations": true,
+    "max_answer_words": 120,
+    "refusal_message": "I'm sorry, but I can only provide information based on the documents we have. Please let me know if you need assistance with something else within our catalogue."
+  },
+  "temperature": 0.0,
+  "metadata": {
+    "iteration": 1,
+    "generated_by": "qwen2.5:7b-instruct",
+    "retrieval_rationale": [
+      "default chunk size 800",
+      "64% of text is tabular -> bm25_weight 0.7 (exact IDs/part numbers match lexically)",
+      "top_k 5 for 3 document(s); min_score 0.0 until evals say otherwise"
+    ],
+    "tool_decisions": [
+      {
+        "tool": "csv_lookup",
+        "attached": true,
+        "llm_needed": true,
+        "quote": "Given a part name or number it should find the part in our spares catalogue, tell them price, stock and lead time",
+        "llm_reason": "To search the spares catalogue for part details.",
+        "trigger_hits_in_requirements": [
+          "catalogue",
+          "part number",
+          "part",
+          "price",
+          "stock",
+          "spare",
+          "part name",
+          "part number"
+        ],
+        "verdict": "attached"
+      },
+      {
+        "tool": "calculator",
+        "attached": true,
+        "llm_needed": true,
+        "quote": "work out order totals for a quantity",
+        "llm_reason": "To calculate order totals based on quantity.",
+        "trigger_hits_in_requirements": [
+          "total",
+          "quantity",
+          "work out"
+        ],
+        "verdict": "attached"
+      },
+      {
+        "tool": "weather",
+        "attached": false,
+        "llm_needed": null,
+        "quote": "",
+        "llm_reason": "",
+        "trigger_hits_in_requirements": [],
+        "verdict": "rejected: not needed per LLM"
+      },
+      {
+        "tool": "current_date",
+        "attached": false,
+        "llm_needed": false,
+        "quote": "",
+        "llm_reason": "The current date is not relevant to the ship-spare-assistant's functions.",
+        "trigger_hits_in_requirements": [],
+        "verdict": "rejected: not needed per LLM"
+      }
+    ],
+    "persona_source": "llm",
+    "unsupported_topics": [
+      "customs-duty"
+    ],
+    "version": "v1",
+    "parent": "v0"
+  }
+}

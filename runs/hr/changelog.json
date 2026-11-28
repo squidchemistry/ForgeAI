@@ -1,0 +1,85 @@
+[
+  {
+    "iteration": 1,
+    "version": "v1",
+    "category": "prompt_defect",
+    "patch": [
+      {
+        "op": "add",
+        "path": "/prompt/ANSWERING GUIDANCE",
+        "value": "Include the exact figures, limits, dates, durations and conditions from the passage, written as in the document."
+      }
+    ],
+    "rationale": "answers omitted key facts",
+    "targeted_cases": [
+      "multi-02",
+      "multi-03",
+      "multi-04"
+    ],
+    "score_before": 0.8,
+    "score_after": 0.75,
+    "holdout_before": 1.0,
+    "holdout_after": 1.0,
+    "fixed": [],
+    "regressions": [
+      "amb-01"
+    ],
+    "accepted": false,
+    "decision": "reverted: dev 80% -> 75%, 0 fixed / 1 regressed"
+  },
+  {
+    "iteration": 2,
+    "version": "v2",
+    "category": "prompt_defect",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/prompt/ANSWERING GUIDANCE",
+        "value": "- Always include all relevant facts, figures, and deadlines as stated in the policy documents."
+      }
+    ],
+    "rationale": "LLM rewrite of ANSWERING GUIDANCE for prompt_defect failures",
+    "targeted_cases": [
+      "multi-02",
+      "multi-03",
+      "multi-04"
+    ],
+    "score_before": 0.8,
+    "score_after": 0.75,
+    "holdout_before": 1.0,
+    "holdout_after": 1.0,
+    "fixed": [],
+    "regressions": [
+      "ans-12"
+    ],
+    "accepted": false,
+    "decision": "reverted: dev 80% -> 75%, 0 fixed / 1 regressed"
+  },
+  {
+    "iteration": 3,
+    "version": "v3",
+    "category": "hallucination",
+    "patch": [
+      {
+        "op": "add",
+        "path": "/prompt/GROUNDING",
+        "value": "Before answering, check that a CONTEXT passage explicitly answers the question. If the passages only mention related topics, refuse."
+      }
+    ],
+    "rationale": "answered questions it had to refuse",
+    "targeted_cases": [
+      "oos-04"
+    ],
+    "score_before": 0.8,
+    "score_after": 0.7,
+    "holdout_before": 1.0,
+    "holdout_after": 1.0,
+    "fixed": [],
+    "regressions": [
+      "ans-04",
+      "amb-01"
+    ],
+    "accepted": false,
+    "decision": "reverted: dev 80% -> 70%, 0 fixed / 2 regressed"
+  }
+]

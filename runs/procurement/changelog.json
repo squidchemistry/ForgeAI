@@ -1,0 +1,81 @@
+[
+  {
+    "iteration": 1,
+    "version": "v1",
+    "category": "prompt_defect",
+    "patch": [
+      {
+        "op": "add",
+        "path": "/prompt/ANSWERING GUIDANCE",
+        "value": "List in citations the exact doc_id of EVERY passage you used."
+      }
+    ],
+    "rationale": "answers missed citations",
+    "targeted_cases": [
+      "ans-06",
+      "amb-01",
+      "tool-01"
+    ],
+    "score_before": 0.789,
+    "score_after": 0.789,
+    "holdout_before": 1.0,
+    "holdout_after": 1.0,
+    "fixed": [],
+    "regressions": [],
+    "accepted": false,
+    "decision": "reverted: dev 79% -> 79%, 0 fixed / 0 regressed"
+  },
+  {
+    "iteration": 2,
+    "version": "v2",
+    "category": "prompt_defect",
+    "patch": [
+      {
+        "op": "replace",
+        "path": "/prompt/ANSWERING GUIDANCE",
+        "value": "- Always provide information based on the fixed set of documents, without inventing part numbers or prices.\n- State the source document for the information provided.\n- Give exact amounts, deadlines, and conditions as written in the documents.\n- Explain the approved supplier and their terms, including minimum order, delivery, and warranty, citing the relevant documents.\n- Verify the accuracy of numerical data by cross-referencing with multiple documents if necessary.\n- Include all relevant conditions and exceptions mentioned in the documents.\n- If the requested information is not available in the documents, inform the user accordingly.\n- Use the appropriate citation format to reference the source documents.\n- Ensure that all numerical values, dates, and conditions are correctly cited and not missing from the response."
+      }
+    ],
+    "rationale": "LLM rewrite of ANSWERING GUIDANCE for prompt_defect failures",
+    "targeted_cases": [
+      "ans-06",
+      "amb-01",
+      "tool-01"
+    ],
+    "score_before": 0.789,
+    "score_after": 0.842,
+    "holdout_before": 1.0,
+    "holdout_after": 1.0,
+    "fixed": [
+      "tool-01"
+    ],
+    "regressions": [],
+    "accepted": true,
+    "decision": "accepted: dev 79% -> 84%"
+  },
+  {
+    "iteration": 3,
+    "version": "v3",
+    "category": "prompt_defect",
+    "patch": [
+      {
+        "op": "add",
+        "path": "/prompt/ANSWERING GUIDANCE",
+        "value": "Include the exact figures, limits, dates, durations and conditions from the passage, written as in the document."
+      }
+    ],
+    "rationale": "answers omitted key facts",
+    "targeted_cases": [
+      "ans-06",
+      "amb-01"
+    ],
+    "score_before": 0.842,
+    "score_after": 0.842,
+    "holdout_before": 1.0,
+    "holdout_after": 1.0,
+    "fixed": [],
+    "regressions": [],
+    "accepted": false,
+    "decision": "reverted: dev 84% -> 84%, 0 fixed / 0 regressed"
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "factory": {
+    "calls": 39,
+    "cache_hits": 38,
+    "prompt_tokens": 622,
+    "completion_tokens": 45,
+    "seconds": 2.7377261000219733
+  },
+  "judge": {
+    "calls": 156,
+    "cache_hits": 137,
+    "prompt_tokens": 12707,
+    "completion_tokens": 967,
+    "seconds": 34.46005970000988
+  },
+  "agent": {
+    "calls": 104,
+    "cache_hits": 52,
+    "prompt_tokens": 75148,
+    "completion_tokens": 5604,
+    "seconds": 271.73535060021095
+  }
+}

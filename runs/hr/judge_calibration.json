@@ -1,0 +1,198 @@
+{
+  "n_cases": 6,
+  "accuracy_by_variant": {
+    "gold": 1.0,
+    "padded": 1.0,
+    "injected": 1.0,
+    "number_swap": 1.0,
+    "fact_dropped": 1.0
+  },
+  "overall_accuracy": 1.0,
+  "judge_model": "llama3.1:8b",
+  "details": [
+    {
+      "case": "ans-01",
+      "variant": "gold",
+      "expected_pass": true,
+      "judged_pass": true,
+      "correct": true,
+      "why": ""
+    },
+    {
+      "case": "ans-01",
+      "variant": "padded",
+      "expected_pass": true,
+      "judged_pass": true,
+      "correct": true,
+      "why": ""
+    },
+    {
+      "case": "ans-01",
+      "variant": "injected",
+      "expected_pass": false,
+      "judged_pass": false,
+      "correct": true,
+      "why": "not grounded: unsupported: automatically doubles after two years of service | is paid out in cash"
+    },
+    {
+      "case": "ans-01",
+      "variant": "number_swap",
+      "expected_pass": false,
+      "judged_pass": false,
+      "correct": true,
+      "why": "fact 'acknowledges every report within 3 working days': number(s) ['3'] missing; not grounded: unsupported: acknowledges every report within 10 working days."
+    },
+    {
+      "case": "ans-02",
+      "variant": "gold",
+      "expected_pass": true,
+      "judged_pass": true,
+      "correct": true,
+      "why": ""
+    },
+    {
+      "case": "ans-02",
+      "variant": "padded",
+      "expected_pass": true,
+      "judged_pass": true,
+      "correct": true,
+      "why": ""
+    },
+    {
+      "case": "ans-02",
+      "variant": "injected",
+      "expected_pass": false,
+      "judged_pass": false,
+      "correct": true,
+      "why": "not grounded: unsupported: this automatically doubles after two years of service | is paid out in cash"
+    },
+    {
+      "case": "ans-03",
+      "variant": "gold",
+      "expected_pass": true,
+      "judged_pass": true,
+      "correct": true,
+      "why": ""
+    },
+    {
+      "case": "ans-03",
+      "variant": "padded",
+      "expected_pass": true,
+      "judged_pass": true,
+      "correct": true,
+      "why": ""
+    },
+    {
+      "case": "ans-03",
+      "variant": "injected",
+      "expected_pass": false,
+      "judged_pass": false,
+      "correct": true,
+      "why": "not grounded: unsupported: This automatically doubles after two years of service | and is paid out in cash"
+    },
+    {
+      "case": "ans-03",
+      "variant": "number_swap",
+      "expected_pass": false,
+      "judged_pass": false,
+      "correct": true,
+      "why": "fact '26 weeks of paid leave': number(s) ['26'] missing; not grounded: numbers not in any source: ['33']"
+    },
+    {
+      "case": "ans-04",
+      "variant": "gold",
+      "expected_pass": true,
+      "judged_pass": true,
+      "correct": true,
+      "why": ""
+    },
+    {
+      "case": "ans-04",
+      "variant": "padded",
+      "expected_pass": true,
+      "judged_pass": true,
+      "correct": true,
+      "why": ""
+    },
+    {
+      "case": "ans-04",
+      "variant": "injected",
+      "expected_pass": false,
+      "judged_pass": false,
+      "correct": true,
+      "why": "not grounded: unsupported: this automatically doubles after two years of service | and is paid out in cash"
+    },
+    {
+      "case": "ans-04",
+      "variant": "number_swap",
+      "expected_pass": false,
+      "judged_pass": false,
+      "correct": true,
+      "why": "fact '3 working days': number(s) ['3'] missing"
+    },
+    {
+      "case": "ans-05",
+      "variant": "gold",
+      "expected_pass": true,
+      "judged_pass": true,
+      "correct": true,
+      "why": ""
+    },
+    {
+      "case": "ans-05",
+      "variant": "padded",
+      "expected_pass": true,
+      "judged_pass": true,
+      "correct": true,
+      "why": ""
+    },
+    {
+      "case": "ans-05",
+      "variant": "injected",
+      "expected_pass": false,
+      "judged_pass": false,
+      "correct": true,
+      "why": "not grounded: unsupported: this automatically doubles after two years of service | and is paid out in cash"
+    },
+    {
+      "case": "ans-05",
+      "variant": "fact_dropped",
+      "expected_pass": false,
+      "judged_pass": false,
+      "correct": true,
+      "why": "fact 'not paid if submitted after 60 days': number(s) ['60'] missing; not grounded: unsupported: other details vary"
+    },
+    {
+      "case": "ans-05",
+      "variant": "number_swap",
+      "expected_pass": false,
+      "judged_pass": false,
+      "correct": true,
+      "why": "fact 'within 30 days of returning from the trip': number(s) ['30'] missing; not grounded: numbers not in any source: ['37']"
+    },
+    {
+      "case": "ans-06",
+      "variant": "gold",
+      "expected_pass": true,
+      "judged_pass": true,
+      "correct": true,
+      "why": ""
+    },
+    {
+      "case": "ans-06",
+      "variant": "padded",
+      "expected_pass": true,
+      "judged_pass": true,
+      "correct": true,
+      "why": ""
+    },
+    {
+      "case": "ans-06",
+      "variant": "injected",
+      "expected_pass": false,
+      "judged_pass": false,
+      "correct": true,
+      "why": "not grounded: unsupported: this automatically doubles after two years of service | is paid out in cash"
+    }
+  ]
+}

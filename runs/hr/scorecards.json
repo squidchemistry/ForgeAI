@@ -1,0 +1,82 @@
+[
+  {
+    "iteration": 0,
+    "version": "v0",
+    "accepted": null,
+    "n": 26,
+    "passed": 22,
+    "pass_rate": 0.846,
+    "dev_pass_rate": 0.8,
+    "holdout_pass_rate": 1.0,
+    "by_type": {
+      "ambiguous": 1.0,
+      "answerable": 1.0,
+      "multi_doc": 0.25,
+      "out_of_scope": 0.8
+    },
+    "failures_by_category": {
+      "prompt_defect": 3,
+      "hallucination": 1
+    }
+  },
+  {
+    "iteration": 1,
+    "version": "v1",
+    "accepted": false,
+    "n": 26,
+    "passed": 21,
+    "pass_rate": 0.808,
+    "dev_pass_rate": 0.75,
+    "holdout_pass_rate": 1.0,
+    "by_type": {
+      "ambiguous": 0.75,
+      "answerable": 1.0,
+      "multi_doc": 0.25,
+      "out_of_scope": 0.8
+    },
+    "failures_by_category": {
+      "prompt_defect": 3,
+      "hallucination": 2
+    }
+  },
+  {
+    "iteration": 2,
+    "version": "v2",
+    "accepted": false,
+    "n": 26,
+    "passed": 21,
+    "pass_rate": 0.808,
+    "dev_pass_rate": 0.75,
+    "holdout_pass_rate": 1.0,
+    "by_type": {
+      "ambiguous": 1.0,
+      "answerable": 0.923,
+      "multi_doc": 0.25,
+      "out_of_scope": 0.8
+    },
+    "failures_by_category": {
+      "hallucination": 2,
+      "prompt_defect": 3
+    }
+  },
+  {
+    "iteration": 3,
+    "version": "v3",
+    "accepted": false,
+    "n": 26,
+    "passed": 20,
+    "pass_rate": 0.769,
+    "dev_pass_rate": 0.7,
+    "holdout_pass_rate": 1.0,
+    "by_type": {
+      "ambiguous": 0.75,
+      "answerable": 0.923,
+      "multi_doc": 0.25,
+      "out_of_scope": 0.8
+    },
+    "failures_by_category": {
+      "prompt_defect": 4,
+      "hallucination": 2
+    }
+  }
+]

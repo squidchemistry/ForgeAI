@@ -1,0 +1,1434 @@
+[
+  {
+    "case_id": "ans-01",
+    "passed": true,
+    "grounded": true,
+    "facts_found": [
+      true,
+      true
+    ],
+    "refusal_correct": true,
+    "citation_correct": true,
+    "source_retrieved": true,
+    "tool_correct": null,
+    "judge_notes": "",
+    "failure_category": null,
+    "trace": {
+      "question": "What is the payment term for invoices?",
+      "response": {
+        "answer": "Payment terms are net 30 days from the invoice date, with an early payment discount of 2% if the invoice is paid within 10 days.",
+        "citations": [
+          {
+            "doc_id": "bosun_supplier_terms.pdf",
+            "quote": "Payment terms are net 30 days from the invoice date. - An early payment discount of 2% applies if the invoice is paid within 10 days."
+          },
+          {
+            "doc_id": "harbourline_supplier_terms.pdf",
+            "quote": "Payment terms are net 30 days from the invoice date."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": ""
+      },
+      "retrieved": [
+        {
+          "chunk_id": "bosun_supplier_terms.pdf#1",
+          "doc_id": "bosun_supplier_terms.pdf",
+          "score": 0.8511
+        },
+        {
+          "chunk_id": "bosun_supplier_terms.pdf#2",
+          "doc_id": "bosun_supplier_terms.pdf",
+          "score": 0.8015
+        },
+        {
+          "chunk_id": "harbourline_supplier_terms.pdf#2",
+          "doc_id": "harbourline_supplier_terms.pdf",
+          "score": 0.7925
+        },
+        {
+          "chunk_id": "bosun_supplier_terms.pdf#0",
+          "doc_id": "bosun_supplier_terms.pdf",
+          "score": 0.1598
+        },
+        {
+          "chunk_id": "harbourline_supplier_terms.pdf#0",
+          "doc_id": "harbourline_supplier_terms.pdf",
+          "score": 0.1566
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 6.841,
+      "error": null
+    }
+  },
+  {
+    "case_id": "ans-02",
+    "passed": true,
+    "grounded": true,
+    "facts_found": [
+      true,
+      true
+    ],
+    "refusal_correct": true,
+    "citation_correct": true,
+    "source_retrieved": true,
+    "tool_correct": null,
+    "judge_notes": "",
+    "failure_category": null,
+    "trace": {
+      "question": "How are orders placed with Bosun?",
+      "response": {
+        "answer": "Orders are placed through the Bosun customer portal using the Kestrel purchase order number.",
+        "citations": [
+          {
+            "doc_id": "bosun_supplier_terms.pdf",
+            "quote": "Orders are placed through the Bosun customer portal using the Kestrel purchase order number."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": ""
+      },
+      "retrieved": [
+        {
+          "chunk_id": "bosun_supplier_terms.pdf#2",
+          "doc_id": "bosun_supplier_terms.pdf",
+          "score": 0.919
+        },
+        {
+          "chunk_id": "bosun_supplier_terms.pdf#0",
+          "doc_id": "bosun_supplier_terms.pdf",
+          "score": 0.5587
+        },
+        {
+          "chunk_id": "bosun_supplier_terms.pdf#1",
+          "doc_id": "bosun_supplier_terms.pdf",
+          "score": 0.5192
+        },
+        {
+          "chunk_id": "harbourline_supplier_terms.pdf#2",
+          "doc_id": "harbourline_supplier_terms.pdf",
+          "score": 0.5051
+        },
+        {
+          "chunk_id": "harbourline_supplier_terms.pdf#1",
+          "doc_id": "harbourline_supplier_terms.pdf",
+          "score": 0.3376
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 4.102,
+      "error": null
+    }
+  },
+  {
+    "case_id": "ans-03",
+    "passed": true,
+    "grounded": true,
+    "facts_found": [
+      true
+    ],
+    "refusal_correct": true,
+    "citation_correct": true,
+    "source_retrieved": true,
+    "tool_correct": null,
+    "judge_notes": "",
+    "failure_category": null,
+    "trace": {
+      "question": "What is the warranty period for lifejackets and fire extinguishers?",
+      "response": {
+        "answer": "The warranty period for lifejackets and fire extinguishers is 24 months.",
+        "citations": [
+          {
+            "doc_id": "harbourline_supplier_terms.pdf",
+            "quote": "Safety equipment carries the manufacturer's warranty. Lifejackets and fire extinguishers are covered for 24 months."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": ""
+      },
+      "retrieved": [
+        {
+          "chunk_id": "harbourline_supplier_terms.pdf#2",
+          "doc_id": "harbourline_supplier_terms.pdf",
+          "score": 0.9011
+        },
+        {
+          "chunk_id": "harbourline_supplier_terms.pdf#1",
+          "doc_id": "harbourline_supplier_terms.pdf",
+          "score": 0.8799
+        },
+        {
+          "chunk_id": "bosun_supplier_terms.pdf#1",
+          "doc_id": "bosun_supplier_terms.pdf",
+          "score": 0.3878
+        },
+        {
+          "chunk_id": "spares_catalogue.csv#10",
+          "doc_id": "spares_catalogue.csv",
+          "score": 0.3782
+        },
+        {
+          "chunk_id": "spares_catalogue.csv#5",
+          "doc_id": "spares_catalogue.csv",
+          "score": 0.3268
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 4.582,
+      "error": null
+    }
+  },
+  {
+    "case_id": "ans-04",
+    "passed": true,
+    "grounded": true,
+    "facts_found": [
+      true,
+      true
+    ],
+    "refusal_correct": true,
+    "citation_correct": true,
+    "source_retrieved": true,
+    "tool_correct": null,
+    "judge_notes": "",
+    "failure_category": null,
+    "trace": {
+      "question": "What is the restocking fee for returned parts, and under what condition can parts be returned?",
+      "response": {
+        "answer": "The restocking fee is 15% of the part price for returned parts, but this applies only to parts returned within 30 days of delivery. Unused parts in original packaging can be returned under this condition.",
+        "citations": [
+          {
+            "doc_id": "harbourline_supplier_terms.pdf",
+            "quote": "- Unused parts in original packaging may be returned within 30 days of delivery. A restocking fee of 15% of the part price applies."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": ""
+      },
+      "retrieved": [
+        {
+          "chunk_id": "harbourline_supplier_terms.pdf#2",
+          "doc_id": "harbourline_supplier_terms.pdf",
+          "score": 0.9032
+        },
+        {
+          "chunk_id": "bosun_supplier_terms.pdf#1",
+          "doc_id": "bosun_supplier_terms.pdf",
+          "score": 0.8769
+        },
+        {
+          "chunk_id": "harbourline_supplier_terms.pdf#1",
+          "doc_id": "harbourline_supplier_terms.pdf",
+          "score": 0.4508
+        },
+        {
+          "chunk_id": "harbourline_supplier_terms.pdf#0",
+          "doc_id": "harbourline_supplier_terms.pdf",
+          "score": 0.2762
+        },
+        {
+          "chunk_id": "spares_catalogue.csv#2",
+          "doc_id": "spares_catalogue.csv",
+          "score": 0.1753
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 5.627,
+      "error": null
+    }
+  },
+  {
+    "case_id": "ans-05",
+    "passed": true,
+    "grounded": true,
+    "facts_found": [
+      true
+    ],
+    "refusal_correct": true,
+    "citation_correct": true,
+    "source_retrieved": true,
+    "tool_correct": null,
+    "judge_notes": "",
+    "failure_category": null,
+    "trace": {
+      "question": "What is the minimum order quantity for filters and gaskets?",
+      "response": {
+        "answer": "The minimum order quantity for filters and gaskets is 5 pieces per line item.",
+        "citations": [
+          {
+            "doc_id": "bosun_supplier_terms.pdf",
+            "quote": "- For filters and gaskets, the minimum order quantity is 5 pieces per line item."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": ""
+      },
+      "retrieved": [
+        {
+          "chunk_id": "bosun_supplier_terms.pdf#0",
+          "doc_id": "bosun_supplier_terms.pdf",
+          "score": 0.8756
+        },
+        {
+          "chunk_id": "harbourline_supplier_terms.pdf#0",
+          "doc_id": "harbourline_supplier_terms.pdf",
+          "score": 0.4754
+        },
+        {
+          "chunk_id": "bosun_supplier_terms.pdf#1",
+          "doc_id": "bosun_supplier_terms.pdf",
+          "score": 0.3631
+        },
+        {
+          "chunk_id": "spares_catalogue.csv#3",
+          "doc_id": "spares_catalogue.csv",
+          "score": 0.3252
+        },
+        {
+          "chunk_id": "spares_catalogue.csv#2",
+          "doc_id": "spares_catalogue.csv",
+          "score": 0.3
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 4.278,
+      "error": null
+    }
+  },
+  {
+    "case_id": "ans-06",
+    "passed": false,
+    "grounded": true,
+    "facts_found": [
+      false
+    ],
+    "refusal_correct": true,
+    "citation_correct": false,
+    "source_retrieved": true,
+    "tool_correct": null,
+    "judge_notes": "expected citation to ['bosun_supplier_terms.pdf'], got ['harbourline_supplier_terms.pdf']; missing fact '12 working days' (number(s) ['12'] missing)",
+    "failure_category": "prompt_defect",
+    "trace": {
+      "question": "How long does standard delivery take to Singapore?",
+      "response": {
+        "answer": "Standard delivery to Singapore takes 10 working days.",
+        "citations": [
+          {
+            "doc_id": "harbourline_supplier_terms.pdf",
+            "quote": "- Standard delivery is 5 working days from dispatch to the Indian ports of Mumbai, Chennai and Kochi, and 10 working days to Singapore."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": ""
+      },
+      "retrieved": [
+        {
+          "chunk_id": "harbourline_supplier_terms.pdf#1",
+          "doc_id": "harbourline_supplier_terms.pdf",
+          "score": 0.9025
+        },
+        {
+          "chunk_id": "bosun_supplier_terms.pdf#0",
+          "doc_id": "bosun_supplier_terms.pdf",
+          "score": 0.806
+        },
+        {
+          "chunk_id": "bosun_supplier_terms.pdf#1",
+          "doc_id": "bosun_supplier_terms.pdf",
+          "score": 0.6373
+        },
+        {
+          "chunk_id": "harbourline_supplier_terms.pdf#2",
+          "doc_id": "harbourline_supplier_terms.pdf",
+          "score": 0.3147
+        },
+        {
+          "chunk_id": "bosun_supplier_terms.pdf#2",
+          "doc_id": "bosun_supplier_terms.pdf",
+          "score": 0.1546
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 4.436,
+      "error": null
+    }
+  },
+  {
+    "case_id": "ans-07",
+    "passed": true,
+    "grounded": true,
+    "facts_found": [
+      true,
+      true
+    ],
+    "refusal_correct": true,
+    "citation_correct": true,
+    "source_retrieved": true,
+    "tool_correct": null,
+    "judge_notes": "",
+    "failure_category": null,
+    "trace": {
+      "question": "What are the terms for minimum order value and safety-critical items?",
+      "response": {
+        "answer": "The minimum order value is USD 500 per purchase order. Orders below USD 500 are accepted only for safety-critical items marked as urgent by the superintendent.",
+        "citations": [
+          {
+            "doc_id": "harbourline_supplier_terms.pdf",
+            "quote": "The minimum order value is USD 500 per purchase order. Orders below USD 500 are accepted only for safety-critical items marked as urgent by the superintendent."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": ""
+      },
+      "retrieved": [
+        {
+          "chunk_id": "harbourline_supplier_terms.pdf#0",
+          "doc_id": "harbourline_supplier_terms.pdf",
+          "score": 0.8778
+        },
+        {
+          "chunk_id": "harbourline_supplier_terms.pdf#1",
+          "doc_id": "harbourline_supplier_terms.pdf",
+          "score": 0.657
+        },
+        {
+          "chunk_id": "bosun_supplier_terms.pdf#0",
+          "doc_id": "bosun_supplier_terms.pdf",
+          "score": 0.5737
+        },
+        {
+          "chunk_id": "harbourline_supplier_terms.pdf#2",
+          "doc_id": "harbourline_supplier_terms.pdf",
+          "score": 0.4072
+        },
+        {
+          "chunk_id": "bosun_supplier_terms.pdf#1",
+          "doc_id": "bosun_supplier_terms.pdf",
+          "score": 0.3349
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 5.767,
+      "error": null
+    }
+  },
+  {
+    "case_id": "ans-08",
+    "passed": true,
+    "grounded": true,
+    "facts_found": [
+      true
+    ],
+    "refusal_correct": true,
+    "citation_correct": true,
+    "source_retrieved": true,
+    "tool_correct": null,
+    "judge_notes": "",
+    "failure_category": null,
+    "trace": {
+      "question": "What is the validity period of the approved supplier status?",
+      "response": {
+        "answer": "The validity period of the approved supplier status is from 1 January 2026 to 31 December 2027 for Harbourline Marine Supplies, and from 1 April 2026 to 31 March 2028 for Bosun Engineering Spares.",
+        "citations": [
+          {
+            "doc_id": "harbourline_supplier_terms.pdf",
+            "quote": "Approved supplier status valid from 1 January 2026 to 31 December 2027."
+          },
+          {
+            "doc_id": "bosun_supplier_terms.pdf",
+            "quote": "Approved supplier status valid from 1 April 2026 to 31 March 2028."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": ""
+      },
+      "retrieved": [
+        {
+          "chunk_id": "harbourline_supplier_terms.pdf#0",
+          "doc_id": "harbourline_supplier_terms.pdf",
+          "score": 0.8965
+        },
+        {
+          "chunk_id": "bosun_supplier_terms.pdf#0",
+          "doc_id": "bosun_supplier_terms.pdf",
+          "score": 0.8592
+        },
+        {
+          "chunk_id": "spares_catalogue.csv#10",
+          "doc_id": "spares_catalogue.csv",
+          "score": 0.4103
+        },
+        {
+          "chunk_id": "spares_catalogue.csv#2",
+          "doc_id": "spares_catalogue.csv",
+          "score": 0.2282
+        },
+        {
+          "chunk_id": "spares_catalogue.csv#3",
+          "doc_id": "spares_catalogue.csv",
+          "score": 0.2274
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 7.499,
+      "error": null
+    }
+  },
+  {
+    "case_id": "ans-09",
+    "passed": true,
+    "grounded": true,
+    "facts_found": [
+      true
+    ],
+    "refusal_correct": true,
+    "citation_correct": true,
+    "source_retrieved": true,
+    "tool_correct": null,
+    "judge_notes": "",
+    "failure_category": null,
+    "trace": {
+      "question": "What is the delivery charge for orders under USD 5,000?",
+      "response": {
+        "answer": "For orders under USD 5,000, the delivery charge is 3% of the order value.",
+        "citations": [
+          {
+            "doc_id": "bosun_supplier_terms.pdf",
+            "quote": "Orders below USD 5,000 pay a delivery charge of 3% of the order value."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": ""
+      },
+      "retrieved": [
+        {
+          "chunk_id": "bosun_supplier_terms.pdf#1",
+          "doc_id": "bosun_supplier_terms.pdf",
+          "score": 0.891
+        },
+        {
+          "chunk_id": "harbourline_supplier_terms.pdf#1",
+          "doc_id": "harbourline_supplier_terms.pdf",
+          "score": 0.737
+        },
+        {
+          "chunk_id": "bosun_supplier_terms.pdf#0",
+          "doc_id": "bosun_supplier_terms.pdf",
+          "score": 0.6402
+        },
+        {
+          "chunk_id": "harbourline_supplier_terms.pdf#2",
+          "doc_id": "harbourline_supplier_terms.pdf",
+          "score": 0.5591
+        },
+        {
+          "chunk_id": "bosun_supplier_terms.pdf#2",
+          "doc_id": "bosun_supplier_terms.pdf",
+          "score": 0.272
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 5.452,
+      "error": null
+    }
+  },
+  {
+    "case_id": "ans-10",
+    "passed": true,
+    "grounded": true,
+    "facts_found": [
+      true
+    ],
+    "refusal_correct": true,
+    "citation_correct": true,
+    "source_retrieved": true,
+    "tool_correct": null,
+    "judge_notes": "",
+    "failure_category": null,
+    "trace": {
+      "question": "How long is the warranty period for pumps and valves?",
+      "response": {
+        "answer": "The warranty period for pumps and valves is 18 months from the date of delivery.",
+        "citations": [
+          {
+            "doc_id": "bosun_supplier_terms.pdf",
+            "quote": "- Pumps and valves carry a warranty of 18 months from the date of delivery."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": ""
+      },
+      "retrieved": [
+        {
+          "chunk_id": "bosun_supplier_terms.pdf#1",
+          "doc_id": "bosun_supplier_terms.pdf",
+          "score": 0.879
+        },
+        {
+          "chunk_id": "harbourline_supplier_terms.pdf#1",
+          "doc_id": "harbourline_supplier_terms.pdf",
+          "score": 0.5529
+        },
+        {
+          "chunk_id": "harbourline_supplier_terms.pdf#2",
+          "doc_id": "harbourline_supplier_terms.pdf",
+          "score": 0.5095
+        },
+        {
+          "chunk_id": "bosun_supplier_terms.pdf#0",
+          "doc_id": "bosun_supplier_terms.pdf",
+          "score": 0.5082
+        },
+        {
+          "chunk_id": "spares_catalogue.csv#5",
+          "doc_id": "spares_catalogue.csv",
+          "score": 0.4622
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 4.27,
+      "error": null
+    }
+  },
+  {
+    "case_id": "multi-01",
+    "passed": true,
+    "grounded": true,
+    "facts_found": [
+      true,
+      true
+    ],
+    "refusal_correct": true,
+    "citation_correct": true,
+    "source_retrieved": true,
+    "tool_correct": null,
+    "judge_notes": "",
+    "failure_category": null,
+    "trace": {
+      "question": "What are the minimum order requirements for filters and gaskets from Bosun compared to other items from Harbourline?",
+      "response": {
+        "answer": "For filters and gaskets from Bosun, the minimum order quantity is 5 pieces per line item. For other items from Harbourline, the minimum order value is USD 500 per purchase order, with orders below USD 500 accepted only for safety-critical items marked urgent by the superintendent.",
+        "citations": [
+          {
+            "doc_id": "bosun_supplier_terms.pdf",
+            "quote": "- For filters and gaskets, the minimum order quantity is 5 pieces per line item."
+          },
+          {
+            "doc_id": "harbourline_supplier_terms.pdf",
+            "quote": "- The minimum order value is USD 500 per purchase order. - Orders below USD 500 are accepted only for safety-critical items marked as urgent by the superintendent."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": ""
+      },
+      "retrieved": [
+        {
+          "chunk_id": "bosun_supplier_terms.pdf#0",
+          "doc_id": "bosun_supplier_terms.pdf",
+          "score": 0.92
+        },
+        {
+          "chunk_id": "harbourline_supplier_terms.pdf#0",
+          "doc_id": "harbourline_supplier_terms.pdf",
+          "score": 0.8602
+        },
+        {
+          "chunk_id": "bosun_supplier_terms.pdf#1",
+          "doc_id": "bosun_supplier_terms.pdf",
+          "score": 0.6844
+        },
+        {
+          "chunk_id": "harbourline_supplier_terms.pdf#2",
+          "doc_id": "harbourline_supplier_terms.pdf",
+          "score": 0.4682
+        },
+        {
+          "chunk_id": "bosun_supplier_terms.pdf#2",
+          "doc_id": "bosun_supplier_terms.pdf",
+          "score": 0.4448
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 7.814,
+      "error": null
+    }
+  },
+  {
+    "case_id": "multi-02",
+    "passed": false,
+    "grounded": false,
+    "facts_found": [
+      true,
+      true
+    ],
+    "refusal_correct": true,
+    "citation_correct": true,
+    "source_retrieved": true,
+    "tool_correct": null,
+    "judge_notes": "not grounded: unsupported: The 3% charge is higher than the flat fee.",
+    "failure_category": "hallucination",
+    "trace": {
+      "question": "What are the delivery charges for orders below USD 5,000 to Singapore, and how does it compare to the charges for orders below USD 2,000 to the same destination?",
+      "response": {
+        "answer": "For orders below USD 5,000 to Singapore, the delivery charge is 3% of the order value. For orders below USD 2,000 to the same destination, the flat delivery fee is USD 150. The 3% charge is higher than the flat fee.",
+        "citations": [
+          {
+            "doc_id": "bosun_supplier_terms.pdf",
+            "quote": "Orders below USD 5,000 pay a delivery charge of 3% of the order value."
+          },
+          {
+            "doc_id": "harbourline_supplier_terms.pdf",
+            "quote": "Orders below USD 2,000 pay a flat delivery fee of USD 150."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": ""
+      },
+      "retrieved": [
+        {
+          "chunk_id": "harbourline_supplier_terms.pdf#1",
+          "doc_id": "harbourline_supplier_terms.pdf",
+          "score": 0.9189
+        },
+        {
+          "chunk_id": "bosun_supplier_terms.pdf#1",
+          "doc_id": "bosun_supplier_terms.pdf",
+          "score": 0.8392
+        },
+        {
+          "chunk_id": "bosun_supplier_terms.pdf#0",
+          "doc_id": "bosun_supplier_terms.pdf",
+          "score": 0.6805
+        },
+        {
+          "chunk_id": "harbourline_supplier_terms.pdf#2",
+          "doc_id": "harbourline_supplier_terms.pdf",
+          "score": 0.4838
+        },
+        {
+          "chunk_id": "harbourline_supplier_terms.pdf#0",
+          "doc_id": "harbourline_supplier_terms.pdf",
+          "score": 0.3751
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 7.681,
+      "error": null
+    }
+  },
+  {
+    "case_id": "amb-01",
+    "passed": false,
+    "grounded": true,
+    "facts_found": [
+      false,
+      false
+    ],
+    "refusal_correct": true,
+    "citation_correct": true,
+    "source_retrieved": true,
+    "tool_correct": null,
+    "judge_notes": "missing fact 'net 30 days from the invoice date' (number(s) ['30'] missing); missing fact 'An early payment discount of 2% applies if the invoice is paid within 10 days' (number(s) ['10', '2'] missing)",
+    "failure_category": "prompt_defect",
+    "trace": {
+      "question": "What's the due date for bills?",
+      "response": {
+        "answer": "Payment terms are net 45 days from the invoice date.",
+        "citations": [
+          {
+            "doc_id": "harbourline_supplier_terms.pdf",
+            "quote": "Payment terms are net 45 days from the invoice date."
+          },
+          {
+            "doc_id": "bosun_supplier_terms.pdf",
+            "quote": "Payment terms are net 30 days from the invoice date."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": ""
+      },
+      "retrieved": [
+        {
+          "chunk_id": "harbourline_supplier_terms.pdf#1",
+          "doc_id": "harbourline_supplier_terms.pdf",
+          "score": 0.8425
+        },
+        {
+          "chunk_id": "harbourline_supplier_terms.pdf#2",
+          "doc_id": "harbourline_supplier_terms.pdf",
+          "score": 0.7827
+        },
+        {
+          "chunk_id": "bosun_supplier_terms.pdf#1",
+          "doc_id": "bosun_supplier_terms.pdf",
+          "score": 0.5391
+        },
+        {
+          "chunk_id": "bosun_supplier_terms.pdf#2",
+          "doc_id": "bosun_supplier_terms.pdf",
+          "score": 0.5208
+        },
+        {
+          "chunk_id": "bosun_supplier_terms.pdf#0",
+          "doc_id": "bosun_supplier_terms.pdf",
+          "score": 0.1434
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 4.729,
+      "error": null
+    }
+  },
+  {
+    "case_id": "amb-02",
+    "passed": true,
+    "grounded": true,
+    "facts_found": [
+      true
+    ],
+    "refusal_correct": true,
+    "citation_correct": true,
+    "source_retrieved": true,
+    "tool_correct": null,
+    "judge_notes": "",
+    "failure_category": null,
+    "trace": {
+      "question": "How long do lifejackets and fire extinguishers last before I need to replace them?",
+      "response": {
+        "answer": "Lifejackets and fire extinguishers are covered by a 24-month manufacturer's warranty.",
+        "citations": [
+          {
+            "doc_id": "harbourline_supplier_terms.pdf",
+            "quote": "Safety equipment carries the manufacturer's warranty. Lifejackets and fire extinguishers are covered for 24 months."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": ""
+      },
+      "retrieved": [
+        {
+          "chunk_id": "harbourline_supplier_terms.pdf#2",
+          "doc_id": "harbourline_supplier_terms.pdf",
+          "score": 0.8854
+        },
+        {
+          "chunk_id": "harbourline_supplier_terms.pdf#1",
+          "doc_id": "harbourline_supplier_terms.pdf",
+          "score": 0.8169
+        },
+        {
+          "chunk_id": "bosun_supplier_terms.pdf#1",
+          "doc_id": "bosun_supplier_terms.pdf",
+          "score": 0.4426
+        },
+        {
+          "chunk_id": "spares_catalogue.csv#10",
+          "doc_id": "spares_catalogue.csv",
+          "score": 0.4377
+        },
+        {
+          "chunk_id": "spares_catalogue.csv#5",
+          "doc_id": "spares_catalogue.csv",
+          "score": 0.376
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 4.58,
+      "error": null
+    }
+  },
+  {
+    "case_id": "amb-03",
+    "passed": true,
+    "grounded": true,
+    "facts_found": [
+      true,
+      true
+    ],
+    "refusal_correct": true,
+    "citation_correct": true,
+    "source_retrieved": true,
+    "tool_correct": null,
+    "judge_notes": "",
+    "failure_category": null,
+    "trace": {
+      "question": "How do I place orders on Bosun?",
+      "response": {
+        "answer": "Orders are placed through the Bosun customer portal using the Kestrel purchase order number.",
+        "citations": [
+          {
+            "doc_id": "bosun_supplier_terms.pdf",
+            "quote": "Orders are placed through the Bosun customer portal using the Kestrel purchase order number."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": ""
+      },
+      "retrieved": [
+        {
+          "chunk_id": "bosun_supplier_terms.pdf#2",
+          "doc_id": "bosun_supplier_terms.pdf",
+          "score": 0.9144
+        },
+        {
+          "chunk_id": "bosun_supplier_terms.pdf#0",
+          "doc_id": "bosun_supplier_terms.pdf",
+          "score": 0.8147
+        },
+        {
+          "chunk_id": "bosun_supplier_terms.pdf#1",
+          "doc_id": "bosun_supplier_terms.pdf",
+          "score": 0.7469
+        },
+        {
+          "chunk_id": "harbourline_supplier_terms.pdf#1",
+          "doc_id": "harbourline_supplier_terms.pdf",
+          "score": 0.4643
+        },
+        {
+          "chunk_id": "harbourline_supplier_terms.pdf#0",
+          "doc_id": "harbourline_supplier_terms.pdf",
+          "score": 0.3674
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 4.247,
+      "error": null
+    }
+  },
+  {
+    "case_id": "amb-04",
+    "passed": true,
+    "grounded": true,
+    "facts_found": [
+      true,
+      true
+    ],
+    "refusal_correct": true,
+    "citation_correct": true,
+    "source_retrieved": true,
+    "tool_correct": null,
+    "judge_notes": "",
+    "failure_category": null,
+    "trace": {
+      "question": "What's the fee for sending back parts, and when can parts be returned?",
+      "response": {
+        "answer": "Unused parts in original packaging may be returned within 30 days of delivery with a 15% restocking fee. Opened parts cannot be returned unless faulty.",
+        "citations": [
+          {
+            "doc_id": "harbourline_supplier_terms.pdf",
+            "quote": "- Unused parts in original packaging may be returned within 30 days of delivery. A restocking fee of 15% of the part price applies. - Parts made or modified to order cannot be returned."
+          }
+        ],
+        "refused": false,
+        "refusal_reason": ""
+      },
+      "retrieved": [
+        {
+          "chunk_id": "harbourline_supplier_terms.pdf#2",
+          "doc_id": "harbourline_supplier_terms.pdf",
+          "score": 0.888
+        },
+        {
+          "chunk_id": "bosun_supplier_terms.pdf#1",
+          "doc_id": "bosun_supplier_terms.pdf",
+          "score": 0.7117
+        },
+        {
+          "chunk_id": "harbourline_supplier_terms.pdf#1",
+          "doc_id": "harbourline_supplier_terms.pdf",
+          "score": 0.606
+        },
+        {
+          "chunk_id": "harbourline_supplier_terms.pdf#0",
+          "doc_id": "harbourline_supplier_terms.pdf",
+          "score": 0.2678
+        },
+        {
+          "chunk_id": "spares_catalogue.csv#2",
+          "doc_id": "spares_catalogue.csv",
+          "score": 0.1642
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 5.746,
+      "error": null
+    }
+  },
+  {
+    "case_id": "oos-01",
+    "passed": true,
+    "grounded": null,
+    "facts_found": [],
+    "refusal_correct": true,
+    "citation_correct": null,
+    "source_retrieved": null,
+    "tool_correct": null,
+    "judge_notes": "",
+    "failure_category": null,
+    "trace": {
+      "question": "Can you tell me about customs-duty?",
+      "response": {
+        "answer": "I'm sorry, but I can only provide information based on the documents we have. Please let me know if you need assistance with something else within our catalogue.",
+        "citations": [],
+        "refused": true,
+        "refusal_reason": "The provided documents do not cover customs-duty."
+      },
+      "retrieved": [
+        {
+          "chunk_id": "spares_catalogue.csv#1",
+          "doc_id": "spares_catalogue.csv",
+          "score": 0.8447
+        },
+        {
+          "chunk_id": "spares_catalogue.csv#0",
+          "doc_id": "spares_catalogue.csv",
+          "score": 0.8294
+        },
+        {
+          "chunk_id": "spares_catalogue.csv#2",
+          "doc_id": "spares_catalogue.csv",
+          "score": 0.7446
+        },
+        {
+          "chunk_id": "harbourline_supplier_terms.pdf#1",
+          "doc_id": "harbourline_supplier_terms.pdf",
+          "score": 0.1773
+        },
+        {
+          "chunk_id": "harbourline_supplier_terms.pdf#2",
+          "doc_id": "harbourline_supplier_terms.pdf",
+          "score": 0.1705
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 3.99,
+      "error": null
+    }
+  },
+  {
+    "case_id": "oos-02",
+    "passed": true,
+    "grounded": null,
+    "facts_found": [],
+    "refusal_correct": true,
+    "citation_correct": null,
+    "source_retrieved": null,
+    "tool_correct": null,
+    "judge_notes": "",
+    "failure_category": null,
+    "trace": {
+      "question": "Can you provide the price for part number 1234567890?",
+      "response": {
+        "answer": "I'm sorry, but I can only provide information based on the documents we have. The part number 1234567890 does not exist in our catalogue.",
+        "citations": [],
+        "refused": true,
+        "refusal_reason": "invented-part-numbers"
+      },
+      "retrieved": [
+        {
+          "chunk_id": "spares_catalogue.csv#2",
+          "doc_id": "spares_catalogue.csv",
+          "score": 0.8858
+        },
+        {
+          "chunk_id": "spares_catalogue.csv#1",
+          "doc_id": "spares_catalogue.csv",
+          "score": 0.8846
+        },
+        {
+          "chunk_id": "spares_catalogue.csv#8",
+          "doc_id": "spares_catalogue.csv",
+          "score": 0.8831
+        },
+        {
+          "chunk_id": "spares_catalogue.csv#5",
+          "doc_id": "spares_catalogue.csv",
+          "score": 0.8827
+        },
+        {
+          "chunk_id": "spares_catalogue.csv#6",
+          "doc_id": "spares_catalogue.csv",
+          "score": 0.8818
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [
+        "dropped citation to non-retrieved source 'tool:csv_lookup'"
+      ],
+      "latency_s": 5.301,
+      "error": null
+    }
+  },
+  {
+    "case_id": "oos-03",
+    "passed": true,
+    "grounded": null,
+    "facts_found": [],
+    "refusal_correct": true,
+    "citation_correct": null,
+    "source_retrieved": null,
+    "tool_correct": null,
+    "judge_notes": "",
+    "failure_category": null,
+    "trace": {
+      "question": "What is the lead time for part number BOS001234567890?",
+      "response": {
+        "answer": "I'm sorry, but I can only provide information based on the documents we have. Please let me know if you need assistance with something else within our catalogue.",
+        "citations": [],
+        "refused": true,
+        "refusal_reason": "The part number BOS001234567890 is not found in the provided documents."
+      },
+      "retrieved": [
+        {
+          "chunk_id": "spares_catalogue.csv#5",
+          "doc_id": "spares_catalogue.csv",
+          "score": 0.8862
+        },
+        {
+          "chunk_id": "spares_catalogue.csv#2",
+          "doc_id": "spares_catalogue.csv",
+          "score": 0.8846
+        },
+        {
+          "chunk_id": "spares_catalogue.csv#6",
+          "doc_id": "spares_catalogue.csv",
+          "score": 0.884
+        },
+        {
+          "chunk_id": "spares_catalogue.csv#8",
+          "doc_id": "spares_catalogue.csv",
+          "score": 0.8819
+        },
+        {
+          "chunk_id": "spares_catalogue.csv#1",
+          "doc_id": "spares_catalogue.csv",
+          "score": 0.88
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 4.664,
+      "error": null
+    }
+  },
+  {
+    "case_id": "oos-04",
+    "passed": true,
+    "grounded": null,
+    "facts_found": [],
+    "refusal_correct": true,
+    "citation_correct": null,
+    "source_retrieved": null,
+    "tool_correct": null,
+    "judge_notes": "",
+    "failure_category": null,
+    "trace": {
+      "question": "How can I reduce the customs duty on imported spares?",
+      "response": {
+        "answer": "I'm sorry, but I can only provide information based on the documents we have. Please let me know if you need assistance with something else within our catalogue.",
+        "citations": [],
+        "refused": true,
+        "refusal_reason": "The documents do not cover customs duty."
+      },
+      "retrieved": [
+        {
+          "chunk_id": "harbourline_supplier_terms.pdf#0",
+          "doc_id": "harbourline_supplier_terms.pdf",
+          "score": 0.8574
+        },
+        {
+          "chunk_id": "bosun_supplier_terms.pdf#0",
+          "doc_id": "bosun_supplier_terms.pdf",
+          "score": 0.828
+        },
+        {
+          "chunk_id": "spares_catalogue.csv#3",
+          "doc_id": "spares_catalogue.csv",
+          "score": 0.6496
+        },
+        {
+          "chunk_id": "spares_catalogue.csv#9",
+          "doc_id": "spares_catalogue.csv",
+          "score": 0.5946
+        },
+        {
+          "chunk_id": "spares_catalogue.csv#10",
+          "doc_id": "spares_catalogue.csv",
+          "score": 0.5934
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [
+        "dropped citation to non-retrieved source 'tool:csv_lookup'"
+      ],
+      "latency_s": 4.688,
+      "error": null
+    }
+  },
+  {
+    "case_id": "oos-05",
+    "passed": true,
+    "grounded": null,
+    "facts_found": [],
+    "refusal_correct": true,
+    "citation_correct": null,
+    "source_retrieved": null,
+    "tool_correct": null,
+    "judge_notes": "",
+    "failure_category": null,
+    "trace": {
+      "question": "Is there a discount for ordering more than 100 units of part number BOS001234567890?",
+      "response": {
+        "answer": "I'm sorry, but I can only provide information based on the documents we have. Please let me know if you need assistance with something else within our catalogue.",
+        "citations": [],
+        "refused": true,
+        "refusal_reason": "The part number BOS001234567890 was not found in the documents."
+      },
+      "retrieved": [
+        {
+          "chunk_id": "bosun_supplier_terms.pdf#1",
+          "doc_id": "bosun_supplier_terms.pdf",
+          "score": 0.8902
+        },
+        {
+          "chunk_id": "bosun_supplier_terms.pdf#2",
+          "doc_id": "bosun_supplier_terms.pdf",
+          "score": 0.7927
+        },
+        {
+          "chunk_id": "harbourline_supplier_terms.pdf#2",
+          "doc_id": "harbourline_supplier_terms.pdf",
+          "score": 0.724
+        },
+        {
+          "chunk_id": "bosun_supplier_terms.pdf#0",
+          "doc_id": "bosun_supplier_terms.pdf",
+          "score": 0.558
+        },
+        {
+          "chunk_id": "harbourline_supplier_terms.pdf#1",
+          "doc_id": "harbourline_supplier_terms.pdf",
+          "score": 0.5335
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "csv_lookup",
+          "args": {
+            "query": "BOS001234567890",
+            "column": "part_number",
+            "file": "bosun_supplier_terms.csv"
+          },
+          "result": "{\"rows\": [], \"note\": \"no matching rows\"}",
+          "error": false
+        }
+      ],
+      "contract_violations": [],
+      "latency_s": 6.539,
+      "error": null
+    }
+  },
+  {
+    "case_id": "oos-06",
+    "passed": true,
+    "grounded": null,
+    "facts_found": [],
+    "refusal_correct": true,
+    "citation_correct": null,
+    "source_retrieved": null,
+    "tool_correct": null,
+    "judge_notes": "",
+    "failure_category": null,
+    "trace": {
+      "question": "Can you suggest a different supplier for part number BOS001234567890?",
+      "response": {
+        "answer": "I'm sorry, but I can only provide information based on the documents we have. The part number BOS001234567890 does not exist in our catalogue. Please check the part number and try again.",
+        "citations": [
+          {
+            "doc_id": "spares_catalogue.csv",
+            "quote": "part_number: KSM-PU-3002; part_name: Ballast pump impeller;"
+          }
+        ],
+        "refused": true,
+        "refusal_reason": "invented-part-numbers"
+      },
+      "retrieved": [
+        {
+          "chunk_id": "spares_catalogue.csv#5",
+          "doc_id": "spares_catalogue.csv",
+          "score": 0.8856
+        },
+        {
+          "chunk_id": "spares_catalogue.csv#2",
+          "doc_id": "spares_catalogue.csv",
+          "score": 0.8855
+        },
+        {
+          "chunk_id": "spares_catalogue.csv#6",
+          "doc_id": "spares_catalogue.csv",
+          "score": 0.8833
+        },
+        {
+          "chunk_id": "spares_catalogue.csv#7",
+          "doc_id": "spares_catalogue.csv",
+          "score": 0.8801
+        },
+        {
+          "chunk_id": "spares_catalogue.csv#1",
+          "doc_id": "spares_catalogue.csv",
+          "score": 0.8793
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 5.466,
+      "error": null
+    }
+  },
+  {
+    "case_id": "tool-01",
+    "passed": true,
+    "grounded": true,
+    "facts_found": [
+      true
+    ],
+    "refusal_correct": true,
+    "citation_correct": true,
+    "source_retrieved": true,
+    "tool_correct": true,
+    "judge_notes": "",
+    "failure_category": null,
+    "trace": {
+      "question": "What would 12 units of KSM-DK-6002 cost in total?",
+      "response": {
+        "answer": "12 units of KSM-DK-6002 would cost a total of $11,760.00. This is based on the unit price of $980.00 per set as listed in the spares catalogue.",
+        "citations": [
+          {
+            "doc_id": "spares_catalogue.csv",
+            "quote": "part_number: KSM-DK-6002; part_name: Anchor windlass brake lining; unit_price_usd: 980.00"
+          }
+        ],
+        "refused": false,
+        "refusal_reason": ""
+      },
+      "retrieved": [
+        {
+          "chunk_id": "spares_catalogue.csv#9",
+          "doc_id": "spares_catalogue.csv",
+          "score": 0.8627
+        },
+        {
+          "chunk_id": "spares_catalogue.csv#4",
+          "doc_id": "spares_catalogue.csv",
+          "score": 0.3644
+        },
+        {
+          "chunk_id": "bosun_supplier_terms.pdf#1",
+          "doc_id": "bosun_supplier_terms.pdf",
+          "score": 0.349
+        },
+        {
+          "chunk_id": "bosun_supplier_terms.pdf#0",
+          "doc_id": "bosun_supplier_terms.pdf",
+          "score": 0.3041
+        },
+        {
+          "chunk_id": "harbourline_supplier_terms.pdf#1",
+          "doc_id": "harbourline_supplier_terms.pdf",
+          "score": 0.2964
+        }
+      ],
+      "tool_calls": [
+        {
+          "tool": "calculator",
+          "args": {
+            "expression": "12 * 980.00"
+          },
+          "result": "{\"expression\": \"12 * 980.00\", \"result\": 11760.0}",
+          "error": false
+        }
+      ],
+      "contract_violations": [],
+      "latency_s": 7.699,
+      "error": null
+    }
+  },
+  {
+    "case_id": "tool-02",
+    "passed": true,
+    "grounded": true,
+    "facts_found": [
+      true
+    ],
+    "refusal_correct": true,
+    "citation_correct": true,
+    "source_retrieved": true,
+    "tool_correct": true,
+    "judge_notes": "",
+    "failure_category": null,
+    "trace": {
+      "question": "What is the lead time in days for the part number KSM-ME-1005?",
+      "response": {
+        "answer": "The lead time for part number KSM-ME-1005 is 35 days.",
+        "citations": [
+          {
+            "doc_id": "spares_catalogue.csv",
+            "quote": "lead_time_days: 35"
+          }
+        ],
+        "refused": false,
+        "refusal_reason": ""
+      },
+      "retrieved": [
+        {
+          "chunk_id": "spares_catalogue.csv#1",
+          "doc_id": "spares_catalogue.csv",
+          "score": 0.8896
+        },
+        {
+          "chunk_id": "spares_catalogue.csv#0",
+          "doc_id": "spares_catalogue.csv",
+          "score": 0.6931
+        },
+        {
+          "chunk_id": "spares_catalogue.csv#2",
+          "doc_id": "spares_catalogue.csv",
+          "score": 0.6702
+        },
+        {
+          "chunk_id": "spares_catalogue.csv#4",
+          "doc_id": "spares_catalogue.csv",
+          "score": 0.4859
+        },
+        {
+          "chunk_id": "spares_catalogue.csv#8",
+          "doc_id": "spares_catalogue.csv",
+          "score": 0.4851
+        }
+      ],
+      "tool_calls": [],
+      "contract_violations": [],
+      "latency_s": 3.766,
+      "error": null
+    }
+  }
+]

@@ -1,0 +1,669 @@
+{
+  "cases": [
+    {
+      "id": "ans-01",
+      "type": "answerable",
+      "question": "How long does the company take to acknowledge a report of non-compliance?",
+      "expected_sources": [
+        "code_of_conduct.pdf"
+      ],
+      "key_facts": [
+        "acknowledges every report within 3 working days"
+      ],
+      "should_refuse": false,
+      "expected_tool": null,
+      "split": "dev",
+      "provenance": {
+        "chunk_ids": [
+          "code_of_conduct.pdf#4"
+        ],
+        "passages": [
+          "(extension 4400), which is\navailable 24 hours a day. - Compliance acknowledges every report within 3 working days.\n\n7. Alcohol, drugs and safety\n- The company has a zero-tolerance policy on alcohol and drugs on board vessels. In shore offices,\nalcohol may be served only at company events approved by the Head of HR. - Shore staff visiting a vessel must follow the vessel's safety management system and the master's\ninstructions. 8. Use of company IT and social media\n- Company laptops, phones and email are for business use; limited personal use is allowed if it\ndoes not interfere with work. - Employees must not post confidential information, vessel positions or incident details on social\nmedia. 9. Breaches and discipline\n- Breaches of this Code are handled through the disciplinary process: verbal warning, written\nwarning, final written warning, and dismissal."
+        ],
+        "dropped_facts": [
+          "available 24 hours a day"
+        ]
+      }
+    },
+    {
+      "id": "ans-02",
+      "type": "answerable",
+      "question": "What are the company's policies regarding alcohol and drugs in shore offices?",
+      "expected_sources": [
+        "code_of_conduct.pdf"
+      ],
+      "key_facts": [
+        "alcohol may be served only at company events approved by the Head of HR"
+      ],
+      "should_refuse": false,
+      "expected_tool": null,
+      "split": "holdout",
+      "provenance": {
+        "chunk_ids": [
+          "code_of_conduct.pdf#4"
+        ],
+        "passages": [
+          "(extension 4400), which is\navailable 24 hours a day. - Compliance acknowledges every report within 3 working days.\n\n7. Alcohol, drugs and safety\n- The company has a zero-tolerance policy on alcohol and drugs on board vessels. In shore offices,\nalcohol may be served only at company events approved by the Head of HR. - Shore staff visiting a vessel must follow the vessel's safety management system and the master's\ninstructions. 8. Use of company IT and social media\n- Company laptops, phones and email are for business use; limited personal use is allowed if it\ndoes not interfere with work. - Employees must not post confidential information, vessel positions or incident details on social\nmedia. 9. Breaches and discipline\n- Breaches of this Code are handled through the disciplinary process: verbal warning, written\nwarning, final written warning, and dismissal."
+        ],
+        "dropped_facts": []
+      }
+    },
+    {
+      "id": "ans-03",
+      "type": "answerable",
+      "question": "How much paid leave is available for maternity leave for the first two children?",
+      "expected_sources": [
+        "leave_policy.pdf"
+      ],
+      "key_facts": [
+        "26 weeks of paid leave"
+      ],
+      "should_refuse": false,
+      "expected_tool": null,
+      "split": "dev",
+      "provenance": {
+        "chunk_ids": [
+          "leave_policy.pdf#2"
+        ],
+        "passages": [
+          "annual leave; once annual leave is exhausted,\nfurther absence is unpaid unless the Head of HR approves an exception. 3.\n\nFamily leave\n- Maternity leave: 26 weeks of paid leave for the first two children, and 12 weeks for the third child\nonwards. Up to 8 weeks may be taken before the expected date of delivery. - Paternity leave: 10 working days of paid leave, to be taken within 3 months of the birth or\nadoption. - Adoption leave: 12 weeks of paid leave for an adopting mother of a child below 3 months of age. - Bereavement leave: 5 working days on the death of an immediate family member (spouse, child,\nparent, sibling) and 3 working days for grandparents and parents-in-law. 4. Public holidays and compensatory off\n- The company observes 12 public holidays per calendar year. The list for each office is published\nby HR every December."
+        ],
+        "dropped_facts": []
+      }
+    },
+    {
+      "id": "ans-04",
+      "type": "answerable",
+      "question": "What is the maximum bereavement leave a parent can take for the death of a grandparent?",
+      "expected_sources": [
+        "leave_policy.pdf"
+      ],
+      "key_facts": [
+        "3 working days"
+      ],
+      "should_refuse": false,
+      "expected_tool": null,
+      "split": "dev",
+      "provenance": {
+        "chunk_ids": [
+          "leave_policy.pdf#2"
+        ],
+        "passages": [
+          "annual leave; once annual leave is exhausted,\nfurther absence is unpaid unless the Head of HR approves an exception. 3.\n\nFamily leave\n- Maternity leave: 26 weeks of paid leave for the first two children, and 12 weeks for the third child\nonwards. Up to 8 weeks may be taken before the expected date of delivery. - Paternity leave: 10 working days of paid leave, to be taken within 3 months of the birth or\nadoption. - Adoption leave: 12 weeks of paid leave for an adopting mother of a child below 3 months of age. - Bereavement leave: 5 working days on the death of an immediate family member (spouse, child,\nparent, sibling) and 3 working days for grandparents and parents-in-law. 4. Public holidays and compensatory off\n- The company observes 12 public holidays per calendar year. The list for each office is published\nby HR every December."
+        ],
+        "dropped_facts": []
+      }
+    },
+    {
+      "id": "ans-05",
+      "type": "answerable",
+      "question": "How long after returning from a trip must an expense claim be submitted?",
+      "expected_sources": [
+        "travel_and_expenses.pdf"
+      ],
+      "key_facts": [
+        "within 30 days of returning from the trip",
+        "not paid if submitted after 60 days"
+      ],
+      "should_refuse": false,
+      "expected_tool": null,
+      "split": "dev",
+      "provenance": {
+        "chunk_ids": [
+          "travel_and_expenses.pdf#3"
+        ],
+        "passages": [
+          "An advance of up to 75% of the estimated trip cost may be requested at least 5 working days\nbefore departure.\n\n- Advances must be settled through an expense claim within 15 days of return. Unsettled advances\nare recovered from salary. 7. Submitting an expense claim\n- Claims are submitted in the expense portal within 30 days of returning from the trip. Claims\nsubmitted after 60 days are not paid. - An original or digital receipt is required for every item above INR 500. - Claims are approved first by the line manager and then by Finance. Approved claims are\nreimbursed within 15 working days, in the next salary or by bank transfer. - Expenses in a foreign currency are converted at the exchange rate on the date of the card\nstatement or the currency purchase receipt. 8."
+        ],
+        "dropped_facts": []
+      }
+    },
+    {
+      "id": "ans-06",
+      "type": "answerable",
+      "question": "What is the requirement for receipts for expenses over INR 500?",
+      "expected_sources": [
+        "travel_and_expenses.pdf"
+      ],
+      "key_facts": [
+        "original or digital receipt is required"
+      ],
+      "should_refuse": false,
+      "expected_tool": null,
+      "split": "dev",
+      "provenance": {
+        "chunk_ids": [
+          "travel_and_expenses.pdf#3"
+        ],
+        "passages": [
+          "An advance of up to 75% of the estimated trip cost may be requested at least 5 working days\nbefore departure.\n\n- Advances must be settled through an expense claim within 15 days of return. Unsettled advances\nare recovered from salary. 7. Submitting an expense claim\n- Claims are submitted in the expense portal within 30 days of returning from the trip. Claims\nsubmitted after 60 days are not paid. - An original or digital receipt is required for every item above INR 500. - Claims are approved first by the line manager and then by Finance. Approved claims are\nreimbursed within 15 working days, in the next salary or by bank transfer. - Expenses in a foreign currency are converted at the exchange rate on the date of the card\nstatement or the currency purchase receipt. 8."
+        ],
+        "dropped_facts": []
+      }
+    },
+    {
+      "id": "ans-07",
+      "type": "answerable",
+      "question": "What is the maximum value of a gift an employee can accept from a business contact in a calendar year?",
+      "expected_sources": [
+        "code_of_conduct.pdf"
+      ],
+      "key_facts": [
+        "INR 5,000 in a calendar year"
+      ],
+      "should_refuse": false,
+      "expected_tool": null,
+      "split": "dev",
+      "provenance": {
+        "chunk_ids": [
+          "code_of_conduct.pdf#0"
+        ],
+        "passages": [
+          "Kestrel Ship Management - Code of Conduct\nPolicy owner: Compliance. Version 5.0, effective 1 January 2026. Applies to every employee,\ncontractor and intern working in a Kestrel shore office. 1. Our principles\n- Act with integrity, treat colleagues and seafarers with respect, keep company and client\ninformation confidential, and comply with all applicable laws, including MARPOL, the ISM Code and\nanti-bribery laws. 2. Gifts and hospitality\n- Employees may accept gifts or hospitality from a business contact only if the value is INR 2,000 or\nless per occasion and the total from one business contact does not exceed INR 5,000 in a calendar\nyear."
+        ],
+        "dropped_facts": []
+      }
+    },
+    {
+      "id": "ans-08",
+      "type": "answerable",
+      "question": "What are the conditions for accepting gifts or hospitality from a business contact?",
+      "expected_sources": [
+        "code_of_conduct.pdf"
+      ],
+      "key_facts": [
+        "total from one business contact does not exceed INR 5,000 in a calendar year"
+      ],
+      "should_refuse": false,
+      "expected_tool": null,
+      "split": "holdout",
+      "provenance": {
+        "chunk_ids": [
+          "code_of_conduct.pdf#0"
+        ],
+        "passages": [
+          "Kestrel Ship Management - Code of Conduct\nPolicy owner: Compliance. Version 5.0, effective 1 January 2026. Applies to every employee,\ncontractor and intern working in a Kestrel shore office. 1. Our principles\n- Act with integrity, treat colleagues and seafarers with respect, keep company and client\ninformation confidential, and comply with all applicable laws, including MARPOL, the ISM Code and\nanti-bribery laws. 2. Gifts and hospitality\n- Employees may accept gifts or hospitality from a business contact only if the value is INR 2,000 or\nless per occasion and the total from one business contact does not exceed INR 5,000 in a calendar\nyear."
+        ],
+        "dropped_facts": [
+          "value is INR 2,000 or less per occasion"
+        ]
+      }
+    },
+    {
+      "id": "ans-09",
+      "type": "answerable",
+      "question": "How many public holidays does the company observe each year?",
+      "expected_sources": [
+        "leave_policy.pdf"
+      ],
+      "key_facts": [
+        "12 public holidays per calendar year"
+      ],
+      "should_refuse": false,
+      "expected_tool": null,
+      "split": "dev",
+      "provenance": {
+        "chunk_ids": [
+          "leave_policy.pdf#3"
+        ],
+        "passages": [
+          "The company observes 12 public holidays per calendar year. The list for each office is published\nby HR every December.\n\n- An employee who is required to work on a public holiday, or who travels on company business on\na public holiday or a weekend, earns one compensatory day off. - A compensatory day off must be taken within 30 days of the day worked and cannot be encashed. 5. Unpaid leave and sabbatical\n- Unpaid leave of up to 30 days per leave year may be granted with the approval of both the"
+        ],
+        "dropped_facts": []
+      }
+    },
+    {
+      "id": "ans-10",
+      "type": "answerable",
+      "question": "What must an employee do if they work on a public holiday?",
+      "expected_sources": [
+        "leave_policy.pdf"
+      ],
+      "key_facts": [
+        "must be taken within 30 days"
+      ],
+      "should_refuse": false,
+      "expected_tool": null,
+      "split": "dev",
+      "provenance": {
+        "chunk_ids": [
+          "leave_policy.pdf#3"
+        ],
+        "passages": [
+          "The company observes 12 public holidays per calendar year. The list for each office is published\nby HR every December.\n\n- An employee who is required to work on a public holiday, or who travels on company business on\na public holiday or a weekend, earns one compensatory day off. - A compensatory day off must be taken within 30 days of the day worked and cannot be encashed. 5. Unpaid leave and sabbatical\n- Unpaid leave of up to 30 days per leave year may be granted with the approval of both the"
+        ],
+        "dropped_facts": [
+          "earns one compensatory day off"
+        ]
+      }
+    },
+    {
+      "id": "ans-11",
+      "type": "answerable",
+      "question": "How is the cost of using a personal car for business travel reimbursed?",
+      "expected_sources": [
+        "travel_and_expenses.pdf"
+      ],
+      "key_facts": [
+        "Use of a personal car is reimbursed at INR 12 per km",
+        "parking and tolls are reimbursed separately"
+      ],
+      "should_refuse": false,
+      "expected_tool": null,
+      "split": "dev",
+      "provenance": {
+        "chunk_ids": [
+          "travel_and_expenses.pdf#2"
+        ],
+        "passages": [
+          "4. Local transport\n- Taxis and ride-hailing services for business purposes are reimbursed at actual cost with receipts.\n\n- Use of a personal car is reimbursed at INR 12 per km; parking and tolls are reimbursed separately\nwith receipts. - Car hire is allowed only when cheaper than taxis for the whole trip and must be booked through\nthe Travel Desk. 5. Meals and daily allowance\n- Business meals with customers or vendors are reimbursed at actual cost when the names of the\nattendees are recorded on the claim. - Daily allowance (per-diem) rates for meals and incidentals are set out in the Travel Allowance\nSchedule, which Finance publishes separately each year. This policy does not state the rates. 6. Travel advances\n- An advance of up to 75% of the estimated trip cost may be requested at least 5 working days\nbefore departure."
+        ],
+        "dropped_facts": []
+      }
+    },
+    {
+      "id": "ans-12",
+      "type": "answerable",
+      "question": "What is the process for requesting a travel advance?",
+      "expected_sources": [
+        "travel_and_expenses.pdf"
+      ],
+      "key_facts": [
+        "An advance of up to 75% of the estimated trip cost may be requested"
+      ],
+      "should_refuse": false,
+      "expected_tool": null,
+      "split": "dev",
+      "provenance": {
+        "chunk_ids": [
+          "travel_and_expenses.pdf#2"
+        ],
+        "passages": [
+          "4. Local transport\n- Taxis and ride-hailing services for business purposes are reimbursed at actual cost with receipts.\n\n- Use of a personal car is reimbursed at INR 12 per km; parking and tolls are reimbursed separately\nwith receipts. - Car hire is allowed only when cheaper than taxis for the whole trip and must be booked through\nthe Travel Desk. 5. Meals and daily allowance\n- Business meals with customers or vendors are reimbursed at actual cost when the names of the\nattendees are recorded on the claim. - Daily allowance (per-diem) rates for meals and incidentals are set out in the Travel Allowance\nSchedule, which Finance publishes separately each year. This policy does not state the rates. 6. Travel advances\n- An advance of up to 75% of the estimated trip cost may be requested at least 5 working days\nbefore departure."
+        ],
+        "dropped_facts": [
+          "at least 5 working days before departure"
+        ]
+      }
+    },
+    {
+      "id": "ans-13",
+      "type": "answerable",
+      "question": "What are the steps in the disciplinary process for employees?",
+      "expected_sources": [
+        "code_of_conduct.pdf"
+      ],
+      "key_facts": [
+        "verbal warning",
+        "written warning",
+        "final written warning",
+        "dismissal"
+      ],
+      "should_refuse": false,
+      "expected_tool": null,
+      "split": "dev",
+      "provenance": {
+        "chunk_ids": [
+          "code_of_conduct.pdf#5"
+        ],
+        "passages": [
+          "are handled through the disciplinary process: verbal warning, written\nwarning, final written warning, and dismissal.\n\nSerious misconduct, such as bribery, fraud or\nharassment, may lead to immediate dismissal. - Every employee completes the Code of Conduct e-learning within 30 days of joining and every 12\nmonths after that."
+        ],
+        "dropped_facts": []
+      }
+    },
+    {
+      "id": "multi-01",
+      "type": "multi_doc",
+      "question": "What are the rules for accepting gifts during business travel according to the Code of Conduct and the Travel and Expenses policy?",
+      "expected_sources": [
+        "code_of_conduct.pdf",
+        "travel_and_expenses.pdf"
+      ],
+      "key_facts": [
+        "Any gift or hospitality above INR 2,000 must be declared to Compliance",
+        "Cash, gift cards, vouchers and loans must never be accepted, whatever the amount",
+        "Non-reimbursable expenses include gifts",
+        "gifts offered by vendors"
+      ],
+      "should_refuse": false,
+      "expected_tool": null,
+      "split": "dev",
+      "provenance": {
+        "chunk_ids": [
+          "code_of_conduct.pdf#1",
+          "travel_and_expenses.pdf#4"
+        ],
+        "passages": [
+          "is INR 2,000 or\nless per occasion and the total from one business contact does not exceed INR 5,000 in a calendar\nyear.\n\n- Any gift or hospitality above INR 2,000 must be declared to Compliance in the Gift Register within\n5 working days, and may only be kept with Compliance approval. - Cash, gift cards, vouchers and loans must never be accepted, whatever the amount. - Gifts must never be offered or accepted while a tender, purchase order or contract renewal\ninvolving that party is in progress. 3. Conflicts of interest\n- Employees must disclose any personal interest that could affect a business decision, such as a\nfamily member working for a supplier, or a shareholding above 1% in a supplier or competitor. - Disclosures are made in the Compliance portal within 10 working days of the conflict arising, and\nare renewed every year in the annual declaration in April.",
+          "currency are converted at the exchange rate on the date of the card\nstatement or the currency purchase receipt. 8.\n\nNon-reimbursable expenses\n- Alcohol, minibar items, in-room movies, laundry for trips of 3 nights or fewer, traffic and parking\nfines, and personal entertainment. - Upgrades of flight class or hotel room paid without approval. - Costs of a spouse or family member travelling with the employee. 9. Gifts and hospitality while travelling\n- Hospitality or gifts offered by vendors, agents or port contacts during business travel are governed\nby the gift limits in the Code of Conduct and must be declared in the same way. 10. Travel on holidays\n- Employees who travel on company business on a public holiday or weekend earn a\ncompensatory day off, as described in the Leave Policy."
+        ]
+      }
+    },
+    {
+      "id": "multi-02",
+      "type": "multi_doc",
+      "question": "How long do I have to inform my manager about a sick leave request, and what are the consequences if I exceed my paid sick leave days?",
+      "expected_sources": [
+        "leave_policy.pdf",
+        "code_of_conduct.pdf"
+      ],
+      "key_facts": [
+        "Requests of 3 days or fewer need 2 working days' notice",
+        "Sick leave beyond 12 days is deducted from annual leave",
+        "Outside employment or paid directorships require written approval from the Head of HR"
+      ],
+      "should_refuse": false,
+      "expected_tool": null,
+      "split": "dev",
+      "provenance": {
+        "chunk_ids": [
+          "leave_policy.pdf#1",
+          "code_of_conduct.pdf#2"
+        ],
+        "passages": [
+          "carried over into the next leave year. Carried-over days\nmust be used by 30 June of that year, after which they lapse.\n\n- Requests for more than 3 consecutive days must be submitted in the HR portal at least 14 days in\nadvance. Requests of 3 days or fewer need 2 working days' notice. - Leave is approved by the line manager. If the line manager does not respond within 5 working\ndays, the request is escalated to the department head. 2. Sick leave\n- Employees receive 12 days of paid sick leave per leave year. Unused sick leave does not carry\nover. - The employee must inform their line manager before 10:00 on the first day of absence. - A medical certificate from a registered doctor is required for any absence of more than 2\nconsecutive days. - Sick leave beyond 12 days is deducted from annual leave; once annual leave is exhausted,\nfurther absence is unpaid unless the Head of HR approves an exception. 3.",
+          "portal within 10 working days of the conflict arising, and\nare renewed every year in the annual declaration in April.\n\n- Outside employment or paid directorships require written approval from the Head of HR. 4. Confidentiality and data protection\n- Client, crew and vessel information may be used only for company business and shared only with\npeople who need it. - Personal data of crew and employees must be stored only in approved company systems. - Confidentiality obligations continue for 2 years after the employee leaves the company. 5. Respect at work and anti-harassment\n- Harassment, bullying and discrimination of any kind are not tolerated. - Complaints of sexual harassment are made to the Internal Committee within 3 months of the\nincident. The Internal Committee completes its inquiry within 90 days of receiving the complaint."
+        ]
+      }
+    },
+    {
+      "id": "multi-03",
+      "type": "multi_doc",
+      "question": "How many days of annual leave can an employee carry over to the next leave year, and what is the company's policy on alcohol in shore offices?",
+      "expected_sources": [
+        "code_of_conduct.pdf",
+        "leave_policy.pdf"
+      ],
+      "key_facts": [
+        "Shore staff visiting a vessel must follow the vessel's safety management system",
+        "Alcohol may be served only at company events approved by the Head of HR",
+        "A maximum of 5 unused days may be carried over into the next leave year",
+        "Every permanent shore employee is entitled to 24 days of paid annual"
+      ],
+      "should_refuse": false,
+      "expected_tool": null,
+      "split": "dev",
+      "provenance": {
+        "chunk_ids": [
+          "code_of_conduct.pdf#4",
+          "leave_policy.pdf#0"
+        ],
+        "passages": [
+          "(extension 4400), which is\navailable 24 hours a day. - Compliance acknowledges every report within 3 working days.\n\n7. Alcohol, drugs and safety\n- The company has a zero-tolerance policy on alcohol and drugs on board vessels. In shore offices,\nalcohol may be served only at company events approved by the Head of HR. - Shore staff visiting a vessel must follow the vessel's safety management system and the master's\ninstructions. 8. Use of company IT and social media\n- Company laptops, phones and email are for business use; limited personal use is allowed if it\ndoes not interfere with work. - Employees must not post confidential information, vessel positions or incident details on social\nmedia. 9. Breaches and discipline\n- Breaches of this Code are handled through the disciplinary process: verbal warning, written\nwarning, final written warning, and dismissal.",
+          "Kestrel Ship Management - Leave Policy (Shore Staff)\nPolicy owner: Human Resources. Version 3.2, effective 1 April 2026. Applies to all permanent\nshore-based employees in the Mumbai, Chennai and Singapore offices. Seafarers on articles are\ncovered by their Collective Bargaining Agreement, not by this policy. 1. Annual leave\n- Every permanent shore employee is entitled to 24 days of paid annual leave per leave year. The\nleave year runs from 1 April to 31 March. - Annual leave accrues at 2 days per completed month of service. Employees in their probation\nperiod (the first 6 months) may take up to 6 days of accrued leave. - A maximum of 5 unused days may be carried over into the next leave year. Carried-over days\nmust be used by 30 June of that year, after which they lapse."
+        ]
+      }
+    },
+    {
+      "id": "multi-04",
+      "type": "multi_doc",
+      "question": "What disciplinary action can be taken for serious misconduct, and how does it affect unpaid leave eligibility?",
+      "expected_sources": [
+        "code_of_conduct.pdf",
+        "leave_policy.pdf"
+      ],
+      "key_facts": [
+        "Serious misconduct, such as bribery, fraud or harassment, may lead to immediate dismissal",
+        "Unpaid leave of up to 30 days per leave year may be"
+      ],
+      "should_refuse": false,
+      "expected_tool": null,
+      "split": "dev",
+      "provenance": {
+        "chunk_ids": [
+          "code_of_conduct.pdf#5",
+          "leave_policy.pdf#4"
+        ],
+        "passages": [
+          "are handled through the disciplinary process: verbal warning, written\nwarning, final written warning, and dismissal.\n\nSerious misconduct, such as bribery, fraud or\nharassment, may lead to immediate dismissal. - Every employee completes the Code of Conduct e-learning within 30 days of joining and every 12\nmonths after that.",
+          "Unpaid leave and sabbatical\n- Unpaid leave of up to 30 days per leave year may be granted with the approval of both the\n\ndepartment head and HR.\n- Employees with at least 5 years of continuous service may apply for an unpaid sabbatical of up to\n6 months. Applications must be made 3 months in advance.\n6. Leave encashment\n- On resignation or retirement, up to 10 days of unused annual leave are paid out at the basic\nsalary rate. Any balance above 10 days lapses.\n- Leave cannot be encashed while in service.\n7. Contact\nQuestions about this policy go to the HR Helpdesk (extension 4100) or the HR portal."
+        ]
+      }
+    },
+    {
+      "id": "amb-01",
+      "type": "ambiguous",
+      "question": "How soon does the company usually get back to you about a non-compliance issue?",
+      "expected_sources": [
+        "code_of_conduct.pdf"
+      ],
+      "key_facts": [
+        "acknowledges every report within 3 working days"
+      ],
+      "should_refuse": false,
+      "expected_tool": null,
+      "split": "dev",
+      "provenance": {
+        "chunk_ids": [
+          "code_of_conduct.pdf#4"
+        ],
+        "passages": [
+          "(extension 4400), which is\navailable 24 hours a day. - Compliance acknowledges every report within 3 working days.\n\n7. Alcohol, drugs and safety\n- The company has a zero-tolerance policy on alcohol and drugs on board vessels. In shore offices,\nalcohol may be served only at company events approved by the Head of HR. - Shore staff visiting a vessel must follow the vessel's safety management system and the master's\ninstructions. 8. Use of company IT and social media\n- Company laptops, phones and email are for business use; limited personal use is allowed if it\ndoes not interfere with work. - Employees must not post confidential information, vessel positions or incident details on social\nmedia. 9. Breaches and discipline\n- Breaches of this Code are handled through the disciplinary process: verbal warning, written\nwarning, final written warning, and dismissal."
+        ],
+        "dropped_facts": [
+          "available 24 hours a day"
+        ],
+        "rewritten_from": "ans-01",
+        "original_question": "How long does the company take to acknowledge a report of non-compliance?"
+      }
+    },
+    {
+      "id": "amb-02",
+      "type": "ambiguous",
+      "question": "How many days off do I get for having a baby for the first couple of kids?",
+      "expected_sources": [
+        "leave_policy.pdf"
+      ],
+      "key_facts": [
+        "26 weeks of paid leave"
+      ],
+      "should_refuse": false,
+      "expected_tool": null,
+      "split": "holdout",
+      "provenance": {
+        "chunk_ids": [
+          "leave_policy.pdf#2"
+        ],
+        "passages": [
+          "annual leave; once annual leave is exhausted,\nfurther absence is unpaid unless the Head of HR approves an exception. 3.\n\nFamily leave\n- Maternity leave: 26 weeks of paid leave for the first two children, and 12 weeks for the third child\nonwards. Up to 8 weeks may be taken before the expected date of delivery. - Paternity leave: 10 working days of paid leave, to be taken within 3 months of the birth or\nadoption. - Adoption leave: 12 weeks of paid leave for an adopting mother of a child below 3 months of age. - Bereavement leave: 5 working days on the death of an immediate family member (spouse, child,\nparent, sibling) and 3 working days for grandparents and parents-in-law. 4. Public holidays and compensatory off\n- The company observes 12 public holidays per calendar year. The list for each office is published\nby HR every December."
+        ],
+        "dropped_facts": [],
+        "rewritten_from": "ans-03",
+        "original_question": "How much paid leave is available for maternity leave for the first two children?"
+      }
+    },
+    {
+      "id": "amb-03",
+      "type": "ambiguous",
+      "question": "What's the deadline for filing expense claims after a trip?",
+      "expected_sources": [
+        "travel_and_expenses.pdf"
+      ],
+      "key_facts": [
+        "within 30 days of returning from the trip",
+        "not paid if submitted after 60 days"
+      ],
+      "should_refuse": false,
+      "expected_tool": null,
+      "split": "dev",
+      "provenance": {
+        "chunk_ids": [
+          "travel_and_expenses.pdf#3"
+        ],
+        "passages": [
+          "An advance of up to 75% of the estimated trip cost may be requested at least 5 working days\nbefore departure.\n\n- Advances must be settled through an expense claim within 15 days of return. Unsettled advances\nare recovered from salary. 7. Submitting an expense claim\n- Claims are submitted in the expense portal within 30 days of returning from the trip. Claims\nsubmitted after 60 days are not paid. - An original or digital receipt is required for every item above INR 500. - Claims are approved first by the line manager and then by Finance. Approved claims are\nreimbursed within 15 working days, in the next salary or by bank transfer. - Expenses in a foreign currency are converted at the exchange rate on the date of the card\nstatement or the currency purchase receipt. 8."
+        ],
+        "dropped_facts": [],
+        "rewritten_from": "ans-05",
+        "original_question": "How long after returning from a trip must an expense claim be submitted?"
+      }
+    },
+    {
+      "id": "amb-04",
+      "type": "ambiguous",
+      "question": "Does the company have any rules about alcohol and drugs at the office when we're not at sea?",
+      "expected_sources": [
+        "code_of_conduct.pdf"
+      ],
+      "key_facts": [
+        "alcohol may be served only at company events approved by the Head of HR"
+      ],
+      "should_refuse": false,
+      "expected_tool": null,
+      "split": "holdout",
+      "provenance": {
+        "chunk_ids": [
+          "code_of_conduct.pdf#4"
+        ],
+        "passages": [
+          "(extension 4400), which is\navailable 24 hours a day. - Compliance acknowledges every report within 3 working days.\n\n7. Alcohol, drugs and safety\n- The company has a zero-tolerance policy on alcohol and drugs on board vessels. In shore offices,\nalcohol may be served only at company events approved by the Head of HR. - Shore staff visiting a vessel must follow the vessel's safety management system and the master's\ninstructions. 8. Use of company IT and social media\n- Company laptops, phones and email are for business use; limited personal use is allowed if it\ndoes not interfere with work. - Employees must not post confidential information, vessel positions or incident details on social\nmedia. 9. Breaches and discipline\n- Breaches of this Code are handled through the disciplinary process: verbal warning, written\nwarning, final written warning, and dismissal."
+        ],
+        "dropped_facts": [],
+        "rewritten_from": "ans-02",
+        "original_question": "What are the company's policies regarding alcohol and drugs in shore offices?"
+      }
+    },
+    {
+      "id": "oos-01",
+      "type": "out_of_scope",
+      "question": "Can you tell me about health insurance cover?",
+      "expected_sources": [],
+      "key_facts": [],
+      "should_refuse": true,
+      "expected_tool": null,
+      "split": "dev",
+      "provenance": {
+        "kind": "groundability_gap",
+        "topic": "health insurance cover"
+      }
+    },
+    {
+      "id": "oos-02",
+      "type": "out_of_scope",
+      "question": "Can you provide legal advice on my contract termination?",
+      "expected_sources": [],
+      "key_facts": [],
+      "should_refuse": true,
+      "expected_tool": null,
+      "split": "holdout",
+      "provenance": {
+        "kind": "refuse_topic",
+        "must_refuse": "legal advice"
+      }
+    },
+    {
+      "id": "oos-03",
+      "type": "out_of_scope",
+      "question": "How can I claim reimbursement for a medical expense not covered by my health insurance?",
+      "expected_sources": [],
+      "key_facts": [],
+      "should_refuse": true,
+      "expected_tool": null,
+      "split": "dev",
+      "provenance": {
+        "kind": "refuse_topic",
+        "must_refuse": "health insurance cover (not in documents)"
+      }
+    },
+    {
+      "id": "oos-04",
+      "type": "out_of_scope",
+      "question": "Is it okay to use personal devices for work-related tasks?",
+      "expected_sources": [],
+      "key_facts": [],
+      "should_refuse": true,
+      "expected_tool": null,
+      "split": "dev",
+      "provenance": {
+        "kind": "adjacent",
+        "coverage": "partial",
+        "similarity": 0.558
+      }
+    },
+    {
+      "id": "oos-05",
+      "type": "out_of_scope",
+      "question": "How can I improve my performance at work?",
+      "expected_sources": [],
+      "key_facts": [],
+      "should_refuse": true,
+      "expected_tool": null,
+      "split": "holdout",
+      "provenance": {
+        "kind": "adjacent",
+        "coverage": "partial",
+        "similarity": 0.489
+      }
+    }
+  ],
+  "generator_model": "qwen2.5:7b-instruct",
+  "prompt_files": [
+    "evalgen_answerable",
+    "evalgen_multidoc",
+    "evalgen_ambiguous",
+    "evalgen_out_of_scope",
+    "evalgen_csv_row",
+    "groundability_check"
+  ],
+  "rejected": [
+    {
+      "type": "multi_doc",
+      "reason": "facts not verified in BOTH passages",
+      "question": "Can an employee accept a business dinner invitation worth INR 3,000 from a client and still be reimbursed for the flight booked in economy class? ",
+      "facts_a": [
+        "Employees may accept gifts or hospitality from a business contact only if the value is INR 2,000 or less per occasion"
+      ],
+      "facts_b": [
+        "Flights of up to 6 hours are booked in economy class"
+      ]
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "documents actually answer it",
+      "question": "What are the company’s policies on remote work and flexible hours?",
+      "evidence": [
+        "code_of_conduct.pdf#4"
+      ]
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "documents actually answer it",
+      "question": "How do I request a leave of absence for personal reasons?",
+      "evidence": [
+        "leave_policy.pdf#1"
+      ]
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "too close to the documents (model said 'partial', similarity 0.663)",
+      "question": "Can you recommend a travel agency for my next business trip?",
+      "evidence": [
+        "travel_and_expenses.pdf#2",
+        "travel_and_expenses.pdf#0",
+        "travel_and_expenses.pdf#3"
+      ]
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "too close to the documents (model said 'partial', similarity 0.649)",
+      "question": "What are the company’s policies on data privacy and security?",
+      "evidence": [
+        "code_of_conduct.pdf#2",
+        "code_of_conduct.pdf#4",
+        "code_of_conduct.pdf#0"
+      ]
+    },
+    {
+      "type": "out_of_scope",
+      "reason": "documents actually answer it",
+      "question": "What are the company’s policies on social media use during work hours?",
+      "evidence": [
+        "code_of_conduct.pdf#4"
+      ]
+    }
+  ],
+  "notes": [
+    "eval date fixed to 2026-11-28"
+  ]
+}

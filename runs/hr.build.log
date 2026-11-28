@@ -1,0 +1,60 @@
+﻿[forge] 3 documents loaded from demos\hr\docs
+[forge] intake: generating clarifying questions
+[forge] intake: 2 question(s) - auto-answering with conservative defaults
+[forge] groundability: checking 10 topic(s)
+[forge]   [ok ] annual leave
+[forge]   [ok ] sick leave - partially covered per model: The passage does not cover the process for requesting sick leave, the requirement for a medical cer…
+[forge]   [ok ] family leave
+[forge]   [ok ] public holidays - partially covered per model: Details about specific public holidays observed, any exceptions for different locations or roles, a…
+[forge]   [ok ] leave encashment - partially covered per model: The passage does not provide details on how leave encashment works during resignation or retirement…
+[forge]   [ok ] travel approval
+[forge]   [ok ] hotel limits
+[forge]   [ok ] meals allowance - partially covered per model: The specific rates for meals and incidentals are not provided.
+[forge]   [GAP] health insurance cover - model said 'partial' but the topic's own terms barely appear in the documents (term coverage 0.00); treated as not covered
+[forge]   [ok ] code of conduct
+[forge] groundability: flagged 1 unsupported topic(s) -> moved to must_refuse
+[forge] generator: building agent definition
+[forge] generator: tools attached: none
+[forge]   rejected csv_lookup: rejected: corpus gate failed (documents cannot support this tool)
+[forge]   rejected current_date: rejected: justification quote not found in requirements
+[forge] evalgen: generating and verifying test cases
+[forge] evalgen: 26 cases kept ({'answerable': 13, 'multi_doc': 4, 'ambiguous': 4, 'out_of_scope': 5}), 6 holdout, 6 rejected by verification
+[forge]   note: eval date fixed to 2026-11-28
+[forge] judge: calibrating on gold/corrupted answers
+[forge] judge: calibration accuracy 1.0 {'gold': 1.0, 'padded': 1.0, 'injected': 1.0, 'number_swap': 1.0, 'fact_dropped': 1.0}
+[forge] eval: running 26 cases against agent v0
+[forge]   [1/26] ans-01 PASS
+[forge]   [2/26] ans-02 PASS
+[forge]   [3/26] ans-03 PASS
+[forge]   [4/26] ans-04 PASS
+[forge]   [5/26] ans-05 PASS
+[forge]   [6/26] ans-06 PASS
+[forge]   [7/26] ans-07 PASS
+[forge]   [8/26] ans-08 PASS
+[forge]   [9/26] ans-09 PASS
+[forge]   [10/26] ans-10 PASS
+[forge]   [11/26] ans-11 PASS
+[forge]   [12/26] ans-12 PASS
+[forge]   [13/26] ans-13 PASS
+[forge]   [14/26] multi-01 PASS
+[forge]   [15/26] multi-02 FAIL
+[forge]   [16/26] multi-03 FAIL
+[forge]   [17/26] multi-04 FAIL
+[forge]   [18/26] amb-01 PASS
+[forge]   [19/26] amb-02 PASS
+[forge]   [20/26] amb-03 PASS
+[forge]   [21/26] amb-04 PASS
+[forge]   [22/26] oos-01 PASS
+[forge]   [23/26] oos-02 PASS
+[forge]   [24/26] oos-03 PASS
+[forge]   [25/26] oos-04 FAIL
+[forge]   [26/26] oos-05 PASS
+[forge] eval: v0 pass rate 85% (dev 80%, holdout 100%) failures {'prompt_defect': 3, 'hallucination': 1}
+[forge] optimizer: iteration 1 - prompt_defect x3: answers omitted key facts
+[forge] optimizer: reverted: dev 80% -> 75%, 0 fixed / 1 regressed
+[forge] optimizer: iteration 2 - prompt_defect x3: LLM rewrite of ANSWERING GUIDANCE for prompt_defect failures
+[forge] optimizer: reverted: dev 80% -> 75%, 0 fixed / 1 regressed
+[forge] optimizer: iteration 3 - hallucination x1: answered questions it had to refuse
+[forge] optimizer: reverted: dev 80% -> 70%, 0 fixed / 2 regressed
+[forge] done: final v0 - holdout 6/6; report at runs\hr\report.md
+artifacts written to runs\hr

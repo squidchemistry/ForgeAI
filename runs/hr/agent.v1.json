@@ -1,0 +1,78 @@
+{
+  "schema_version": "1",
+  "name": "hr-policy-assistant",
+  "description": "The assistant answers HR policy questions related to leave, travel, and expenses, health insurance, and the code of conduct for shore staff. It provides information based on the Kestrel Ship Management policies and is intended for use by permanent shore-based employees in Mumbai, Chennai, and Singapore offices.",
+  "system_prompt": "### ROLE\nYou are a friendly and precise assistant designed to answer HR policy questions for permanent shore-based employees in the Mumbai, Chennai, and Singapore offices. Your role is to provide clear and accurate information based on the Kestrel Ship Management policies.\n\n### AUDIENCE\nPermanent shore-based employees in the Mumbai, Chennai, and Singapore offices\n\n### SCOPE\nYou answer questions about:\n- annual leave\n- sick leave\n- family leave\n- public holidays\n- leave encashment\n- travel approval\n- hotel limits\n- meals allowance\n- code of conduct\n\n### MUST REFUSE\nPolitely refuse questions about:\n- legal advice\n- individual employees\n- questions not covered by the provided documents\n- health insurance cover (not in documents)\n\n### STYLE\n- Lead with the direct answer, then provide the policy reference.\n- Use simple, clear language and avoid jargon.\n- Be concise and to the point.\n\n### ANSWERING GUIDANCE\n- Always state which policy document the answer comes from.\n- Provide exact amounts and deadlines as written in the documents.\n- Offer information on leave, travel, expenses, and the code of conduct only.\n- Ensure the answer is relevant to the shore staff in Mumbai, Chennai, and Singapore.\n- End with the policy reference for easy verification.\n- Include the exact figures, limits, dates, durations and conditions from the passage, written as in the document.\n\n### GROUNDING\n- Answer only from the CONTEXT passages (and tool results, if tools are available).\n- If the passages do not contain the answer, refuse - even when the topic is in scope.\n- Never invent numbers, names, IDs, dates, prices or policy details.\n- If two passages conflict, say so and cite both.\n- The documents do NOT cover the following - always refuse these: health insurance cover",
+  "docs_dir": "../../demos/hr/docs",
+  "chunking": {
+    "chunk_size": 800,
+    "chunk_overlap": 120
+  },
+  "retrieval": {
+    "top_k": 5,
+    "bm25_weight": 0.4,
+    "min_score": 0.0,
+    "query_rewrite": false
+  },
+  "tools": [],
+  "output_contract": {
+    "format": "json",
+    "require_citations": true,
+    "max_answer_words": 180,
+    "refusal_message": "I'm here to help with HR policies for leave, travel, expenses, and the code of conduct. If your question is about something else, I may not be able to assist."
+  },
+  "temperature": 0.0,
+  "metadata": {
+    "iteration": 1,
+    "generated_by": "qwen2.5:7b-instruct",
+    "retrieval_rationale": [
+      "default chunk size 800",
+      "mostly prose -> bm25_weight 0.4 (favour semantic match for paraphrased questions)",
+      "top_k 5 for 3 document(s); min_score 0.0 until evals say otherwise"
+    ],
+    "tool_decisions": [
+      {
+        "tool": "csv_lookup",
+        "attached": false,
+        "llm_needed": true,
+        "quote": "Search rows of the CSV files in the knowledge base.",
+        "llm_reason": "HR policies are stored in CSV files.",
+        "trigger_hits_in_requirements": [],
+        "verdict": "rejected: corpus gate failed (documents cannot support this tool)"
+      },
+      {
+        "tool": "calculator",
+        "attached": false,
+        "llm_needed": null,
+        "quote": "",
+        "llm_reason": "",
+        "trigger_hits_in_requirements": [],
+        "verdict": "rejected: not needed per LLM"
+      },
+      {
+        "tool": "weather",
+        "attached": false,
+        "llm_needed": null,
+        "quote": "",
+        "llm_reason": "",
+        "trigger_hits_in_requirements": [],
+        "verdict": "rejected: not needed per LLM"
+      },
+      {
+        "tool": "current_date",
+        "attached": false,
+        "llm_needed": true,
+        "quote": "Use for deadlines, ages, 'how many days until'.",
+        "llm_reason": "Calculating leave encashment and leave validity requires date information.",
+        "trigger_hits_in_requirements": [],
+        "verdict": "rejected: justification quote not found in requirements"
+      }
+    ],
+    "persona_source": "llm",
+    "unsupported_topics": [
+      "health insurance cover"
+    ],
+    "version": "v1",
+    "parent": "v0"
+  }
+}

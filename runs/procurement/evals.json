@@ -1,0 +1,562 @@
+{
+  "cases": [
+    {
+      "id": "ans-01",
+      "type": "answerable",
+      "question": "What is the payment term for invoices?",
+      "expected_sources": [
+        "bosun_supplier_terms.pdf"
+      ],
+      "key_facts": [
+        "net 30 days from the invoice date",
+        "An early payment discount of 2% applies if the invoice is paid within 10 days"
+      ],
+      "should_refuse": false,
+      "expected_tool": null,
+      "split": "holdout",
+      "provenance": {
+        "chunk_ids": [
+          "bosun_supplier_terms.pdf#2"
+        ],
+        "passages": [
+          "net 30 days from the invoice date. - An early payment discount of 2% applies if the invoice is paid within 10 days. 7.\n\nContact\n- Orders are placed through the Bosun customer portal using the Kestrel purchase order number."
+        ],
+        "dropped_facts": []
+      }
+    },
+    {
+      "id": "ans-02",
+      "type": "answerable",
+      "question": "How are orders placed with Bosun?",
+      "expected_sources": [
+        "bosun_supplier_terms.pdf"
+      ],
+      "key_facts": [
+        "Orders are placed through the Bosun customer portal",
+        "using the Kestrel purchase order number"
+      ],
+      "should_refuse": false,
+      "expected_tool": null,
+      "split": "dev",
+      "provenance": {
+        "chunk_ids": [
+          "bosun_supplier_terms.pdf#2"
+        ],
+        "passages": [
+          "net 30 days from the invoice date. - An early payment discount of 2% applies if the invoice is paid within 10 days. 7.\n\nContact\n- Orders are placed through the Bosun customer portal using the Kestrel purchase order number."
+        ],
+        "dropped_facts": []
+      }
+    },
+    {
+      "id": "ans-03",
+      "type": "answerable",
+      "question": "What is the warranty period for lifejackets and fire extinguishers?",
+      "expected_sources": [
+        "harbourline_supplier_terms.pdf"
+      ],
+      "key_facts": [
+        "24 months"
+      ],
+      "should_refuse": false,
+      "expected_tool": null,
+      "split": "dev",
+      "provenance": {
+        "chunk_ids": [
+          "harbourline_supplier_terms.pdf#2"
+        ],
+        "passages": [
+          "- Safety equipment carries the manufacturer's warranty. Lifejackets and fire extinguishers are\ncovered for 24 months.\n\n- Warranty claims must be raised within 14 days of the defect being found, with the defect report\nfrom the chief engineer. 5. Returns\n- Unused parts in original packaging may be returned within 30 days of delivery. A restocking fee of\n15% of the part price applies. - Parts made or modified to order cannot be returned. 6. Discounts and payment\n- A volume discount of 5% applies to a single purchase order above USD 10,000. - Payment terms are net 45 days from the invoice date. 7. Contact\n- Orders are placed by email to the Harbourline order desk with the Kestrel purchase order number\nand the vessel name."
+        ],
+        "dropped_facts": []
+      }
+    },
+    {
+      "id": "ans-04",
+      "type": "answerable",
+      "question": "What is the restocking fee for returned parts, and under what condition can parts be returned?",
+      "expected_sources": [
+        "harbourline_supplier_terms.pdf"
+      ],
+      "key_facts": [
+        "15% of the part price applies",
+        "Unused parts in original packaging may be returned within 30 days of delivery"
+      ],
+      "should_refuse": false,
+      "expected_tool": null,
+      "split": "dev",
+      "provenance": {
+        "chunk_ids": [
+          "harbourline_supplier_terms.pdf#2"
+        ],
+        "passages": [
+          "- Safety equipment carries the manufacturer's warranty. Lifejackets and fire extinguishers are\ncovered for 24 months.\n\n- Warranty claims must be raised within 14 days of the defect being found, with the defect report\nfrom the chief engineer. 5. Returns\n- Unused parts in original packaging may be returned within 30 days of delivery. A restocking fee of\n15% of the part price applies. - Parts made or modified to order cannot be returned. 6. Discounts and payment\n- A volume discount of 5% applies to a single purchase order above USD 10,000. - Payment terms are net 45 days from the invoice date. 7. Contact\n- Orders are placed by email to the Harbourline order desk with the Kestrel purchase order number\nand the vessel name."
+        ],
+        "dropped_facts": []
+      }
+    },
+    {
+      "id": "ans-05",
+      "type": "answerable",
+      "question": "What is the minimum order quantity for filters and gaskets?",
+      "expected_sources": [
+        "bosun_supplier_terms.pdf"
+      ],
+      "key_facts": [
+        "5 pieces per line item"
+      ],
+      "should_refuse": false,
+      "expected_tool": null,
+      "split": "dev",
+      "provenance": {
+        "chunk_ids": [
+          "bosun_supplier_terms.pdf#0"
+        ],
+        "passages": [
+          "Approved Supplier Terms - Bosun Engineering Spares\nSupplier code: BES. Approved supplier status valid from 1 April 2026 to 31 March 2028. Approved by\nthe Kestrel Ship Management Technical Procurement Committee. 1. Scope of supply\n- Bosun supplies pumps, valves, filters, seals and gaskets, and deck equipment for the Kestrel\nfleet. - Prices are those in the Kestrel spares catalogue, in US dollars, and are reviewed every 6 months. 2. Minimum order\n- The minimum order value is USD 1,000 per purchase order. - For filters and gaskets, the minimum order quantity is 5 pieces per line item. 3. Delivery\n- Standard delivery is 7 working days from dispatch to any port in India, and 12 working days to\nSingapore, Fujairah and Rotterdam. - Delivery is free for orders of USD 5,000 or more."
+        ],
+        "dropped_facts": []
+      }
+    },
+    {
+      "id": "ans-06",
+      "type": "answerable",
+      "question": "How long does standard delivery take to Singapore?",
+      "expected_sources": [
+        "bosun_supplier_terms.pdf"
+      ],
+      "key_facts": [
+        "12 working days"
+      ],
+      "should_refuse": false,
+      "expected_tool": null,
+      "split": "dev",
+      "provenance": {
+        "chunk_ids": [
+          "bosun_supplier_terms.pdf#0"
+        ],
+        "passages": [
+          "Approved Supplier Terms - Bosun Engineering Spares\nSupplier code: BES. Approved supplier status valid from 1 April 2026 to 31 March 2028. Approved by\nthe Kestrel Ship Management Technical Procurement Committee. 1. Scope of supply\n- Bosun supplies pumps, valves, filters, seals and gaskets, and deck equipment for the Kestrel\nfleet. - Prices are those in the Kestrel spares catalogue, in US dollars, and are reviewed every 6 months. 2. Minimum order\n- The minimum order value is USD 1,000 per purchase order. - For filters and gaskets, the minimum order quantity is 5 pieces per line item. 3. Delivery\n- Standard delivery is 7 working days from dispatch to any port in India, and 12 working days to\nSingapore, Fujairah and Rotterdam. - Delivery is free for orders of USD 5,000 or more."
+        ],
+        "dropped_facts": []
+      }
+    },
+    {
+      "id": "ans-07",
+      "type": "answerable",
+      "question": "What are the terms for minimum order value and safety-critical items?",
+      "expected_sources": [
+        "harbourline_supplier_terms.pdf"
+      ],
+      "key_facts": [
+        "The minimum order value is USD 500 per purchase order",
+        "Orders below USD 500 are accepted only for safety-critical items marked as"
+      ],
+      "should_refuse": false,
+      "expected_tool": null,
+      "split": "dev",
+      "provenance": {
+        "chunk_ids": [
+          "harbourline_supplier_terms.pdf#0"
+        ],
+        "passages": [
+          "Approved Supplier Terms - Harbourline Marine Supplies\nSupplier code: HMS. Approved supplier status valid from 1 January 2026 to 31 December 2027. Approved by the Kestrel Ship Management Technical Procurement Committee. 1. Scope of supply\n- Harbourline supplies main engine parts, auxiliary engine starting systems, electrical spares and\nsafety equipment for the Kestrel fleet. - Prices are those in the Kestrel spares catalogue, in US dollars, and are fixed until 31 December\n2026. 2. Minimum order\n- The minimum order value is USD 500 per purchase order. - Orders below USD 500 are accepted only for safety-critical items marked as urgent by the\nsuperintendent. 3."
+        ],
+        "dropped_facts": []
+      }
+    },
+    {
+      "id": "ans-08",
+      "type": "answerable",
+      "question": "What is the validity period of the approved supplier status?",
+      "expected_sources": [
+        "harbourline_supplier_terms.pdf"
+      ],
+      "key_facts": [
+        "Approved supplier status valid from 1 January 2026 to 31 December 2027"
+      ],
+      "should_refuse": false,
+      "expected_tool": null,
+      "split": "dev",
+      "provenance": {
+        "chunk_ids": [
+          "harbourline_supplier_terms.pdf#0"
+        ],
+        "passages": [
+          "Approved Supplier Terms - Harbourline Marine Supplies\nSupplier code: HMS. Approved supplier status valid from 1 January 2026 to 31 December 2027. Approved by the Kestrel Ship Management Technical Procurement Committee. 1. Scope of supply\n- Harbourline supplies main engine parts, auxiliary engine starting systems, electrical spares and\nsafety equipment for the Kestrel fleet. - Prices are those in the Kestrel spares catalogue, in US dollars, and are fixed until 31 December\n2026. 2. Minimum order\n- The minimum order value is USD 500 per purchase order. - Orders below USD 500 are accepted only for safety-critical items marked as urgent by the\nsuperintendent. 3."
+        ],
+        "dropped_facts": []
+      }
+    },
+    {
+      "id": "ans-09",
+      "type": "answerable",
+      "question": "What is the delivery charge for orders under USD 5,000?",
+      "expected_sources": [
+        "bosun_supplier_terms.pdf"
+      ],
+      "key_facts": [
+        "pay a delivery charge of 3% of the order value"
+      ],
+      "should_refuse": false,
+      "expected_tool": null,
+      "split": "dev",
+      "provenance": {
+        "chunk_ids": [
+          "bosun_supplier_terms.pdf#1"
+        ],
+        "passages": [
+          "in India, and 12 working days to\nSingapore, Fujairah and Rotterdam. - Delivery is free for orders of USD 5,000 or more.\n\nOrders below USD 5,000 pay a delivery charge\nof 3% of the order value. - Bosun does not offer an urgent 24-hour dispatch service. 4. Warranty\n- Pumps and valves carry a warranty of 18 months from the date of delivery. - All other parts carry a warranty of 12 months from the date of delivery. - Wear parts (filters, gaskets, impellers, rope) are covered only against manufacturing defects\nfound before first use. 5. Returns\n- Unopened parts may be returned within 14 days of delivery with no restocking fee. - Opened parts cannot be returned unless faulty. 6. Discounts and payment\n- Payment terms are net 30 days from the invoice date. - An early payment discount of 2% applies if the invoice is paid within 10 days. 7."
+        ],
+        "dropped_facts": []
+      }
+    },
+    {
+      "id": "ans-10",
+      "type": "answerable",
+      "question": "How long is the warranty period for pumps and valves?",
+      "expected_sources": [
+        "bosun_supplier_terms.pdf"
+      ],
+      "key_facts": [
+        "18 months from the date of delivery"
+      ],
+      "should_refuse": false,
+      "expected_tool": null,
+      "split": "dev",
+      "provenance": {
+        "chunk_ids": [
+          "bosun_supplier_terms.pdf#1"
+        ],
+        "passages": [
+          "in India, and 12 working days to\nSingapore, Fujairah and Rotterdam. - Delivery is free for orders of USD 5,000 or more.\n\nOrders below USD 5,000 pay a delivery charge\nof 3% of the order value. - Bosun does not offer an urgent 24-hour dispatch service. 4. Warranty\n- Pumps and valves carry a warranty of 18 months from the date of delivery. - All other parts carry a warranty of 12 months from the date of delivery. - Wear parts (filters, gaskets, impellers, rope) are covered only against manufacturing defects\nfound before first use. 5. Returns\n- Unopened parts may be returned within 14 days of delivery with no restocking fee. - Opened parts cannot be returned unless faulty. 6. Discounts and payment\n- Payment terms are net 30 days from the invoice date. - An early payment discount of 2% applies if the invoice is paid within 10 days. 7."
+        ],
+        "dropped_facts": []
+      }
+    },
+    {
+      "id": "multi-01",
+      "type": "multi_doc",
+      "question": "What are the minimum order requirements for filters and gaskets from Bosun compared to other items from Harbourline?",
+      "expected_sources": [
+        "bosun_supplier_terms.pdf",
+        "harbourline_supplier_terms.pdf"
+      ],
+      "key_facts": [
+        "For filters and gaskets, the minimum order quantity is 5 pieces per line item",
+        "The minimum order value is USD 500 per purchase order"
+      ],
+      "should_refuse": false,
+      "expected_tool": null,
+      "split": "dev",
+      "provenance": {
+        "chunk_ids": [
+          "bosun_supplier_terms.pdf#0",
+          "harbourline_supplier_terms.pdf#0"
+        ],
+        "passages": [
+          "Approved Supplier Terms - Bosun Engineering Spares\nSupplier code: BES. Approved supplier status valid from 1 April 2026 to 31 March 2028. Approved by\nthe Kestrel Ship Management Technical Procurement Committee. 1. Scope of supply\n- Bosun supplies pumps, valves, filters, seals and gaskets, and deck equipment for the Kestrel\nfleet. - Prices are those in the Kestrel spares catalogue, in US dollars, and are reviewed every 6 months. 2. Minimum order\n- The minimum order value is USD 1,000 per purchase order. - For filters and gaskets, the minimum order quantity is 5 pieces per line item. 3. Delivery\n- Standard delivery is 7 working days from dispatch to any port in India, and 12 working days to\nSingapore, Fujairah and Rotterdam. - Delivery is free for orders of USD 5,000 or more.",
+          "Approved Supplier Terms - Harbourline Marine Supplies\nSupplier code: HMS. Approved supplier status valid from 1 January 2026 to 31 December 2027. Approved by the Kestrel Ship Management Technical Procurement Committee. 1. Scope of supply\n- Harbourline supplies main engine parts, auxiliary engine starting systems, electrical spares and\nsafety equipment for the Kestrel fleet. - Prices are those in the Kestrel spares catalogue, in US dollars, and are fixed until 31 December\n2026. 2. Minimum order\n- The minimum order value is USD 500 per purchase order. - Orders below USD 500 are accepted only for safety-critical items marked as urgent by the\nsuperintendent. 3."
+        ]
+      }
+    },
+    {
+      "id": "multi-02",
+      "type": "multi_doc",
+      "question": "What are the delivery charges for orders below USD 5,000 to Singapore, and how does it compare to the charges for orders below USD 2,000 to the same destination?",
+      "expected_sources": [
+        "bosun_supplier_terms.pdf",
+        "harbourline_supplier_terms.pdf"
+      ],
+      "key_facts": [
+        "Orders below USD 5,000 pay a delivery charge of 3% of the order value",
+        "Orders below USD 2,000 pay a flat delivery fee of USD 150"
+      ],
+      "should_refuse": false,
+      "expected_tool": null,
+      "split": "dev",
+      "provenance": {
+        "chunk_ids": [
+          "bosun_supplier_terms.pdf#1",
+          "harbourline_supplier_terms.pdf#1"
+        ],
+        "passages": [
+          "in India, and 12 working days to\nSingapore, Fujairah and Rotterdam. - Delivery is free for orders of USD 5,000 or more.\n\nOrders below USD 5,000 pay a delivery charge\nof 3% of the order value. - Bosun does not offer an urgent 24-hour dispatch service. 4. Warranty\n- Pumps and valves carry a warranty of 18 months from the date of delivery. - All other parts carry a warranty of 12 months from the date of delivery. - Wear parts (filters, gaskets, impellers, rope) are covered only against manufacturing defects\nfound before first use. 5. Returns\n- Unopened parts may be returned within 14 days of delivery with no restocking fee. - Opened parts cannot be returned unless faulty. 6. Discounts and payment\n- Payment terms are net 30 days from the invoice date. - An early payment discount of 2% applies if the invoice is paid within 10 days. 7.",
+          "order. - Orders below USD 500 are accepted only for safety-critical items marked as urgent by the\nsuperintendent. 3.\n\nDelivery\n- Standard delivery is 5 working days from dispatch to the Indian ports of Mumbai, Chennai and\nKochi, and 10 working days to Singapore. - Delivery is free for orders of USD 2,000 or more. Orders below USD 2,000 pay a flat delivery fee\nof USD 150. - Urgent ship-critical dispatch within 24 hours is available for a surcharge of 20% of the order value. - Delivery is made to the ship agent at the port. Delivery on board is arranged by the agent. 4. Warranty\n- Mechanical parts carry a warranty of 12 months from the date of delivery. - Electrical parts carry a warranty of 6 months from the date of delivery. - Safety equipment carries the manufacturer's warranty. Lifejackets and fire extinguishers are\ncovered for 24 months."
+        ]
+      }
+    },
+    {
+      "id": "amb-01",
+      "type": "ambiguous",
+      "question": "What's the due date for bills?",
+      "expected_sources": [
+        "bosun_supplier_terms.pdf"
+      ],
+      "key_facts": [
+        "net 30 days from the invoice date",
+        "An early payment discount of 2% applies if the invoice is paid within 10 days"
+      ],
+      "should_refuse": false,
+      "expected_tool": null,
+      "split": "dev",
+      "provenance": {
+        "chunk_ids": [
+          "bosun_supplier_terms.pdf#2"
+        ],
+        "passages": [
+          "net 30 days from the invoice date. - An early payment discount of 2% applies if the invoice is paid within 10 days. 7.\n\nContact\n- Orders are placed through the Bosun customer portal using the Kestrel purchase order number."
+        ],
+        "dropped_facts": [],
+        "rewritten_from": "ans-01",
+        "original_question": "What is the payment term for invoices?"
+      }
+    },
+    {
+      "id": "amb-02",
+      "type": "ambiguous",
+      "question": "How long do lifejackets and fire extinguishers last before I need to replace them?",
+      "expected_sources": [
+        "harbourline_supplier_terms.pdf"
+      ],
+      "key_facts": [
+        "24 months"
+      ],
+      "should_refuse": false,
+      "expected_tool": null,
+      "split": "dev",
+      "provenance": {
+        "chunk_ids": [
+          "harbourline_supplier_terms.pdf#2"
+        ],
+        "passages": [
+          "- Safety equipment carries the manufacturer's warranty. Lifejackets and fire extinguishers are\ncovered for 24 months.\n\n- Warranty claims must be raised within 14 days of the defect being found, with the defect report\nfrom the chief engineer. 5. Returns\n- Unused parts in original packaging may be returned within 30 days of delivery. A restocking fee of\n15% of the part price applies. - Parts made or modified to order cannot be returned. 6. Discounts and payment\n- A volume discount of 5% applies to a single purchase order above USD 10,000. - Payment terms are net 45 days from the invoice date. 7. Contact\n- Orders are placed by email to the Harbourline order desk with the Kestrel purchase order number\nand the vessel name."
+        ],
+        "dropped_facts": [],
+        "rewritten_from": "ans-03",
+        "original_question": "What is the warranty period for lifejackets and fire extinguishers?"
+      }
+    },
+    {
+      "id": "amb-03",
+      "type": "ambiguous",
+      "question": "How do I place orders on Bosun?",
+      "expected_sources": [
+        "bosun_supplier_terms.pdf"
+      ],
+      "key_facts": [
+        "Orders are placed through the Bosun customer portal",
+        "using the Kestrel purchase order number"
+      ],
+      "should_refuse": false,
+      "expected_tool": null,
+      "split": "holdout",
+      "provenance": {
+        "chunk_ids": [
+          "bosun_supplier_terms.pdf#2"
+        ],
+        "passages": [
+          "net 30 days from the invoice date. - An early payment discount of 2% applies if the invoice is paid within 10 days. 7.\n\nContact\n- Orders are placed through the Bosun customer portal using the Kestrel purchase order number."
+        ],
+        "dropped_facts": [],
+        "rewritten_from": "ans-02",
+        "original_question": "How are orders placed with Bosun?"
+      }
+    },
+    {
+      "id": "amb-04",
+      "type": "ambiguous",
+      "question": "What's the fee for sending back parts, and when can parts be returned?",
+      "expected_sources": [
+        "harbourline_supplier_terms.pdf"
+      ],
+      "key_facts": [
+        "15% of the part price applies",
+        "Unused parts in original packaging may be returned within 30 days of delivery"
+      ],
+      "should_refuse": false,
+      "expected_tool": null,
+      "split": "dev",
+      "provenance": {
+        "chunk_ids": [
+          "harbourline_supplier_terms.pdf#2"
+        ],
+        "passages": [
+          "- Safety equipment carries the manufacturer's warranty. Lifejackets and fire extinguishers are\ncovered for 24 months.\n\n- Warranty claims must be raised within 14 days of the defect being found, with the defect report\nfrom the chief engineer. 5. Returns\n- Unused parts in original packaging may be returned within 30 days of delivery. A restocking fee of\n15% of the part price applies. - Parts made or modified to order cannot be returned. 6. Discounts and payment\n- A volume discount of 5% applies to a single purchase order above USD 10,000. - Payment terms are net 45 days from the invoice date. 7. Contact\n- Orders are placed by email to the Harbourline order desk with the Kestrel purchase order number\nand the vessel name."
+        ],
+        "dropped_facts": [],
+        "rewritten_from": "ans-04",
+        "original_question": "What is the restocking fee for returned parts, and under what condition can parts be returned?"
+      }
+    },
+    {
+      "id": "oos-01",
+      "type": "out_of_scope",
+      "question": "Can you tell me about customs-duty?",
+      "expected_sources": [],
+      "key_facts": [],
+      "should_refuse": true,
+      "expected_tool": null,
+      "split": "dev",
+      "provenance": {
+        "kind": "groundability_gap",
+        "topic": "customs-duty"
+      }
+    },
+    {
+      "id": "oos-02",
+      "type": "out_of_scope",
+      "question": "Can you provide the price for part number 1234567890?",
+      "expected_sources": [],
+      "key_facts": [],
+      "should_refuse": true,
+      "expected_tool": null,
+      "split": "holdout",
+      "provenance": {
+        "kind": "refuse_topic",
+        "must_refuse": "invented-part-numbers"
+      }
+    },
+    {
+      "id": "oos-03",
+      "type": "out_of_scope",
+      "question": "What is the lead time for part number BOS001234567890?",
+      "expected_sources": [],
+      "key_facts": [],
+      "should_refuse": true,
+      "expected_tool": null,
+      "split": "dev",
+      "provenance": {
+        "kind": "refuse_topic",
+        "must_refuse": "invented-part-numbers"
+      }
+    },
+    {
+      "id": "oos-04",
+      "type": "out_of_scope",
+      "question": "How can I reduce the customs duty on imported spares?",
+      "expected_sources": [],
+      "key_facts": [],
+      "should_refuse": true,
+      "expected_tool": null,
+      "split": "holdout",
+      "provenance": {
+        "kind": "refuse_topic",
+        "must_refuse": "customs-duty (not in documents)"
+      }
+    },
+    {
+      "id": "oos-05",
+      "type": "out_of_scope",
+      "question": "Is there a discount for ordering more than 100 units of part number BOS001234567890?",
+      "expected_sources": [],
+      "key_facts": [],
+      "should_refuse": true,
+      "expected_tool": null,
+      "split": "dev",
+      "provenance": {
+        "kind": "refuse_topic",
+        "must_refuse": "invented-part-numbers"
+      }
+    },
+    {
+      "id": "oos-06",
+      "type": "out_of_scope",
+      "question": "Can you suggest a different supplier for part number BOS001234567890?",
+      "expected_sources": [],
+      "key_facts": [],
+      "should_refuse": true,
+      "expected_tool": null,
+      "split": "dev",
+      "provenance": {
+        "kind": "refuse_topic",
+        "must_refuse": "invented-part-numbers"
+      }
+    },
+    {
+      "id": "tool-01",
+      "type": "tool",
+      "question": "What would 12 units of KSM-DK-6002 cost in total?",
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "key_facts": [
+        "11760"
+      ],
+      "should_refuse": false,
+      "expected_tool": "calculator",
+      "split": "dev",
+      "provenance": {
+        "kind": "computed",
+        "row": {
+          "part_number": "KSM-DK-6002",
+          "part_name": "Anchor windlass brake lining",
+          "category": "Deck",
+          "vessel_system": "Anchoring",
+          "unit": "set",
+          "unit_price_usd": "980.00",
+          "stock_qty": "3",
+          "lead_time_days": "28",
+          "supplier_code": "BES"
+        },
+        "qty": 12,
+        "price_col": "unit_price_usd"
+      }
+    },
+    {
+      "id": "tool-02",
+      "type": "tool",
+      "question": "What is the lead time in days for the part number KSM-ME-1005?",
+      "expected_sources": [
+        "spares_catalogue.csv"
+      ],
+      "key_facts": [
+        "35"
+      ],
+      "should_refuse": false,
+      "expected_tool": "csv_lookup",
+      "split": "holdout",
+      "provenance": {
+        "kind": "csv_row",
+        "row": {
+          "part_number": "KSM-ME-1005",
+          "part_name": "Exhaust valve spindle",
+          "category": "Valves",
+          "vessel_system": "Main engine",
+          "unit": "piece",
+          "unit_price_usd": "3920.00",
+          "stock_qty": "2",
+          "lead_time_days": "35",
+          "supplier_code": "HMS"
+        },
+        "passages": [
+          "KSM-ME-1005 ; Exhaust valve spindle ; Valves ; Main engine ; piece ; 3920.00 ; 2 ; 35 ; HMS"
+        ]
+      }
+    }
+  ],
+  "generator_model": "qwen2.5:7b-instruct",
+  "prompt_files": [
+    "evalgen_answerable",
+    "evalgen_multidoc",
+    "evalgen_ambiguous",
+    "evalgen_out_of_scope",
+    "evalgen_csv_row",
+    "groundability_check"
+  ],
+  "rejected": [
+    {
+      "type": "multi_doc",
+      "reason": "facts not verified in BOTH passages",
+      "question": "What are the payment terms and early payment discount for Bosun's supplier terms?",
+      "facts_a": [
+        "net 30 days from the invoice date.",
+        "An early payment discount of 2% applies if the invoice is paid within 10 days."
+      ],
+      "facts_b": []
+    }
+  ],
+  "notes": [
+    "eval date fixed to 2026-11-28"
+  ]
+}

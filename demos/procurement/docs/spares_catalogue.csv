@@ -1,0 +1,33 @@
+part_number,part_name,category,vessel_system,unit,unit_price_usd,stock_qty,lead_time_days,supplier_code
+KSM-ME-1001,Main engine fuel injector nozzle,Fuel system,Main engine,piece,385.00,24,10,HMS
+KSM-ME-1002,Fuel injection pump plunger and barrel,Fuel system,Main engine,set,2450.00,4,28,HMS
+KSM-ME-1003,Cylinder liner O-ring kit,Seals and gaskets,Main engine,kit,96.50,40,7,BES
+KSM-ME-1004,Piston ring set,Piston and liner,Main engine,set,1180.00,6,21,HMS
+KSM-ME-1005,Exhaust valve spindle,Valves,Main engine,piece,3920.00,2,35,HMS
+KSM-ME-1006,Turbocharger air filter element,Filters,Main engine,piece,212.00,15,10,BES
+KSM-ME-1007,Main bearing shell (upper),Bearings,Main engine,piece,1640.00,3,30,HMS
+KSM-ME-1008,Cylinder head gasket,Seals and gaskets,Main engine,piece,148.00,18,7,BES
+KSM-AE-2001,Auxiliary engine lube oil filter,Filters,Auxiliary engine,piece,42.75,60,5,BES
+KSM-AE-2002,Auxiliary engine fuel filter,Filters,Auxiliary engine,piece,38.20,55,5,BES
+KSM-AE-2003,Auxiliary engine water pump mechanical seal,Seals and gaskets,Auxiliary engine,piece,265.00,8,14,BES
+KSM-AE-2004,Auxiliary engine thermostat element,Cooling,Auxiliary engine,piece,118.00,12,10,HMS
+KSM-AE-2005,Auxiliary engine starting air motor,Starting system,Auxiliary engine,piece,4780.00,1,42,HMS
+KSM-PU-3001,Centrifugal cooling water pump,Pumps,Cooling water,piece,6350.00,2,45,BES
+KSM-PU-3002,Ballast pump impeller,Pumps,Ballast,piece,1420.00,3,30,BES
+KSM-PU-3003,Fire pump mechanical seal kit,Pumps,Fire fighting,kit,540.00,5,14,BES
+KSM-PU-3004,Bilge pump diaphragm,Pumps,Bilge,piece,165.00,10,10,BES
+KSM-VA-4001,Butterfly valve DN150,Valves,Ballast,piece,890.00,6,21,BES
+KSM-VA-4002,Globe valve DN50,Valves,Fuel transfer,piece,410.00,9,14,BES
+KSM-VA-4003,Safety relief valve 10 bar,Valves,Compressed air,piece,735.00,4,21,HMS
+KSM-VA-4004,Non-return valve DN80,Valves,Cooling water,piece,520.00,7,14,BES
+KSM-PU-3005,Fuel oil purifier bowl gasket set,Seals and gaskets,Fuel treatment,set,188.00,14,10,HMS
+KSM-EL-5001,Navigation light LED module,Electrical,Navigation,piece,276.00,20,7,HMS
+KSM-EL-5002,Main switchboard circuit breaker 400A,Electrical,Power distribution,piece,3150.00,2,40,HMS
+KSM-EL-5003,Emergency generator battery 12V 200Ah,Electrical,Emergency power,piece,690.00,6,14,HMS
+KSM-EL-5004,Steering gear motor contactor,Electrical,Steering,piece,345.00,8,14,HMS
+KSM-DK-6001,Mooring rope 64mm x 220m,Deck,Mooring,coil,5200.00,2,30,BES
+KSM-DK-6002,Anchor windlass brake lining,Deck,Anchoring,set,980.00,3,28,BES
+KSM-DK-6003,Hatch cover rubber packing,Deck,Cargo hatch,metre,24.50,300,10,BES
+KSM-SF-7001,Lifejacket (SOLAS approved),Safety,Life saving,piece,68.00,45,7,HMS
+KSM-SF-7002,Fire extinguisher CO2 6kg,Safety,Fire fighting,piece,142.00,16,7,HMS
+KSM-SF-7003,Breathing apparatus cylinder 6.8L,Safety,Fire fighting,piece,610.00,4,21,HMS

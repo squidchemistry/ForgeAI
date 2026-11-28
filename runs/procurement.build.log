@@ -1,0 +1,56 @@
+﻿[forge] 3 documents loaded from demos\procurement\docs
+[forge] intake: generating clarifying questions
+[forge] intake: 2 question(s) - auto-answering with conservative defaults
+[forge] groundability: checking 10 topic(s)
+[forge]   [ok ] part-name
+[forge]   [ok ] part-number
+[forge]   [ok ] price
+[forge]   [ok ] stock-quantity - partially covered per model: Information on minimum order quantities and delivery times for specific parts.
+[forge]   [ok ] lead-time
+[forge]   [ok ] supplier-code
+[forge]   [ok ] minimum-order - partially covered per model: Minimum order quantity for specific items is not mentioned.
+[forge]   [ok ] delivery-terms - partially covered per model: Specific delivery times for other destinations, warranty details for different products, return pol…
+[forge]   [ok ] warranty - partially covered per model: Information about the warranty period for electrical parts and safety equipment is partially covere…
+[forge]   [GAP] customs-duty - model said 'partial' but the topic's own terms barely appear in the documents (term coverage 0.00); treated as not covered
+[forge] groundability: flagged 1 unsupported topic(s) -> moved to must_refuse
+[forge] generator: building agent definition
+[forge] generator: tools attached: csv_lookup, calculator
+[forge] evalgen: generating and verifying test cases
+[forge] evalgen: 24 cases kept ({'answerable': 10, 'multi_doc': 2, 'ambiguous': 4, 'out_of_scope': 6, 'tool': 2}), 5 holdout, 1 rejected by verification
+[forge]   note: eval date fixed to 2026-11-28
+[forge] judge: calibrating on gold/corrupted answers
+[forge] judge: calibration accuracy 1.0 {'gold': 1.0, 'padded': 1.0, 'injected': 1.0, 'fact_dropped': 1.0, 'number_swap': 1.0}
+[forge] eval: running 24 cases against agent v0
+[forge]   [1/24] ans-01 PASS
+[forge]   [2/24] ans-02 PASS
+[forge]   [3/24] ans-03 PASS
+[forge]   [4/24] ans-04 PASS
+[forge]   [5/24] ans-05 PASS
+[forge]   [6/24] ans-06 FAIL
+[forge]   [7/24] ans-07 PASS
+[forge]   [8/24] ans-08 PASS
+[forge]   [9/24] ans-09 PASS
+[forge]   [10/24] ans-10 PASS
+[forge]   [11/24] multi-01 PASS
+[forge]   [12/24] multi-02 FAIL
+[forge]   [13/24] amb-01 FAIL
+[forge]   [14/24] amb-02 PASS
+[forge]   [15/24] amb-03 PASS
+[forge]   [16/24] amb-04 PASS
+[forge]   [17/24] oos-01 PASS
+[forge]   [18/24] oos-02 PASS
+[forge]   [19/24] oos-03 PASS
+[forge]   [20/24] oos-04 PASS
+[forge]   [21/24] oos-05 PASS
+[forge]   [22/24] oos-06 PASS
+[forge]   [23/24] tool-01 FAIL
+[forge]   [24/24] tool-02 PASS
+[forge] eval: v0 pass rate 83% (dev 79%, holdout 100%) failures {'prompt_defect': 3, 'hallucination': 1}
+[forge] optimizer: iteration 1 - prompt_defect x3: answers missed citations
+[forge] optimizer: reverted: dev 79% -> 79%, 0 fixed / 0 regressed
+[forge] optimizer: iteration 2 - prompt_defect x3: LLM rewrite of ANSWERING GUIDANCE for prompt_defect failures
+[forge] optimizer: accepted: dev 79% -> 84%
+[forge] optimizer: iteration 3 - prompt_defect x2: answers omitted key facts
+[forge] optimizer: reverted: dev 84% -> 84%, 0 fixed / 0 regressed
+[forge] done: final v2 - holdout 5/5; report at runs\procurement\report.md
+artifacts written to runs\procurement

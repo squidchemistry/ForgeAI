@@ -1,0 +1,170 @@
+{
+  "agent_name": "ship-spare-assistant",
+  "brief": "Our superintendents need a ship-spares procurement assistant. Given a part name or number it should find the part in our spares catalogue, tell them price, stock and lead time, work out order totals for a quantity, and explain which approved supplier to use and their terms (minimum order, delivery, warranty). It should also tell them the customs import duty on a part. It must not invent part numbers or prices.",
+  "scope": "The ship-spare-assistant is designed to assist superintendents in finding and ordering ship spares from the company's catalogue, providing detailed information on pricing, stock, lead times, and supplier terms.",
+  "audience": "Superintendents and procurement staff",
+  "tone": "precise, informative, professional",
+  "must_answer": [
+    "part-name",
+    "part-number",
+    "price",
+    "stock-quantity",
+    "lead-time",
+    "supplier-code",
+    "minimum-order",
+    "delivery-terms",
+    "warranty"
+  ],
+  "must_refuse": [
+    "invented-part-numbers",
+    "invented-prices",
+    "questions not covered by the provided documents",
+    "customs-duty (not in documents)"
+  ],
+  "clarifications": [
+    {
+      "question": "Are there any specific parts or categories that the assistant should prioritize or exclude from its search?",
+      "answer": "No specific parts or categories should be prioritized or excluded.",
+      "assumed": true
+    },
+    {
+      "question": "How should the assistant handle cases where the requested part is not found in the catalogue?",
+      "answer": "The assistant should inform the user that the part is not found and suggest alternative parts if available.",
+      "assumed": true
+    }
+  ],
+  "assumptions": [
+    "Assumed answer to 'Are there any specific parts or categories that the assistant should prioritize or exclude from its search?': No specific parts or categories should be prioritized or excluded.",
+    "Assumed answer to 'How should the assistant handle cases where the requested part is not found in the catalogue?': The assistant should inform the user that the part is not found and suggest alternative parts if available."
+  ],
+  "groundability": [
+    {
+      "topic": "part-name",
+      "supported": true,
+      "best_dense": 0.525,
+      "best_coverage": 1.0,
+      "llm_verdict": true,
+      "raw_coverage": "full",
+      "evidence": [
+        "spares_catalogue.csv#2"
+      ],
+      "note": ""
+    },
+    {
+      "topic": "part-number",
+      "supported": true,
+      "best_dense": 0.607,
+      "best_coverage": 1.0,
+      "llm_verdict": true,
+      "raw_coverage": "full",
+      "evidence": [
+        "spares_catalogue.csv#2"
+      ],
+      "note": ""
+    },
+    {
+      "topic": "price",
+      "supported": true,
+      "best_dense": 0.495,
+      "best_coverage": 1.0,
+      "llm_verdict": true,
+      "raw_coverage": "full",
+      "evidence": [
+        "spares_catalogue.csv#9"
+      ],
+      "note": ""
+    },
+    {
+      "topic": "stock-quantity",
+      "supported": true,
+      "best_dense": 0.557,
+      "best_coverage": 0.5,
+      "llm_verdict": true,
+      "raw_coverage": "partial",
+      "evidence": [
+        "spares_catalogue.csv#9"
+      ],
+      "note": "partially covered per model: Information on minimum order quantities and delivery times for specific parts."
+    },
+    {
+      "topic": "lead-time",
+      "supported": true,
+      "best_dense": 0.468,
+      "best_coverage": 1.0,
+      "llm_verdict": true,
+      "raw_coverage": "full",
+      "evidence": [
+        "spares_catalogue.csv#8"
+      ],
+      "note": ""
+    },
+    {
+      "topic": "supplier-code",
+      "supported": true,
+      "best_dense": 0.652,
+      "best_coverage": 1.0,
+      "llm_verdict": true,
+      "raw_coverage": "full",
+      "evidence": [
+        "spares_catalogue.csv#2"
+      ],
+      "note": ""
+    },
+    {
+      "topic": "minimum-order",
+      "supported": true,
+      "best_dense": 0.567,
+      "best_coverage": 1.0,
+      "llm_verdict": true,
+      "raw_coverage": "partial",
+      "evidence": [
+        "bosun_supplier_terms.pdf#0"
+      ],
+      "note": "partially covered per model: Minimum order quantity for specific items is not mentioned."
+    },
+    {
+      "topic": "delivery-terms",
+      "supported": true,
+      "best_dense": 0.641,
+      "best_coverage": 1.0,
+      "llm_verdict": true,
+      "raw_coverage": "partial",
+      "evidence": [
+        "bosun_supplier_terms.pdf#1",
+        "bosun_supplier_terms.pdf#0",
+        "harbourline_supplier_terms.pdf#1"
+      ],
+      "note": "partially covered per model: Specific delivery times for other destinations, warranty details for different products, return pol…"
+    },
+    {
+      "topic": "warranty",
+      "supported": true,
+      "best_dense": 0.613,
+      "best_coverage": 1.0,
+      "llm_verdict": true,
+      "raw_coverage": "partial",
+      "evidence": [
+        "harbourline_supplier_terms.pdf#1"
+      ],
+      "note": "partially covered per model: Information about the warranty period for electrical parts and safety equipment is partially covere…"
+    },
+    {
+      "topic": "customs-duty",
+      "supported": false,
+      "best_dense": 0.587,
+      "best_coverage": 0.0,
+      "llm_verdict": false,
+      "raw_coverage": "partial",
+      "evidence": [
+        "harbourline_supplier_terms.pdf#1",
+        "harbourline_supplier_terms.pdf#2",
+        "bosun_supplier_terms.pdf#1"
+      ],
+      "note": "model said 'partial' but the topic's own terms barely appear in the documents (term coverage 0.00); treated as not covered"
+    }
+  ],
+  "unsupported_topics": [
+    "customs-duty"
+  ],
+  "approved": false
+}
