@@ -132,3 +132,36 @@ def test_refuse_entry_inside_an_answer_topic_becomes_the_banned_action():
     assert "requests to share, reveal or collect anyone's passwords" in req.must_refuse
     assert "legal advice" in req.must_refuse
     assert any("overlaps answer topic 'password policy'" in a for a in req.assumptions)
+
+
+HR_BRIEF = ("I need an assistant that answers HR policy questions for our shore staff - leave, travel and expense "
+            "claims, health insurance cover, and the code of conduct. It should be friendly but precise, always say "
+            "which policy the answer comes from, and never give legal advice or discuss individual employees.")
+
+
+def test_brief_topics_reads_the_enumerated_topics_only():
+    from forgeai.stages.intake import brief_topics
+
+    assert brief_topics(HR_BRIEF) == ["leave", "travel and expense claims", "health insurance cover", "code of conduct"]
+    it = ("Build a helpdesk assistant for Marlowe Freight employees. It should answer IT questions about passwords "
+          "and account lockouts, VPN and working from home, requesting software, and getting laptops repaired. Keep "
+          "answers short and practical, and never ask for or reveal anyone's password.")
+    assert brief_topics(it) == ["passwords and account lockouts", "vpn and working from home", "requesting software",
+                                "getting laptops repaired"]
+    assert brief_topics("Answer questions about our leave policy. Be friendly.") == []
+
+
+def test_topic_dropped_by_intake_is_restored_first():
+    from forgeai.stages.intake import ensure_brief_topics
+
+    # the real draft from a failed HR build: document headings, no health insurance
+    draft = ["annual leave", "sick leave", "family leave", "public holidays", "leave encashment", "leave policy",
+             "code of conduct", "travel approval", "travel class", "hotel limits", "meals allowance", "submitting claims",
+             "non-reimbursable expenses", "confidentiality", "anti-harassment", "speaking up", "alcohol and drugs"]
+    notes = []
+    out = ensure_brief_topics(HR_BRIEF, draft, ["legal advice"], notes)
+    assert out[0] == "health insurance cover" and "health insurance cover" in out[:12]
+    assert any("health insurance cover" in n for n in notes) and sorted(out[1:]) == sorted(draft)
+    assert out.index("travel approval") < out.index("confidentiality")  # brief-related topics before the rest
+    # a topic already present, or already refused, is not added again
+    assert ensure_brief_topics(HR_BRIEF, draft + ["health insurance"], ["legal advice"], []).count("health insurance cover") == 0

@@ -46,7 +46,7 @@ def test_refuses_paths_outside_runs(client):
 
 def test_health_and_chat_fail_cleanly_without_models(client):
     c, _ = client
-    assert c.get("/api/health").json() == {"ok": False, "ollama": False, "models": {}}
+    assert c.get("/api/health").json() == {"ok": False, "ollama": False, "models": {}, "read_only": False}
     assert c.post("/api/chat", json={"run": "hr", "question": "How many leave days?"}).status_code == 503
 
 
@@ -118,3 +118,32 @@ def test_regress_accepts_changed_documents(client, monkeypatch):
     assert view["status"] == "done" and view["result"]["gate_failed"] is False
     assert seen["docs"].parent.parent == root / "_scratch" / "ui" / "regress"
     assert (seen["docs"] / "leave_policy.md").exists()
+
+
+def test_read_only_mode_for_public_hosting(tmp_path):
+    root = tmp_path / "runs"
+    shutil.copytree(RUNS / "hr", root / "hr")
+    shutil.copytree(RUNS / "hr", root / "_scratch" / "mine")
+    c = TestClient(create_app(root, Settings(ollama_url="http://127.0.0.1:9"), read_only=True))
+    assert c.get("/api/health").json()["read_only"] is True
+    assert [r["id"] for r in c.get("/api/runs").json()] == ["hr"]  # scratch builds stay private
+    ok = [("files", ("policy.md", b"# Policy", "text/markdown"))]
+    assert c.post("/api/build", data={"name": "x", "brief": "An assistant for leave questions."}, files=ok).status_code == 403
+    assert c.post("/api/regress", data={"run": "hr"}).status_code == 403
+    assert c.post("/api/chat", json={"run": "hr", "question": "x" * 501}).status_code == 400
+    r = c.post("/api/chat", json={"run": "hr", "question": "How many leave days?"})
+    assert r.status_code in (409, 503) and "127.0.0.1" not in r.text  # never echo the model server's address
+
+
+def test_chat_gate_limits_concurrency_and_rate():
+    from forgeai.web.app import ChatGate
+
+    now = [0.0]
+    g = ChatGate(per_minute=2, clock=lambda: now[0])
+    assert g.enter() is None and "another visitor" in g.enter()
+    g.leave()
+    assert g.enter() is None
+    g.leave()
+    assert "many questions" in g.enter()
+    now[0] = 61
+    assert g.enter() is None

@@ -242,3 +242,5 @@ class ChangeLogEntry(BaseModel):
     regressions: list[str] = Field(default_factory=list)
     accepted: bool | None = None
     decision: str = ""
+    tokens: int | None = Field(None, description="model tokens this iteration cost (cache hits excluded)")
+    minutes: float | None = Field(None, description="wall-clock minutes this iteration took")

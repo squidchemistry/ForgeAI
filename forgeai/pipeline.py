@@ -17,7 +17,7 @@ import yaml
 from pydantic import ValidationError
 
 from .artifacts import RunDir
-from .budget import BudgetTracker
+from .budget import BudgetTracker, payoff_stop
 from .config import Settings
 from .docs import Document, chunk_documents, load_documents
 from .llm import Embedder, LLMError, OllamaEmbedder, Usage, make_llm
@@ -221,10 +221,18 @@ def build(
         run.save(f"agent.{version}.json", d)
         run.save(f"results/iter_{c.iteration}.json", res)
 
+    payoff_reason: list[str] = []
+
+    def stop_when_not_paying(entries) -> str | None:
+        reason = payoff_stop(entries, settings.budget.patience, settings.budget.min_gain)
+        if reason:
+            payoff_reason.append(reason)
+        return reason
+
     final, changelog, iter_cards, final_results = optimizer.run(
         definition, evalset.cases, results, evaluate, factory,
         has_embeddings=embedder is not None, max_iters=max_iters, log=log, on_version=on_version,
-        budget_stop=budget_stop,
+        budget_stop=budget_stop, payoff_stop=stop_when_not_paying, cost_meter=budget.used,
     )
     cards = [card] + iter_cards
     run.save("agent.json", final)
@@ -236,6 +244,8 @@ def build(
     if budget.limited:
         notes.append(budget.summary())
         log(budget.summary())
+    if payoff_reason:
+        notes.append(f"Optimizer stopped early: {payoff_reason[-1]}.")
     run.save("run_notes.json", notes)
     run.save("usage.json", usage.as_dict())
     path = report.write(run.root, req=req, v0=definition, final=final, evalset=evalset, cards=cards,

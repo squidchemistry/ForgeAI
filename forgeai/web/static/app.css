@@ -231,3 +231,9 @@ pre.prompt { white-space: pre-wrap; background: var(--bg); border: 2px solid var
   .step { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* public read-only demo */
+.ro-banner { display: none; }
+body.read-only .rw { display: none !important; }
+body.read-only .ro-banner { display: block; margin: 0 auto; max-width: 72rem; padding: .6rem 1rem; border: 3px solid var(--ink);
+  border-top: 0; background: var(--yellow); font-weight: 500; }

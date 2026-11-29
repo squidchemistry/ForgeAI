@@ -137,7 +137,12 @@ def render(
         L.append(f"- Targeted dev failures: {', '.join(e.targeted_cases)}")
         L.append(f"- Dev {_pct(e.score_before)} -> {_pct(e.score_after)}; holdout {_pct(e.holdout_before)} -> {_pct(e.holdout_after)}")
         L.append(f"- Fixed: {', '.join(e.fixed) or 'none'}; regressed: {', '.join(e.regressions) or 'none'}")
+        if e.tokens is not None:
+            L.append(f"- Cost: {e.tokens:,} model tokens (cache hits excluded), {e.minutes or 0:.1f} min")
         L.append("")
+    stops = [n for n in notes if n.startswith("Optimizer stopped early") or "Optimizer stopped early" in n]
+    if stops:
+        L += [f"**Stopped early.** {stops[-1].split('Optimizer stopped early', 1)[1].lstrip(' :-')}", ""]
 
     # 6. what still fails -------------------------------------------------------
     failing = [r for r in final_results if not r.passed]

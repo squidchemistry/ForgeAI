@@ -7,7 +7,11 @@ Write side: chat with any produced agent, start a build from an uploaded brief
 and documents, or run a regression check. Builds and regression checks are GPU
 work, so one job runs at a time and its progress lines are streamed to the page.
 
-Binds to 127.0.0.1 only: the server can start model jobs and reads local files.
+Binds to 127.0.0.1 by default: the server can start model jobs and reads local files.
+
+Read-only mode (`forge ui --read-only`, or FORGE_READ_ONLY=1) is for public hosting:
+builds and regression checks are refused, chat runs one question at a time with a
+rate limit, and error messages never echo the model server's address.
 """
 
 from __future__ import annotations
@@ -214,13 +218,44 @@ class ChatIn(BaseModel):
     question: str
 
 
-def create_app(runs_root: Path = Path("runs"), settings: Settings | None = None) -> FastAPI:
+CHAT_MAX_CHARS = 500
+CHAT_PER_MINUTE = 20
+
+
+class ChatGate:
+    """Public mode: one chat at a time, at most `per_minute` per minute across all visitors."""
+
+    def __init__(self, per_minute: int = CHAT_PER_MINUTE, clock=time.monotonic):
+        self.lock = threading.Lock()
+        self.per_minute, self.clock, self.stamps = per_minute, clock, []
+
+    def enter(self) -> str | None:
+        now = self.clock()
+        self.stamps = [t for t in self.stamps if now - t < 60]
+        if len(self.stamps) >= self.per_minute:
+            return "the public demo is answering many questions right now - try again in a minute"
+        if not self.lock.acquire(blocking=False):
+            return "another visitor's question is being answered - try again in a few seconds"
+        self.stamps.append(now)
+        return None
+
+    def leave(self) -> None:
+        self.lock.release()
+
+
+def create_app(runs_root: Path = Path("runs"), settings: Settings | None = None, read_only: bool = False) -> FastAPI:
     settings = settings or load_settings()
     root = Path(runs_root).resolve()
     root.mkdir(parents=True, exist_ok=True)
     app = FastAPI(title="ForgeAI", docs_url="/api/docs")
     jobs = JobRunner()
     agents: dict[str, tuple[float, Agent]] = {}
+    gate = ChatGate()
+
+    def refuse_in_public() -> None:
+        if read_only:
+            raise HTTPException(403, "This is a read-only public demo. Builds and regression checks run on a "
+                                     "local install with a GPU model server - see HOSTING.md.")
 
     @app.get("/api/health")
     def health() -> dict:
@@ -229,13 +264,14 @@ def create_app(runs_root: Path = Path("runs"), settings: Settings | None = None)
             have = {m["name"] for m in tags.get("models", [])}
             have |= {n.removesuffix(":latest") for n in have}
             models = {role: getattr(settings.models, role) in have for role in ("factory", "agent", "judge", "embed")}
-            return {"ok": all(models.values()), "ollama": True, "models": models}
+            return {"ok": all(models.values()), "ollama": True, "models": models, "read_only": read_only}
         except (httpx.HTTPError, ValueError):
-            return {"ok": False, "ollama": False, "models": {}}
+            return {"ok": False, "ollama": False, "models": {}, "read_only": read_only}
 
     @app.get("/api/runs")
     def runs() -> list[dict]:
-        return list_runs(root)
+        found = list_runs(root)
+        return [r for r in found if not r["scratch"]] if read_only else found
 
     @app.get("/api/run")
     def run(id: str) -> dict:
@@ -254,6 +290,10 @@ def create_app(runs_root: Path = Path("runs"), settings: Settings | None = None)
         d = resolve_run(root, body.run)
         if not body.question.strip():
             raise HTTPException(400, "empty question")
+        if read_only and len(body.question) > CHAT_MAX_CHARS:
+            raise HTTPException(400, f"questions are limited to {CHAT_MAX_CHARS} characters in the public demo")
+        if read_only and (busy := gate.enter()):
+            raise HTTPException(429, busy)
         mtime = (d / "agent.json").stat().st_mtime
         cached = agents.get(body.run)
         try:
@@ -262,9 +302,14 @@ def create_app(runs_root: Path = Path("runs"), settings: Settings | None = None)
                 agents[body.run] = (mtime, agent)
             trace = agents[body.run][1].answer(body.question.strip())
         except (LLMError, httpx.HTTPError) as e:
-            raise HTTPException(503, f"model server unavailable: {e}") from e
+            detail = ("the model server is offline (the GPU server only runs during demos)" if read_only
+                      else f"model server unavailable: {e}")
+            raise HTTPException(503, detail) from e
         except (FileNotFoundError, ValueError) as e:  # e.g. the run's docs folder moved
-            raise HTTPException(409, f"cannot load this agent: {e}") from e
+            raise HTTPException(409, "cannot load this agent" if read_only else f"cannot load this agent: {e}") from e
+        finally:
+            if read_only:
+                gate.leave()
         return trace.model_dump(mode="json")
 
     @app.post("/api/build")
@@ -274,6 +319,7 @@ def create_app(runs_root: Path = Path("runs"), settings: Settings | None = None)
         max_minutes: float | None = Form(None),
         files: list[UploadFile] = File(...),
     ) -> dict:
+        refuse_in_public()
         if not NAME_RE.match(name):
             raise HTTPException(400, "name: letters, digits, - and _ only (max 49)")
         if len(brief.strip()) < 20:
@@ -300,6 +346,7 @@ def create_app(runs_root: Path = Path("runs"), settings: Settings | None = None)
     async def run_regress(run: str = Form(...), files: list[UploadFile] | None = File(None)) -> dict:
         """Same documents: re-run the saved evals against the run's agent. With files: the
         documents changed - regenerate the agent from them and flag stale expectations."""
+        refuse_in_public()
         d = resolve_run(root, run)
         docs = None
         if files:

@@ -91,6 +91,7 @@ async function health() {
   const el = document.getElementById("health");
   try {
     const h = await api("/api/health");
+    document.body.classList.toggle("read-only", !!h.read_only);
     if (h.ok) { el.className = "pill pill-good"; el.textContent = "● models ready"; }
     else if (h.ollama) { el.className = "pill pill-warn"; el.textContent = "▲ models missing"; el.title = JSON.stringify(h.models); }
     else { el.className = "pill pill-bad"; el.textContent = "✕ model server offline"; el.title = "Set FORGE_OLLAMA_URL and restart forge ui"; }
@@ -137,7 +138,7 @@ async function viewRuns() {
       <div class="hero">
         <div><div class="kicker">the agent that builds agents</div><h1>Runs</h1>
         <p>Every build in <code>runs/</code>: the committed demos and your scratch builds. Open one to see its evals, the optimizer's decisions and the honest report - or chat with the agent it produced.</p></div>
-        <a class="btn btn-pink" href="#/build">＋ New build</a>
+        <a class="btn btn-pink rw" href="#/build">＋ New build</a>
       </div>
       ${runs.length ? `<div class="grid">${runs.map(card).join("")}</div>` : '<div class="empty">No runs yet. Start one from <a href="#/build">Build</a>.</div>'}
     </section>`;
@@ -248,8 +249,8 @@ async function viewRun(id, tab = "overview") {
       <a href="#/runs" class="hint">← all runs</a>
       <div class="hero"><div><div class="kicker">${esc(s.id)}</div><h1>${esc(s.name)}</h1><p>${esc(s.description)}</p></div>
         <div class="row"><a class="btn btn-blue" href="#/chat/${enc(id)}">💬 Chat with agent</a>
-        <button class="btn btn-green" id="regress" ${s.finished ? "" : "disabled"} title="Re-run the saved eval set against this agent and diff every case">↻ Regression check</button>
-        <label class="btn btn-orange ${s.finished ? "" : "disabled"}" id="regress-docs-label" tabindex="0" role="button" title="Upload the changed documents: the agent is regenerated from them, the old evals re-run, and cases whose expected facts changed are flagged">📄 Documents changed…<input id="regress-docs" type="file" multiple accept=".pdf,.docx,.md,.txt,.csv" hidden ${s.finished ? "" : "disabled"}></label></div></div>
+        <button class="btn btn-green rw" id="regress" ${s.finished ? "" : "disabled"} title="Re-run the saved eval set against this agent and diff every case">↻ Regression check</button>
+        <label class="btn btn-orange rw ${s.finished ? "" : "disabled"}" id="regress-docs-label" tabindex="0" role="button" title="Upload the changed documents: the agent is regenerated from them, the old evals re-run, and cases whose expected facts changed are flagged">📄 Documents changed…<input id="regress-docs" type="file" multiple accept=".pdf,.docx,.md,.txt,.csv" hidden ${s.finished ? "" : "disabled"}></label></div></div>
       <div class="stats">
         <div class="stat bg-yellow"><div class="label">holdout (headline)</div><div class="value">${s.holdout_total ? `${s.holdout_passed}/${s.holdout_total}` : "–"}</div><div class="sub">never seen by the optimizer</div></div>
         <div class="stat"><div class="label">overall</div><div class="value">${pct(s.baseline)} → ${pct(s.final)}</div><div class="sub">baseline → final ${esc(s.version)}</div></div>

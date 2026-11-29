@@ -13,3 +13,10 @@ num_ctx: 8192
 cache_dir: .forge_cache
 request_timeout: 300
 max_json_retries: 2
+
+# Optimizer budget. Core stages always run; these only limit optimizer iterations.
+budget:
+  max_tokens: null     # stop before an iteration that would exceed this many model tokens
+  max_minutes: null    # ... or this much wall-clock time for the whole build
+  patience: 2          # stop after this many iterations in a row that did not pay for themselves (null = off)
+  min_gain: 0.0        # dev pass-rate gain a kept change needs to count as paying (0.05 = 5 points)

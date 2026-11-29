@@ -244,6 +244,8 @@ def run(
     log: Callable[[str], None] = print,
     on_version: Callable[[str, AgentDefinition, list[CaseResult], Scorecard], None] | None = None,
     budget_stop: Callable[[], str | None] | None = None,
+    payoff_stop: Callable[[list[ChangeLogEntry]], str | None] | None = None,
+    cost_meter: Callable[[], tuple[int, float]] | None = None,
 ) -> tuple[AgentDefinition, list[ChangeLogEntry], list[Scorecard], list[CaseResult]]:
     by_id = {c.id: c for c in cases}
     dev_ids = [c.id for c in cases if c.split == "dev"]
@@ -264,6 +266,10 @@ def run(
         if budget_stop and (reason := budget_stop()):
             log(f"optimizer: stopping before iteration {it} - {reason}")
             break
+        if payoff_stop and (reason := payoff_stop(changelog)):
+            log(f"optimizer: stopping before iteration {it} - {reason}")
+            break
+        start_cost = cost_meter() if cost_meter else None
         counts = Counter(r.failure_category for _, r in dev_fail)
         proposal, category, skipped = None, None, []
         for cat, _ in counts.most_common():
@@ -315,6 +321,10 @@ def run(
             holdout_before=_rate(hold_ids, passed), holdout_after=_rate(hold_ids, new_passed),
             fixed=fixed, regressions=regressed, accepted=accept, decision=decision,
         ))
+        if start_cost is not None:
+            end_cost = cost_meter()
+            changelog[-1].tokens = end_cost[0] - start_cost[0]
+            changelog[-1].minutes = round(end_cost[1] - start_cost[1], 2)
         card = scorecard(it, cases, new_results)
         card.version, card.accepted = version, accept
         cards.append(card)

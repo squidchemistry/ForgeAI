@@ -9,6 +9,13 @@ stops and the report says why.
 
 Tokens count real model work only (cache hits record 0 tokens); minutes are
 wall-clock time since the build started.
+
+Independently of any cap, the optimizer stops when iterations stop paying for
+themselves (`payoff_stop`): an iteration pays if its change was kept, i.e. it
+raised the dev pass rate (by at least `min_gain`) without net regressions.
+After `patience` non-paying iterations in a row (default 2) another iteration
+is unlikely to be worth a full eval pass, so the loop ends and the report says
+so, with what those iterations cost.
 """
 
 from __future__ import annotations
@@ -18,6 +25,30 @@ from typing import Callable
 
 from .config import Budget
 from .llm import Usage
+from .schemas import ChangeLogEntry
+
+
+def paid(e: ChangeLogEntry, min_gain: float = 0.0) -> bool:
+    gain = (e.score_after or 0.0) - e.score_before
+    return bool(e.accepted) and gain > 0 and gain >= min_gain
+
+
+def payoff_stop(changelog: list[ChangeLogEntry], patience: int | None, min_gain: float = 0.0) -> str | None:
+    """Reason to stop if the last `patience` iterations all failed to pay, else None."""
+    if not patience:
+        return None
+    streak = []
+    for e in reversed(changelog):
+        if paid(e, min_gain):
+            break
+        streak.append(e)
+    if len(streak) < patience:
+        return None
+    tokens = sum(e.tokens or 0 for e in streak)
+    minutes = sum(e.minutes or 0.0 for e in streak)
+    need = f"a kept dev gain of at least {min_gain:.0%}" if min_gain else "a kept dev gain"
+    return (f"the last {len(streak)} iterations did not pay for themselves (none produced {need}; "
+            f"they cost {tokens:,} model tokens and {minutes:.1f} min)")
 
 
 class BudgetTracker:

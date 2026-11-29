@@ -15,13 +15,14 @@
   <nav class="tabs" aria-label="Main">
     <a href="#/runs" data-tab="runs">Runs</a>
     <a href="#/chat" data-tab="chat">Chat</a>
-    <a href="#/build" data-tab="build">Build</a>
+    <a href="#/build" data-tab="build" class="rw">Build</a>
   </nav>
   <div class="topbar-right">
     <span id="health" class="pill pill-muted" title="Model server status">checking…</span>
     <button id="theme" class="btn btn-small" type="button" aria-label="Toggle dark mode">◐</button>
   </div>
 </header>
+<div class="ro-banner" role="note">Public read-only demo: browse the committed runs and their evidence. Chat works while the GPU model server is online; builds and regression checks run on a local install.</div>
 <main id="view" tabindex="-1"></main>
 <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
 <script src="/static/app.js"></script>

@@ -1,0 +1,13 @@
+.git
+.venv
+venv
+.forge_cache
+.pytest_cache
+**/__pycache__
+**/*.pyc
+*.egg-info
+runs/_scratch
+tests
+cloud
+hosting
+.env

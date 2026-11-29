@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from typing import Optional
 
@@ -92,6 +93,8 @@ def build(
     max_iters: int = typer.Option(3, max=3),
     max_tokens: Optional[int] = typer.Option(None, help="budget: stop optimizing before this many model tokens"),
     max_minutes: Optional[float] = typer.Option(None, help="budget: stop optimizing before this many minutes"),
+    patience: Optional[int] = typer.Option(None, help="stop optimizing after this many iterations in a row "
+                                                      "that did not pay for themselves (default 2; 0 = off)"),
     config: Optional[Path] = None,
 ):
     """Run the factory end to end."""
@@ -102,6 +105,8 @@ def build(
         s.budget.max_tokens = max_tokens
     if max_minutes is not None:
         s.budget.max_minutes = max_minutes
+    if patience is not None:
+        s.budget.patience = patience or None
     root = run_build(brief, docs, out, s, answers_file=answers, auto=auto, review=review, max_iters=max_iters)
     console.print(f"[green]artifacts written to {root}[/green]")
 
@@ -142,11 +147,14 @@ def rescore(
 
 @app.command()
 def ui(
-    port: int = typer.Option(8000, help="port on 127.0.0.1"),
+    port: int = typer.Option(8000, help="port to listen on"),
     runs: Path = typer.Option(Path("runs"), help="folder of run directories to browse"),
+    host: str = typer.Option("127.0.0.1", help="interface to bind; anything but localhost forces --read-only"),
+    read_only: bool = typer.Option(False, "--read-only", help="public demo: no builds or regression jobs, "
+                                                               "rate-limited chat (also FORGE_READ_ONLY=1)"),
     config: Optional[Path] = None,
 ):
-    """Serve the local web UI (browse runs, chat with agents, start builds) on 127.0.0.1."""
+    """Serve the web UI (browse runs, chat with agents, start builds). Local by default."""
     try:
         import uvicorn
 
@@ -154,8 +162,15 @@ def ui(
     except ImportError:
         console.print('[red]The UI needs extra packages: pip install -e ".[ui]"[/red]')
         raise typer.Exit(1)
-    console.print(f"[bold]ForgeAI UI[/bold] on http://127.0.0.1:{port}  (Ctrl+C to stop)")
-    uvicorn.run(create_app(runs, load_settings(config)), host="127.0.0.1", port=port, log_level="warning")
+    read_only = read_only or os.environ.get("FORGE_READ_ONLY", "").lower() in ("1", "true", "yes")
+    if host not in ("127.0.0.1", "localhost", "::1") and not read_only:
+        console.print("[yellow]Binding beyond localhost: forcing --read-only (builds would expose your model "
+                      "server and disk to anyone).[/yellow]")
+        read_only = True
+    mode = " (read-only public demo)" if read_only else ""
+    console.print(f"[bold]ForgeAI UI[/bold] on http://{host}:{port}{mode}  (Ctrl+C to stop)")
+    uvicorn.run(create_app(runs, load_settings(config), read_only=read_only), host=host, port=port,
+                log_level="warning")
 
 
 if __name__ == "__main__":

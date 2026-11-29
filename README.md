@@ -39,11 +39,16 @@ Useful options:
 
 ```powershell
 forge build <brief> <docs> --out runs/x --auto --max-minutes 30   # budget cap (also --max-tokens)
+forge build <brief> <docs> --out runs/x --auto --patience 1       # stop after 1 iteration that didn't pay (default 2, 0 = off)
 forge build <brief> <docs> --out runs/x --review                  # approve/edit requirements before generation
 forge regress runs/hr --agent my_edited_agent.json                # re-run saved evals; exit 1 on regressions
 forge regress runs/hr --docs demos/hr_v2/docs                      # documents changed: regenerate the agent, flag stale evals
 forge rescore runs/hr                                             # re-apply the current refusal rule to saved answers
 ```
+
+### Hosting it
+
+The public demo is the same UI in read-only mode, in a Docker image that runs on Render or Hugging Face Spaces for free. Follow [`HOSTING.md`](HOSTING.md) step by step.
 
 ### No local GPU?
 
@@ -68,7 +73,7 @@ forgeai/
   runtime.py       generic agent runtime, shared by chat and evals
   chat.py          CLI chat runner
   pipeline.py      end-to-end orchestration and run directory
-  budget.py        token/time cap on optimizer work (stretch)
+  budget.py        token/time cap and the "stops paying for itself" rule for the optimizer (stretch)
   regress.py       `forge regress`: saved evals vs an edited or regenerated agent (stretch)
   rescore.py       `forge rescore`: re-judge saved answers after a judge rule change
   web/             `forge ui`: FastAPI backend + static neo-brutalist front end (stretch)
@@ -88,9 +93,9 @@ examples/smoke/    hand-written definition that exercises the runtime
 | 1 | Intake interviewer | done: at most 5 questions; answers from the CLI, `--answers` YAML, or `--auto` (defaults logged as assumptions) |
 | 2 | Groundability guard | done: absolute retrieval signals + LLM coverage verdict with a **verified verbatim quote**; gaps move to must_refuse |
 | – | Stretch: human checkpoint | done: `--review` |
-| – | Stretch: budget cap | done: `--max-tokens` / `--max-minutes` (or `budget:` in forgeai.yaml). Core stages always run so a report is always written; before each optimizer iteration the spend so far plus the measured cost of one eval pass is checked, and the report states why optimization stopped |
+| – | Stretch: budget cap | done: `--max-tokens` / `--max-minutes` (or `budget:` in forgeai.yaml). Core stages always run so a report is always written; before each optimizer iteration the spend so far plus the measured cost of one eval pass is checked, and the report states why optimization stopped Independently of any cap, the optimizer **stops when iterations stop paying for themselves**: an iteration pays if its change is kept (dev improves without net regressions). After `patience` non-paying iterations in a row (default 2; `--patience`, or `budget.patience` / `budget.min_gain` in forgeai.yaml), it stops before the next full eval pass. The report gives the reason and each iteration's cost in tokens and minutes |
 | – | Stretch: regression mode | done: `forge regress <run> [--agent edited.json \| --docs new_docs/]` re-runs the saved eval set (same eval date) and diffs every case against `results/final.json`. With `--docs` the agent is **regenerated** from the changed documents (guard + generator on the pre-guard requirements, kept optimizer patches replayed); every expected fact is re-checked against the new text, so each regression is labelled *document changed* or *agent*, and the agent's answer to a changed fact is checked for the new vs the old value. Writes `regression/<time>.md`; exits 1 on agent regressions or stale facts the agent still states (CI gate). Demo: [`demos/hr_v2`](demos/hr_v2/CHANGES.md) |
-| – | Stretch: UI | done: `forge ui`. Browse runs, chat with agents, start builds and regression checks from the browser (see above) |
+| – | Stretch: UI and hosting | done: `forge ui`. Browse runs, chat with agents, and start builds and regression checks from the browser (see above). Hosting: `Dockerfile` plus a Render blueprint and a Hugging Face Space card. The hosted app runs `--read-only`: no builds or regression jobs, rate-limited chat, and the model server's address is never shown. Step-by-step guide: [`HOSTING.md`](HOSTING.md) |
 | – | Stretch: tournament, naive-RAG baseline | not built |
 | 3 | Agent generator | done: deterministic retrieval heuristics; tools pass 3 checks (corpus gate, verified quote, trigger term); prompt in named sections |
 | 4 | Eval generator | done: answerable / multi-doc / ambiguous / out-of-scope / tool cases; every fact verified in its source; rejects logged; ~30% holdout |
@@ -139,6 +144,14 @@ The documents-changed regression demo (`demos/hr_v2`) exposed one more:
 | Symptom | Cause | Fix |
 |---|---|---|
 | Generic advice that ends with a redirect passed as a refusal (HR holdout oos-05). An invented travel-advance procedure that ends with the scope disclaimer was graded "refused an answerable question" instead of a hallucination (HR v2 ans-12) | The judge treated the agent's own `refused` flag, or any refusal phrase, as a refusal | `textmatch.is_refusal`: an answer is a refusal only if, after removing refusal sentences (apologies, scope statements, "does not exist", "please check / ask HR"), at most 12 words remain. `forge rescore` re-applied this to the saved demo answers. Only HR oos-05 changed, so the HR holdout is now 5/6. No optimizer decision flipped. Procurement's refusals, including "that part number does not exist, please check it", are unchanged |
+
+A later re-build of the HR demo with the current code exposed a hole in the guard itself:
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| "Health insurance cover" (named in the brief, absent from the documents) was never flagged | Intake listed 18 topics taken from the documents' section headings, not from the brief, and the 12-topic cap cut the rest. The guard only checks topics intake lists, so a gap the documents can't show was invisible | `intake.brief_topics` reads the topics the brief itself enumerates, deterministically. Any that the requirements don't cover are added back as must-answer topics, logged as assumptions, and ordered first so the cap cannot drop them. Limitation: only comma lists are read, so a topic named in a plain sentence (procurement's "customs import duty") still depends on the model |
+
+Re-build with the fix (a scratch run, not committed; the committed demo is the original build): the guard flagged health insurance cover again, holdout 6/6, overall 85% → 89%. Iteration 1 was kept and iteration 2 reverted, and each iteration's cost is in the report (≈51k tokens / 2.4 min and ≈54k tokens / 8.7 min). The "stops paying for itself" rule did not fire: iteration 1 paid, and the optimizer then ran out of patches to try. That rule is so far covered by unit tests only.
 
 Final rehearsal, fully unattended: holdout 5/9 (56%), overall 54% → 58%. The guard caught laptop repair and `csv_lookup` was attached. The kept optimizer change was a "no background knowledge" grounding rule.
 

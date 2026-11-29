@@ -20,6 +20,10 @@ class Budget(BaseModel):
     """Caps optimizer work (core stages always run so a report is always written)."""
     max_tokens: int | None = None    # real model tokens (prompt + completion), cache hits excluded
     max_minutes: float | None = None  # wall clock for the whole build
+    # Early stop when iterations stop paying for themselves: after `patience` iterations in a
+    # row whose change was not kept with a dev gain of at least `min_gain`, stop. None/0 = off.
+    patience: int | None = 2
+    min_gain: float = 0.0
 
 
 class Settings(BaseModel):

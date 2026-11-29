@@ -110,6 +110,60 @@ def _as_action_if_conflicting(refuse: str, must_answer: list[str], assumptions: 
     return action
 
 
+_LIST_STOP = {"and", "or", "the", "a", "an", "of", "for", "from", "to", "in", "on", "our", "their", "with", "about"}
+_NOT_A_TOPIC = re.compile(
+    r"^(it|they|we|you|i|should|must|always|never|be|keep|tell|give|say|explain|work|find|make|use|answer|"
+    r"help|provide|do|don't|not|please|also|so|but|then|given|build|need|want)\b")
+_LEAD_IN = re.compile(r".*\b(?:about|regarding|covering|including|such as|like|on)\s+")
+
+
+def brief_topics(brief: str) -> list[str]:
+    """Topics the brief itself enumerates ('... - leave, travel and expense claims, health
+    insurance cover, and the code of conduct'). Deterministic on purpose: on a real HR
+    build the model listed the documents' section headings instead and lost 'health
+    insurance cover' - the one topic the documents cannot answer - so the guard never
+    checked it. Only comma lists count; items must be short noun phrases."""
+    from ..textmatch import sentences
+
+    out: list[str] = []
+    for sent in sentences(brief):
+        body = re.split(r"\s+-\s+|:\s+", sent, maxsplit=1)[-1]
+        items = [x for x in re.split(r",\s*|\(|\)|\s+including\s+", body) if x.strip()]
+        if len(items) < 3 and not re.search(r",\s*(and|or)\s", body):
+            continue
+        for i, item in enumerate(items):
+            t = re.sub(r"^(and|or)\s+", "", item.strip(" .;").lower())
+            if i == 0 and len(t.split()) > 4:
+                t = _LEAD_IN.sub("", t) if _LEAD_IN.match(t) else t
+            t = re.sub(r"^(the|our|their)\s+", "", t)
+            content = [w for w in re.findall(r"[a-z][a-z-]*", t) if w not in _LIST_STOP]
+            if not content or len(content) > 4 or _NOT_A_TOPIC.match(t) or re.search(r"\b(never|not|no|don't)\b", t):
+                continue
+            if t not in out:
+                out.append(t)
+    return out
+
+
+def _covered(topic: str, topics: list[str]) -> bool:
+    """At least half of the brief topic's words appear among the requirement topics."""
+    want = {s for s in _stems(topic) if s not in _LIST_STOP}
+    have = set().union(*(_stems(t) for t in topics)) if topics else set()
+    return bool(want) and len(want & have) * 2 >= len(want)
+
+
+def ensure_brief_topics(brief: str, must_answer: list[str], must_refuse: list[str], assumptions: list[str]) -> list[str]:
+    """Put every topic the brief lists into must_answer (so the groundability guard checks
+    it), and order brief-related topics first so the topic cap never cuts them."""
+    listed = brief_topics(brief)
+    missing = [t for t in listed if not _covered(t, must_answer + must_refuse)]
+    for t in missing:
+        assumptions.append(f"The brief lists '{t}' but intake did not; added as a must-answer topic so the "
+                           "groundability guard checks it.")
+    brief_stems = set().union(*(_stems(t) for t in listed)) if listed else set()
+    related = [t for t in must_answer if _stems(t) & brief_stems]
+    return missing + related + [t for t in must_answer if t not in related]
+
+
 def finalize(brief: str, draft: RequirementsDraft, qa: list[ClarifyingQA]) -> Requirements:
     """Deterministic clean-up; never trust the draft's lists as-is."""
     assumptions = [f"Assumed answer to '{x.question}': {x.answer}" for x in qa if x.assumed]
@@ -123,6 +177,7 @@ def finalize(brief: str, draft: RequirementsDraft, qa: list[ClarifyingQA]) -> Re
         else:
             must_answer.append(t)
     must_refuse = [_as_action_if_conflicting(t, must_answer, assumptions) for t in must_refuse]
+    must_answer = ensure_brief_topics(brief, must_answer, must_refuse, assumptions)
     if GENERIC_REFUSAL not in refuse_keys:
         must_refuse.append(GENERIC_REFUSAL)
     if not must_answer:

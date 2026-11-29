@@ -1,0 +1,11 @@
+# Render blueprint: New > Blueprint > pick this repository. See HOSTING.md.
+services:
+  - type: web
+    name: forgeai
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/runs
+    envVars:
+      - key: FORGE_OLLAMA_URL   # your model server; Render asks for it on first deploy and keeps it secret
+        sync: false

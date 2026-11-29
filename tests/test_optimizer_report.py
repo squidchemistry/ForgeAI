@@ -172,3 +172,58 @@ def test_optimizer_stops_when_budget_says_so():
     _, log, cards, _ = optimizer.run(DEFN, cases, base, lambda d: calls.append(d) or base, RouterLLM([]),
                                      log=lambda m: None, budget_stop=lambda: "token budget: 900 used > 1000")
     assert calls == [] and log == [] and cards == []
+
+
+def test_payoff_rule_counts_non_paying_iterations():
+    from forgeai.budget import paid, payoff_stop
+    from forgeai.schemas import ChangeLogEntry, FailureCategory
+
+    def entry(i, accepted, before, after, tokens=1000):
+        return ChangeLogEntry(iteration=i, version=f"v{i}", category=FailureCategory.PROMPT_DEFECT, patch=[],
+                              rationale="r", targeted_cases=[], score_before=before, score_after=after,
+                              accepted=accepted, tokens=tokens, minutes=2.0)
+
+    kept, reverted = entry(1, True, 0.70, 0.75), entry(2, False, 0.75, 0.75)
+    assert paid(kept) and not paid(reverted) and not paid(kept, min_gain=0.1)
+    assert payoff_stop([reverted], 2) is None
+    assert payoff_stop([kept, reverted], 2) is None                      # a kept gain resets the streak
+    reason = payoff_stop([reverted, entry(3, False, 0.75, 0.70)], 2)
+    assert "last 2 iterations did not pay" in reason and "2,000 model tokens" in reason and "4.0 min" in reason
+    assert payoff_stop([kept, reverted], 2, min_gain=0.1)                # a 5-point gain is below a 10-point bar
+    assert payoff_stop([reverted, reverted], None) is None and payoff_stop([reverted, reverted], 0) is None
+
+
+def test_optimizer_stops_after_two_iterations_that_did_not_pay():
+    from forgeai.budget import payoff_stop
+
+    cases = [case(i) for i in range(4)]
+    base = [res(cases[0], False, retrieved=False), res(cases[1], False), res(cases[2], True), res(cases[3], True)]
+    calls, spent = [], [0]
+
+    def meter():
+        spent[0] += 500
+        return spent[0], spent[0] / 1000
+
+    logs = []
+    _, log, cards, _ = optimizer.run(DEFN, cases, base, lambda d: calls.append(d) or base, RouterLLM([]),
+                                     max_iters=3, log=logs.append,
+                                     payoff_stop=lambda entries: payoff_stop(entries, 2), cost_meter=meter)
+    assert len(calls) == 2 and len(log) == 2 and not any(e.accepted for e in log)
+    assert all(e.tokens == 500 for e in log)
+    assert any("stopping before iteration 3" in m and "did not pay" in m for m in logs)
+
+
+def test_report_shows_iteration_cost_and_early_stop():
+    from forgeai.schemas import ChangeLogEntry, FailureCategory
+
+    cases = [case(0), case(1, split="holdout")]
+    results = [res(cases[0], False), res(cases[1], True)]
+    optimizer.classify_all(cases, results)
+    req = Requirements(agent_name="a", brief="b", scope="s", audience="a", tone="t", must_answer=["x"], must_refuse=[])
+    e = ChangeLogEntry(iteration=1, version="v1", category=FailureCategory.PROMPT_DEFECT, patch=[], rationale="r",
+                       targeted_cases=["c0"], score_before=0.5, score_after=0.5, accepted=False, tokens=12345, minutes=3.2)
+    md = report.render(req=req, v0=DEFN, final=DEFN, evalset=EvalSet(cases=cases), cards=[scorecard(0, cases, results)],
+                       changelog=[e], final_results=results, calibration={}, usage={},
+                       notes=["Optimizer stopped early: the last 2 iterations did not pay for themselves (x)."])
+    assert "Cost: 12,345 model tokens" in md and "3.2 min" in md
+    assert "**Stopped early.** the last 2 iterations did not pay" in md
