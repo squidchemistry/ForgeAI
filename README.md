@@ -2,6 +2,9 @@
 
 ForgeAI takes a one-paragraph brief and a folder of documents and produces a tested agent: a system prompt, retrieval settings, a tool selection and an output contract. Along the way it writes its own evaluation set, judges the agent against it, fixes the failures it finds (at most 3 times) and reports honestly on what still fails.
 
+- **Demo video (6.5 min):** [`docs/Demo_Video.mp4`](docs/Demo_Video.mp4)
+- **Live app (read-only):** https://forgeai-4h26.onrender.com. Chat works while the GPU model server is running; see [`HOSTING.md`](HOSTING.md).
+
 ## Quick start
 
 ```powershell
